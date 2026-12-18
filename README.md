@@ -8,9 +8,9 @@ reusable GitHub Actions and community defaults.
 The [roadmap and package audit](https://github.com/brightnucleus/duct-tape/issues/1)
 records the tested revisions, PHP and Composer results, and rollout order.
 Use Duct Tape to inspect packages, prepare checkouts, compare isolated
-Composer installs, [review upstream work](#review-upstream-work) and
-[plan releases](#plan-independent-releases). Shared integration tests and
-benchmarks are planned.
+Composer installs, [test a WordPress consumer](docs/wordpress.md),
+[review upstream work](#review-upstream-work) and
+[plan releases](#plan-independent-releases). Benchmarks are planned.
 
 ## Set up a workspace
 
@@ -136,6 +136,11 @@ For [shared quality checks](docs/quality.md), choose the standalone PHP
 or WordPress profile. Run lint, PHPCS, PHPCompatibility and PHPStan on
 the same files locally and in GitHub Actions. The locked tools run on
 PHP 8.3+ independently of each package's runtime requirements.
+
+For [real WordPress tests](docs/wordpress.md), run `tests/wordpress/run.sh`
+with Docker. Add `--local view` to compare a checkout with the published
+release in both plugin load orders. Add `--collection` to exercise a real
+database query. The PHP unit checks run independently.
 
 ## Check the package generator
 
@@ -295,8 +300,8 @@ bin/duct-tape verify service-locator --fresh --local injector=0.5.1 \
   --class 'injector=BrightNucleus\Injector\Injector' -- php "$PWD/tests/fixtures/service-locator.php"
 ```
 
-The first check uses stub WordPress functions. Real rendering is tracked
-in [T3](https://github.com/brightnucleus/duct-tape/issues/13). The second
+The first check uses stub WordPress functions. The [T3 consumer](docs/wordpress.md)
+exercises real rendering with the released `dependencies` package. The second
 currently stops on PHPUnit 4 and a Composer 1 plugin. For a runtime control,
 sync `service-locator` and `injector` into a disposable `--root DIR`, remove
 only `require-dev` from that copy of the consumer manifest and repeat with

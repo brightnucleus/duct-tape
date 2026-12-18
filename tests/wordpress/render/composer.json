@@ -1,0 +1,10 @@
+{
+    "name": "duct-tape/render",
+    "description": "WordPress shortcode and script fixture",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "brightnucleus/shortcodes": "^0.5.0",
+        "doctrine/collections": "^2.6"
+    }
+}

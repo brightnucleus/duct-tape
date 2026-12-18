@@ -1,0 +1,10 @@
+{
+    "name": "duct-tape/content",
+    "description": "WordPress post type and taxonomy fixture",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "brightnucleus/custom-content": "^0.2.0",
+        "doctrine/collections": "^2.6"
+    }
+}

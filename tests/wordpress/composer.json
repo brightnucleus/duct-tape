@@ -1,0 +1,10 @@
+{
+    "name": "duct-tape/wordpress-tests",
+    "description": "WordPress integration test runner",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^4"
+    }
+}

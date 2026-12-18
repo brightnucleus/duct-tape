@@ -82,7 +82,15 @@ Use the [shared PHP test instructions](../../../docs/testing.md) to reproduce
 the current and lowest dependency jobs. Record the workflow SHA, PHP version,
 JUnit counts and final job result in [T1](https://github.com/brightnucleus/duct-tape/issues/11)
 when working on the pilot. Keep a passing stub or unit test separate from the
-[T3 real WordPress check](https://github.com/brightnucleus/duct-tape/issues/13).
+[T3 real WordPress check](../../../docs/wordpress.md).
+
+Run `tests/wordpress/run.sh` for the published plugins on both PHP and
+WordPress pairs. For a trusted `view` checkout add `--local view` and the
+same `--root DIR` as sync. Add `--collection` only with that experimental
+checkout present. Check the reflected paths in both plugin orders, rendered
+HTML, single queued script and localization, content registration and any
+query result. Record the Doctrine 2.6.0 lock and PHP 8.0 blocker. Use
+`tests/wordpress/pilot.sh` to recheck failure detection in disposable clones.
 
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
