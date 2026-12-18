@@ -84,6 +84,12 @@ JUnit counts and final job result in [T1](https://github.com/brightnucleus/duct-
 when working on the pilot. Keep a passing stub or unit test separate from the
 [T3 real WordPress check](https://github.com/brightnucleus/duct-tape/issues/13).
 
+For changes to [shared quality checks](../../../docs/quality.md), run
+`bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
+Compare the same package and lock in both environments. Check the profile,
+target versions, file count and individual findings, including the missing
+tool control. Keep the tool PHP version separate from package support.
+
 Return a matrix by consumer, source revision, runtime, test command, count and
 result. Identify the first differing behavior and any blocked environments.
 Remove only environments and fixtures created for this run.

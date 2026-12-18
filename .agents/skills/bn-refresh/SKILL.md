@@ -24,8 +24,11 @@ clones. Compare `bin/duct-tape verify config` with
 `bin/duct-tape verify config --fresh`. Append the package's actual test
 command after `--` when available. Check the same PHP versions, dependency
 sets and executable test counts as [T1](https://github.com/brightnucleus/duct-tape/issues/11).
-Keep [T2 style checks](https://github.com/brightnucleus/duct-tape/issues/12)
-separate from behavior changes.
+For [T2 quality checks](../../../docs/quality.md), use the package's
+`bash tools/quality` after installing its dependencies in a disposable copy.
+For a first adoption, compare the proposed profile there. Confirm the
+WordPress minimum separately from PHP. Report any unknown target, missing
+tool or missing symbols. Keep formatting changes in their own commit.
 
 ## Separate the failure modes
 

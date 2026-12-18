@@ -132,6 +132,11 @@ For the [shared PHP testing workflow](docs/testing.md), reproduce the
 current and lowest dependency jobs, validate the callers and check how
 to update or roll back a pinned revision.
 
+For [shared quality checks](docs/quality.md), choose the standalone PHP
+or WordPress profile. Run lint, PHPCS, PHPCompatibility and PHPStan on
+the same files locally and in GitHub Actions. The locked tools run on
+PHP 8.3+ independently of each package's runtime requirements.
+
 ## Check the package generator
 
 Run the [W5](https://github.com/brightnucleus/duct-tape/issues/10) rehearsal

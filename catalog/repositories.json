@@ -3,11 +3,12 @@
         "id": 730124922,
         "branch": "main",
         "archived": false,
-        "head": "0619e55e10e7c547b85cbec0c8e7366996242ea2",
+        "head": "87fff0aa6dac3be4d91b55ca2d10bfeb5edddeb6",
         "tag": null,
         "ahead": null,
         "testFiles": 0,
         "workflows": {
+            "reusable-code-quality-v2.yml": "active",
             "reusable-code-quality.yml": "active",
             "reusable-testing-v2.yml": "active",
             "reusable-testing.yml": "active"
