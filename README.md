@@ -128,6 +128,10 @@ rehearsal with GitHub and Packagist access, gettext and mbstring. It clones
 the four pilot packages into a temporary workspace and introduces controlled
 failures in those copies to prove only the local consumers see the changes.
 
+For the [shared PHP testing workflow](docs/testing.md), reproduce the
+current and lowest dependency jobs, validate the callers and check how
+to update or roll back a pinned revision.
+
 ## Check the package generator
 
 Run the [W5](https://github.com/brightnucleus/duct-tape/issues/10) rehearsal

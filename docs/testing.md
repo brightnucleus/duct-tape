@@ -1,0 +1,129 @@
+# Shared PHP tests
+
+[T1](https://github.com/brightnucleus/duct-tape/issues/11) records the pilot
+runs, including the deliberate failures. The
+[versioned caller target](https://github.com/brightnucleus/.github/blob/0619e55e10e7c547b85cbec0c8e7366996242ea2/.github/workflows/reusable-testing-v2.yml)
+lives alongside the old workflow. Both
+[exceptions](https://github.com/brightnucleus/exceptions/blob/35ea957931ee62e56e1b8185de28362e866de6a2/.github/workflows/testing.yml)
+and [localization](https://github.com/brightnucleus/localization/blob/25f68ad212b5c785841848e4e7682f2fc7f984a9/.github/workflows/testing.yml)
+use the pinned workflow on `master`. The other eight callers on `@main`
+still use the old path.
+
+## Caller
+
+The `.github/workflows/testing.yml` for `exceptions` is below.
+Keep pull requests read-only. Manual dispatch replaces the daily schedule
+that GitHub disabled after inactivity.
+
+```yaml
+name: Testing
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: brightnucleus/.github/.github/workflows/reusable-testing-v2.yml@0619e55e10e7c547b85cbec0c8e7366996242ea2
+    with:
+      minimum-php: '8.0'
+      minimum-tests: 14
+      coverage-php: '8.3'
+      test-tools: |
+        phpunit/phpunit:^9.6
+```
+
+| Input | Meaning |
+| --- | --- |
+| `minimum-php` | Required. Run current dependencies on every listed PHP minor from this version through 8.6, plus lowest dependencies at the minimum. The list starts at 8.0. Unknown versions fail planning. |
+| `minimum-tests` | Set a positive floor from an observed run. Defaults to 1. Review any reduction. |
+| `test-tools` | Optional Composer constraints, one per line. Both dependency jobs honor them. The localization pilot adds `brain/monkey:^2.8` and expects 8 tests. |
+| `configuration` | Optional package-relative PHPUnit XML file. Otherwise supply exactly one of `phpunit.xml` or `phpunit.xml.dist`. A missing or empty selection fails. |
+| `extensions` | Additional required PHP extensions, comma separated. The base set includes DOM, mbstring, SimpleXML, tokenizer, XML and XMLWriter. |
+| `coverage-php` | Optional additional Xdebug job on a selected minor. Only pushes and manual runs save the verified Clover file as a seven-day GitHub artifact. Fork pull requests need no secrets. |
+
+Composer 2.11.4 runs a fresh update with scripts and plugins disabled.
+The lowest job prefers the lowest stable versions compatible with the
+test tools and advisory policy. Check a tracked lock separately. For
+example, the localization lock fails on PHP 8.5.4 with Patchwork 2.2.2.
+The pilot retains that package's existing PHP 8.0 CI baseline while its
+runtime minimum remains undecided.
+
+The [runner](https://github.com/brightnucleus/.github/tree/07004c2e46d0e7a633d82a5c3b582e5399b0dc34/ci)
+reports the configuration, paths and PHPUnit results. It requires a fresh
+JUnit report, enough test cases, no skips and a successful exit. The
+`Required PHP tests` job fails on a failed, skipped or cancelled matrix.
+
+## Reproduce locally
+
+In a new workspace, check out the default branches beside Duct Tape.
+The local checks execute code from the shared checkout.
+
+```sh
+bin/duct-tape sync .github exceptions localization
+```
+
+Run the offline checks with PHP 8+, the base extensions above, Bash and
+[actionlint](https://github.com/rhysd/actionlint). The PHP script accepts
+`--root DIR` for another checkout parent.
+
+```sh
+php tests/workflows.php
+actionlint ../.github/.github/workflows/reusable-testing-v2.yml \
+  ../exceptions/.github/workflows/testing.yml ../localization/.github/workflows/testing.yml
+```
+
+Run the current dependencies in disposable copies with Composer and network
+access. For the tracked localization lock, omit `--fresh` and both `--with`
+arguments on its command.
+
+```sh
+BN_MIN_TESTS=14 bin/duct-tape verify exceptions --fresh --with 'phpunit/phpunit:^9.6' \
+  -- php "$PWD/../.github/ci/phpunit.php"
+BN_MIN_TESTS=8 bin/duct-tape verify localization --fresh --with 'phpunit/phpunit:^9.6' \
+  --with 'brain/monkey:^2.8' -- php "$PWD/../.github/ci/phpunit.php"
+```
+
+To reproduce the lowest job, use PHP 8.0 and the shared installation
+script in a disposable export. It replaces the lock and vendor tree.
+This example runs in a subshell and removes only its own export.
+
+```sh
+(
+  set -eu
+  ci="$PWD/../.github/ci"
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  git -C ../exceptions archive HEAD | tar -xf - -C "$work"
+  cd "$work"
+  export BN_PHP=8.0 BN_MODE=lowest BN_MIN_TESTS=14
+  export BN_EXTENSIONS='dom, mbstring, simplexml, tokenizer, xml, xmlwriter'
+  export BN_TEST_TOOLS='phpunit/phpunit:^9.6'
+  bash "$ci/install.sh"
+  php "$ci/phpunit.php"
+)
+```
+
+## Rollout and rollback
+
+- **A1** Review action releases and resolve each tag to its full commit.
+  Publish changes to `.github/ci` before pinning the helper in the reusable
+  workflow. Keep both commits reachable. A squash or rebase that changes
+  either SHA requires a new pin and another run.
+- **A2** Pin one caller to the reviewed workflow commit. Compare the test
+  counts with the package baseline, exercise a failure and an empty suite
+  on isolated branches, then remove the pilot-only trigger. Run `actionlint`
+  and verify the actual matrix and final job on GitHub.
+- **A3** On approved rollout, check the installed caller on the default
+  branch. Re-enable `testing.yml` in Actions if inactive, dispatch it and
+  record the run URL, SHA, job results and test counts in T1. Confirm a
+  pull request and the default-branch push before expanding adoption.
+- **A4** To roll back, restore the previous proven caller SHA and inputs,
+  rerun the same checks and record the result. For a first migration with
+  no passing predecessor, pause rollout and fix the pilot. The legacy
+  workflow can skip suites and still references Codecov v3.

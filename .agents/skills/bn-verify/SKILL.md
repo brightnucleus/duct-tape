@@ -78,8 +78,10 @@ For `shortcodes` and `collection`, inspect `tests/Unit`, `tests/Integration` and
 under the unit bootstrap. A missing WordPress library can terminate the
 bootstrap with a message and a successful exit status. Check counts, risky,
 incomplete and skipped tests, not just the exit code.
-Record which [T1 jobs](https://github.com/brightnucleus/duct-tape/issues/11)
-ran. Keep a passing stub or unit test separate from the
+Use the [shared PHP test instructions](../../../docs/testing.md) to reproduce
+the current and lowest dependency jobs. Record the workflow SHA, PHP version,
+JUnit counts and final job result in [T1](https://github.com/brightnucleus/duct-tape/issues/11)
+when working on the pilot. Keep a passing stub or unit test separate from the
 [T3 real WordPress check](https://github.com/brightnucleus/duct-tape/issues/13).
 
 Return a matrix by consumer, source revision, runtime, test command, count and
