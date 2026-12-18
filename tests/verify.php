@@ -179,6 +179,8 @@ function pilotChecks(string $root): void
         check(preg_match('/OK \([1-9]\d* tests?,/', $standalone) === 1, "$package passes using its own PHPUnit installation");
     }
 
+    // The control needs matching released sources even when the default branches have moved on.
+    $version = '0.5.1';
     $cases = [
         ['config', 'view', 'BrightNucleus\\Config\\ConfigFactory', 'ConfigFactory.php', 'create($_)',
             'tests/ViewBuilderTest.php', 'testCustomConfig'],
@@ -186,10 +188,12 @@ function pilotChecks(string $root): void
             'tests/Unit/ShortcodeTest.php', 'test_shortcode_instantiation'],
     ];
     foreach ($cases as [$package, $consumer, $class, $source, $method, $test, $filter]) {
-        $args = [$consumer, ...$constraint, '--class', "$package=$class", '--local'];
+        git("$root/$package", ['switch', '--quiet', '--detach', "v$version"], "Cannot check out $package v$version.");
+        $args = [$consumer, ...$constraint, '--with', "brightnucleus/$package:$version",
+            '--class', "$package=$class", '--local'];
         $tests = [...$phpunit, '--filter', $filter, $test];
         $clean = compare($root, [...$args, $package, ...$tests]);
-        check(substr_count($clean, 'OK (1 test,') === 2 && str_contains($clean, 'verified tag')
+        check(substr_count($clean, 'OK (1 test,') === 2 && str_contains($clean, "verified tag v$version")
             && str_contains($clean, "/published/vendor/brightnucleus/$package/src/$source")
             && str_contains($clean, "Loaded $class from $root/$package/src/$source"),
             "$consumer loads the published and matching checkout copies of $package");
@@ -202,9 +206,10 @@ function pilotChecks(string $root): void
         check($count === 1, "Located $class::$method in the disposable checkout");
         file_put_contents($file, $changed);
         $before = [checkoutState("$root/$package"), checkoutState("$root/$consumer")];
-        $run = compare($root, [...$args, "$package=0.5.2", ...$tests], 1);
+        $run = compare($root, [...$args, "$package=$version", ...$tests], 1);
         [$control, $candidate] = array_pad(explode('Running in local', $run, 2), 2, '');
-        check(str_contains($control, 'OK (1 test,') && str_contains($control, 'published exit 0')
+        check(str_contains($control, "brightnucleus/$package simulated $version")
+            && str_contains($control, 'OK (1 test,') && str_contains($control, 'published exit 0')
             && str_contains($candidate, $marker) && preg_match('/local exit [1-9]/', $candidate) === 1,
             "Only the local $consumer test sees the $package change");
         check($before === [checkoutState("$root/$package"), checkoutState("$root/$consumer")],

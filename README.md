@@ -88,18 +88,19 @@ install only. Use the same `--root DIR` as `sync` if you keep clones elsewhere.
 bin/duct-tape sync @pilot
 bin/duct-tape verify config -- php vendor/bin/phpunit --no-coverage
 bin/duct-tape verify view --fresh --with 'doctrine/collections:^2' \
-  --local config --class 'config=BrightNucleus\Config\ConfigFactory' \
+  --local config=0.5.2 --class 'config=BrightNucleus\Config\ConfigFactory' \
   -- php vendor/bin/phpunit --no-coverage --filter testCustomConfig tests/ViewBuilderTest.php
 bin/duct-tape verify shortcodes --fresh --with 'doctrine/collections:^2' \
-  --local view --class 'view=BrightNucleus\Views' \
+  --local view=0.5.2 --class 'view=BrightNucleus\Views' \
   -- php vendor/bin/phpunit --no-coverage --filter test_shortcode_instantiation tests/Unit/ShortcodeTest.php
 ```
 
-The examples use the same temporary Doctrine constraint in both installs
-because [Collections 3 currently prevents view from loading](https://github.com/brightnucleus/duct-tape/issues/17).
-Omit `--with` to exercise the unconstrained solve. On PHP 8.0.30 the current
-`config` checkout also fails to load because the inherited
-`ArrayObject::__serialize()` signature conflicts with `ConfigInterface`.
+These comparisons simulate the proposed patches on PHP 8.1+. Both installs
+use Doctrine Collections 2 because [published View v0.5.1 cannot load with 3.x](https://github.com/brightnucleus/duct-tape/issues/17).
+Omit `--with` to check a fresh solve against the checkout's own constraints.
+On PHP 8.0 use Doctrine 1.8 and account for the [serialization conflict in
+published Config v0.5.1](https://github.com/brightnucleus/duct-tape/issues/16).
+Config v0.5.0 and the proposed 0.5.2 patch both load there.
 
 | Option | Effect |
 | --- | --- |
@@ -125,9 +126,11 @@ nonzero. Temporary installs are removed on success and failure.
 
 Run `php tests/verify.php` for offline Composer fixtures. Run
 `php tests/verify.php --pilot` for the [W3](https://github.com/brightnucleus/duct-tape/issues/8)
-rehearsal with GitHub and Packagist access, gettext and mbstring. It clones
-the four pilot packages into a temporary workspace and introduces controlled
-failures in those copies to prove only the local consumers see the changes.
+rehearsal with GitHub and Packagist access, gettext and mbstring. It checks
+the current Config and View suites in temporary clones. Each consumer
+comparison uses the dependency's v0.5.1 tag and the matching published
+version. A controlled failure in the temporary checkout must affect only
+the local consumer.
 
 For the [shared PHP testing workflow](docs/testing.md), reproduce the
 current and lowest dependency jobs, validate the callers and check how

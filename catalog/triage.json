@@ -14,7 +14,7 @@
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
         "settings": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
         "shortcodes": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
-        "view": "3e5746a4c1b1550971be60747eae42ca675eb4b3"
+        "view": "256de1d6de69c3863ba65ea87bf0e84679f67f3e"
     },
     "original": [
         {
@@ -416,8 +416,8 @@
             "updatedAt": "2019-07-16T18:12:03Z",
             "comments": 3,
             "outcome": "defer",
-            "evidence": "The request combines existing context merging with new lazy evaluation and cache semantics.",
-            "next": "Characterize precedence for global and local context before specifying caching."
+            "evidence": "P3 verified three nested views. A section inherits parent values, replaces matching string keys including whole arrays and leaves the parent context intact.",
+            "next": "Define global precedence, lazy evaluation and cache lifetime separately before adding a context API."
         },
         {
             "url": "https://github.com/brightnucleus/view/issues/3",
@@ -425,17 +425,17 @@
             "updatedAt": "2016-05-30T05:45:47Z",
             "comments": 0,
             "outcome": "narrow",
-            "evidence": "The report asks whether rendering returns or echoes output across AbstractView and the facade.",
-            "next": "Capture both output and return values through the interface, facade and concrete views."
+            "evidence": "P3 captured the same string via the View interface and Views facade with no output. The concrete PHP view also prints it once when passed true.",
+            "next": "Keep the existing signatures and document the optional echo flag. Revisit only if a caller needs different behavior."
         },
         {
             "url": "https://github.com/brightnucleus/view/issues/4",
             "work": 17,
             "updatedAt": "2017-11-13T13:38:12Z",
             "comments": 5,
-            "outcome": "narrow",
-            "evidence": "Doctrine Collections 3 changes add to void and prevents loading Locations. The same evidence does not implicate Finder.",
-            "next": "Check bounds or adaptation with Doctrine 2 and 3, then test independent plugin load orders."
+            "outcome": "keep",
+            "evidence": "P3 excludes Doctrine Collections 3 in a single install. On WordPress 7.2, a separate plugin supplying 3.1.1 still broke Locations in one load order. Both orders passed with 1.8.0 and 2.6.0.",
+            "next": "Evaluate dependency isolation across plugins while preserving the boolean add result and existing types. Require a separate reproduction before replacing Finder."
         }
     ],
     "later": []

@@ -35,7 +35,7 @@ and registration alone.
 
 ```sh
 bin/duct-tape sync view collection
-tests/wordpress/run.sh --local view --collection
+tests/wordpress/run.sh --local view=0.5.2 --collection
 ```
 
 The [W3 comparison](../README.md#compare-published-and-local-dependencies)
@@ -43,9 +43,10 @@ starts from the render plugin's lock and updates only `brightnucleus/view` in
 a second install. Check the printed Git revision, simulated or verified
 version, other dependency changes and loaded paths. The released view loads
 from the render plugin's vendor directory and the checkout from
-`/workspace/view`. For an untagged change, `--local view=0.5.1` simulates a
-compatible version. Keep simulations out of release evidence. A change that
-needs new downloads will fail in the offline test container.
+`/workspace/view`. The example simulates the [P3 patch](https://github.com/brightnucleus/duct-tape/issues/17).
+Use `--local view` for a clean checkout matching the locked tag. Keep
+simulations out of release evidence. A change that needs new downloads
+will fail in the offline test container.
 
 `--collection` loads the experimental, untagged checkout from
 `/workspace/collection/src` in every case. It uses the plugins' locked
@@ -70,11 +71,14 @@ call removed methods. Two small plugins have independent Composer installs.
   localization containing the first tone.
 - **F3** The content plugin registers a book post type and links its topic
   taxonomy. With `--collection`, a real `WP_Query` over two inserted posts
-  returns only the published ID through `PostCollection`.
+  returns only the published ID through `PostCollection`. The first read
+  hydrates the collection and a second read issues no query. The test reads
+  cached post metadata and runs a separate metadata query to check that
+  `contains` treats `_` and `%` as literals in a SQL `LIKE` pattern.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. The full comparison runs
-eight cases with 19 assertions each when collection is enabled.
+eight cases with 26 assertions each when collection is enabled.
 
 ## Rehearse a failure
 
