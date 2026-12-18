@@ -119,9 +119,9 @@
         "id": 50661216,
         "branch": "main",
         "archived": false,
-        "head": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
+        "head": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
         "tag": "v0.5.1",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/config",
         "type": "library",
         "require": {
@@ -131,7 +131,7 @@
         },
         "require-dev": {
             "malukenho/docheader": "^1",
-            "mikey179/vfsstream": "^1.6",
+            "mikey179/vfsstream": "^1.6.13",
             "php-parallel-lint/php-parallel-lint": "^1.4",
             "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
             "squizlabs/php_codesniffer": "^3",
@@ -141,11 +141,10 @@
             "test": "vendor/bin/phpunit --colors",
             "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 4,
+        "testFiles": 6,
         "configs": {
             "phpcs.xml.dist": "present",
-            "phpunit.xml": "present",
-            "phpunit.xml.dist": "empty"
+            "phpunit.xml.dist": "present"
         },
         "workflows": {
             "code-quality.yml": "active",

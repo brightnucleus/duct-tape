@@ -3,7 +3,7 @@
     "reviewedHeads": {
         "boilerplate": "485219d0e00b237a32ed1b4e0c3a03400626bd66",
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
-        "config": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
+        "config": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
         "contracts": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
         "country-codes": "2b429082ebf94275394357f8e929b14644546fc5",
         "exceptions": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
@@ -50,8 +50,8 @@
             "updatedAt": "2016-02-19T15:54:10Z",
             "comments": 0,
             "outcome": "combine",
-            "evidence": "The nested validation question overlaps the schema request in #18. The current schema handles required keys and defaults.",
-            "next": "Test nested missing keys, type errors and valid defaults under #18."
+            "evidence": "Config validates top-level keys only. OptionsResolver 8.2 accepted a nested integer and rejected a missing or mistyped port in a standalone check.",
+            "next": "Specify opt-in nested validation with #18. Preserve existing arrays and the OptionsResolver 2.8 path on PHP 8.0."
         },
         {
             "url": "https://github.com/brightnucleus/config/issues/18",
@@ -59,8 +59,8 @@
             "updatedAt": "2016-08-11T10:46:09Z",
             "comments": 1,
             "outcome": "keep",
-            "evidence": "Required keys and defaults only cover part of the requested schema. The discussion links #15.",
-            "next": "Specify optional keys, nested types and callback behavior in one set of cases."
+            "evidence": "P2 covers required and optional keys, whole-value defaults and unknown keys. Existing schemas ignore type and validation callback entries.",
+            "next": "Define how new rules are enabled before enforcing types or invoking callbacks in existing schemas."
         },
         {
             "url": "https://github.com/brightnucleus/config/issues/19",
@@ -68,8 +68,8 @@
             "updatedAt": "2016-08-11T10:47:51Z",
             "comments": 0,
             "outcome": "narrow",
-            "evidence": "The request combines introductory usage with a complete reference site.",
-            "next": "Run the README examples and list gaps in file loading, merge and schema documentation."
+            "evidence": "P2 exercised the README examples for injection, fallback, merging and schemas and documented loader errors and literal keys.",
+            "next": "Keep the separate reference site out of the compatibility patch. Document new validation rules alongside their implementation."
         },
         {
             "url": "https://github.com/brightnucleus/config/issues/20",
@@ -77,8 +77,8 @@
             "updatedAt": "2016-10-10T17:13:50Z",
             "comments": 0,
             "outcome": "defer",
-            "evidence": "Replacing OptionsResolver assumes a limitation or plugin conflict that still needs a current example.",
-            "next": "Check modern nested resolution and reproduce a two-plugin conflict before replacing it."
+            "evidence": "OptionsResolver 8.2 supports nested options. Both plugin orders passed with a shared Config version in the P2 WordPress runs.",
+            "next": "Require a reproducible conflict between specific plugin dependency versions before replacing the resolver."
         },
         {
             "url": "https://github.com/brightnucleus/config/issues/22",
@@ -86,8 +86,8 @@
             "updatedAt": "2022-10-20T11:11:06Z",
             "comments": 3,
             "outcome": "keep",
-            "evidence": "ConfigFactory skips unreadable files. PR 27 handled a null argument, leaving missing-file behavior open.",
-            "next": "Compare one missing file with fallback across multiple files before proposing strict errors."
+            "evidence": "A direct load throws on a missing file. The factory can fall back or return an empty config. Malformed JSON counts as a loaded empty array.",
+            "next": "Preserve fallback and file precedence. Require an explicit opt-in for any stricter factory behavior."
         },
         {
             "url": "https://github.com/brightnucleus/contracts/issues/1",
@@ -131,8 +131,8 @@
             "updatedAt": "2019-10-23T14:23:12Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "The fixture maps Virgin Islands, U.S. to VI but lookup returns the sentinel with or without PR 21. Config splits periods.",
-            "next": "Test literal punctuation in both lookup directions independently of downloads."
+            "evidence": "The P2 offline fixture reproduces the fallback for Virgin Islands, U.S. with the default delimiters. A slash-only delimiter returns VI. Reverse lookup works in both Config versions.",
+            "next": "Read country names as literal map keys in the lookup API. Keep the shared Config delimiters and the unknown-country fallback."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/12",

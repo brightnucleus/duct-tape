@@ -16,7 +16,7 @@
         "boilerplate":         {"role": "template tool", "support": "maintained"},
         "chainmail":           {"role": "library", "support": "experimental"},
         "collection":          {"role": "library", "support": "experimental", "wordpress": true, "checkExtensions": ["ctype"]},
-        "config":              {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"]},
+        "config":              {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"], "note": "Check mbstring for file loading and gettext for errors on v0.5.1. The proposed 0.5.2 patch works without either extension."},
         "config-52":           {"role": "library", "support": "legacy", "note": "The documented PHP 5.2 runtime is the reason for this variant."},
         "contracts":           {"role": "library", "support": "maintained"},
         "country-codes":       {"role": "composer plugin", "support": "review", "checkExtensions": ["curl"]},
