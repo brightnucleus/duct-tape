@@ -43,6 +43,11 @@ in the results even if it has no HEAD. Report incomplete reads separately.
 
 ## Cross-check local changes
 
+Use `bin/duct-tape status view --consumers` to inspect existing checkouts
+offline. The comparison uses cached refs. Add `--root DIR` for another
+workspace. Preview missing clones with `bin/duct-tape sync view --consumers --dry-run`.
+Run sync only when the task calls for checkout or refresh.
+
 Read each root `composer.json` at that revision. Index by Composer name and map
 back to the repository. For a directory of audited clones, this prints internal
 edges as consumer, dependency, constraint and scope. Set `BN_ROOT` to that directory.

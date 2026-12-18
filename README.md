@@ -7,8 +7,73 @@ reusable GitHub Actions and community defaults.
 
 The [roadmap and package audit](https://github.com/brightnucleus/duct-tape/issues/1)
 records the tested revisions, PHP and Composer results, and rollout order.
-The inventory works from this checkout alone. The workspace installer,
-shared test environment and benchmarks are planned.
+The inventory and selective checkout work from this repository alone.
+Isolated Composer setups, shared tests and benchmarks are planned.
+
+## Set up a workspace
+
+Start with PHP CLI 8.0 or later and Git 2.29 or later. From the Duct Tape
+root, preview the checkout, sync it and inspect the result.
+
+```sh
+bin/duct-tape sync view --dependencies --dry-run
+bin/duct-tape sync view --dependencies
+bin/duct-tape status view --dependencies
+```
+
+This selects `view`, `config` and `exceptions`. Each gets an independent Git
+checkout beside Duct Tape, for example `../view`. Use `--root ~/bn-packages`
+on both `sync` and `status` for another parent directory. Sync creates missing
+directories outside tracked source. It runs no Composer installs or scripts.
+
+| Selection | Example |
+| --- | --- |
+| One or more repositories or Composer names | `bin/duct-tape sync config brightnucleus/view` |
+| A [named set](catalog/sets.json) | `bin/duct-tape sync @pilot --dry-run` |
+| Direct and transitive consumers | `bin/duct-tape status view --consumers` |
+| All other catalog entries, including missing clones | `bin/duct-tape status` |
+
+`@pilot` selects `exceptions`, `config`, `view` and `shortcodes`.
+`--dependencies` and `--consumers` follow internal runtime requirements in
+the local catalog. With both flags each direction starts from the named
+packages. Sync always requires a selection.
+
+### Refresh existing checkouts
+
+Preview and status run offline. Ahead and behind counts use cached
+`origin` branches, which may be stale. Sync checks the live default
+branch against the catalog and follows its current tip. Use
+`bin/duct-tape inventory --refresh` separately to update the catalog.
+
+Existing checkouts must have their own Git root and a matching GitHub
+`origin` over HTTPS or SSH. New clones use HTTPS. Sync skips work in
+progress, untracked files, detached heads and other branches. On a clean
+default branch it fetches that branch and only fast-forwards. Local commits
+and divergence leave the checkout in place. Sync never stashes, resets or
+changes branches.
+
+Each repository gets a result. Sync and preview exit nonzero on skips or
+errors and continue with the other selected repositories. Status treats
+missing and skipped checkouts as information. Inspect any affected checkout
+with `git status` and `git remote -v`, then retry just that name or choose
+a different root.
+
+### Check the environment
+
+```sh
+bin/duct-tape doctor @pilot
+bin/duct-tape doctor view --github
+```
+
+`doctor` checks the PHP CLI, Git, Composer and loaded extensions for the
+selection. Missing extensions required by a manifest fail the check. Extensions
+listed only in the support catalog prompt review. Composer still needs to
+resolve version constraints before testing. With `--github`, an authenticated
+GitHub CLI verifies access and repository IDs, or organization access if no
+names are given. Checkout needs no GitHub CLI, database or WordPress install.
+
+Run `php tests/workspace.php` to exercise [W2](https://github.com/brightnucleus/duct-tape/issues/7)
+against temporary local Git remotes with network transports disabled.
 
 ## Find a package and its consumers
 

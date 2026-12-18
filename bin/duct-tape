@@ -6,6 +6,11 @@ namespace BrightNucleus\DuctTape;
 use RuntimeException;
 use Throwable;
 
+if (PHP_VERSION_ID < 80000) {
+    fwrite(STDERR, "Run Duct Tape with PHP CLI 8.0 or later. Check php -v.\n");
+    exit(1);
+}
+
 require __DIR__ . '/../src/GitHub.php';
 require __DIR__ . '/../src/Inventory.php';
 
@@ -44,7 +49,10 @@ function listRepositories(array $catalog, array $policy): void
 function showRepository(array $catalog, array $policy, string $input): void
 {
     $repo = packageIndex($catalog)[$input] ?? $input;
-    $facts = $catalog[$repo] ?? throw new RuntimeException("Unknown repository or Composer package $input.");
+    if (!isset($catalog[$repo])) {
+        throw new RuntimeException("Unknown repository or Composer package $input.");
+    }
+    $facts = $catalog[$repo];
     $result = [
         'repository' => "brightnucleus/$repo",
         'source' => $facts,
@@ -59,12 +67,28 @@ Usage
   bin/duct-tape inventory                  List the local catalog
   bin/duct-tape inventory <name>           Show a repository or Composer package and its consumers
   bin/duct-tape inventory --refresh        Read GitHub and update catalog/repositories.json
+  bin/duct-tape sync <names...> [--dry-run] [--root DIR]   Clone or safely fast-forward
+  bin/duct-tape status [names...] [--root DIR]             Inspect local checkouts offline
+  bin/duct-tape doctor [names...] [--github]               Check development tools and access
+
+Select repositories, Composer packages or @sets. Add --dependencies or --consumers
+to include transitive runtime relationships. The default root is Duct Tape's parent.
+
+  bin/duct-tape sync view --dependencies --dry-run
+  bin/duct-tape status @pilot
 HELP;
 
 try {
-    if ($argc === 1 || in_array($argv[1], ['-h', '--help'], true)) {
+    if ($argc === 1 || in_array('--help', $argv, true) || in_array('-h', $argv, true)) {
         echo $usage, "\n";
         exit(0);
+    }
+    if (in_array($argv[1], ['sync', 'status', 'doctor'], true)) {
+        require __DIR__ . '/../src/Environment.php';
+        require __DIR__ . '/../src/Checkout.php';
+        require __DIR__ . '/../src/Workspace.php';
+        exit(workspace($argv[1], array_slice($argv, 2), readJson(CATALOG),
+            readJson(__DIR__ . '/../catalog/sets.json'), readJson(SUPPORT)));
     }
     if ($argv[1] !== 'inventory' || $argc > 3) {
         throw new RuntimeException($usage);
