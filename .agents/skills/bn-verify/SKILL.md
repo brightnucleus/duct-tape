@@ -10,6 +10,26 @@ contract. For example, a view change can reach a WordPress shortcode through
 `config → view → shortcodes`. Check the package in isolation before using a
 consumer so another project's dependencies cannot supply a missing requirement.
 
+## Run from Duct Tape
+
+Use the [isolated Composer workflow](../../../README.md#compare-published-and-local-dependencies)
+with verified sibling clones or the same `--root DIR` used for sync.
+Check the tracked lock and a fresh solve separately. For example, after
+checking `config` on its own, run the focused consumer comparison.
+
+```sh
+bin/duct-tape verify config -- php vendor/bin/phpunit --no-coverage
+bin/duct-tape verify view --fresh --local config \
+  --class 'config=BrightNucleus\Config\ConfigFactory' \
+  -- php vendor/bin/phpunit --no-coverage --filter testCustomConfig tests/ViewBuilderTest.php
+```
+
+If [Doctrine 3 blocks loading](https://github.com/brightnucleus/duct-tape/issues/17),
+record the failure and rerun with `--with 'doctrine/collections:^2'` before
+`--`. Report the temporary constraint. The command after `--` runs in each
+install. Confirm the intended test ran in both. The local dependencies are
+live symlinks, so avoid commands that write to their source trees.
+
 ## Prove which version runs
 
 Use two clean copies of the same consumer with separate vendor directories.
@@ -27,7 +47,8 @@ equal. Record any differences that cannot be held fixed.
    an identical-source control, compare the clean checkout's HEAD with
    the published lock's `source.reference` before setting the path repository's
    `options.versions` mapping to the matching tag. Label a simulated candidate
-   version explicitly and keep it out of release evidence.
+   version explicitly and keep it out of release evidence. For instance,
+   `--local config=0.5.2` simulates that version in the local copy.
 3. **Source check.** Verify the lock, path and a representative loaded class.
    Reject a comparison if Composer silently used a release instead of the
    checkout. Run this example from a consumer of `brightnucleus/view`.

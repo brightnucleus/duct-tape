@@ -7,8 +7,8 @@ reusable GitHub Actions and community defaults.
 
 The [roadmap and package audit](https://github.com/brightnucleus/duct-tape/issues/1)
 records the tested revisions, PHP and Composer results, and rollout order.
-The inventory and selective checkout work from this repository alone.
-Isolated Composer setups, shared tests and benchmarks are planned.
+Use Duct Tape to inspect packages, prepare checkouts and compare isolated
+Composer installs. Shared integration tests and benchmarks are planned.
 
 ## Set up a workspace
 
@@ -74,6 +74,57 @@ names are given. Checkout needs no GitHub CLI, database or WordPress install.
 
 Run `php tests/workspace.php` to exercise [W2](https://github.com/brightnucleus/duct-tape/issues/7)
 against temporary local Git remotes with network transports disabled.
+
+## Compare published and local dependencies
+
+`verify` needs Composer 2.9 or later for advisory blocking. Give it one
+consumer and any test command after `--`. Without a command it checks the
+install only. Use the same `--root DIR` as `sync` if you keep clones elsewhere.
+
+```sh
+bin/duct-tape sync @pilot
+bin/duct-tape verify config -- php vendor/bin/phpunit --no-coverage
+bin/duct-tape verify view --fresh --with 'doctrine/collections:^2' \
+  --local config --class 'config=BrightNucleus\Config\ConfigFactory' \
+  -- php vendor/bin/phpunit --no-coverage --filter testCustomConfig tests/ViewBuilderTest.php
+bin/duct-tape verify shortcodes --fresh --with 'doctrine/collections:^2' \
+  --local view --class 'view=BrightNucleus\Views' \
+  -- php vendor/bin/phpunit --no-coverage --filter test_shortcode_instantiation tests/Unit/ShortcodeTest.php
+```
+
+The examples use the same temporary Doctrine constraint in both installs
+because [Collections 3 currently prevents view from loading](https://github.com/brightnucleus/duct-tape/issues/17).
+Omit `--with` to exercise the unconstrained solve. On PHP 8.0.30 the current
+`config` checkout also fails to load because the inherited
+`ArrayObject::__serialize()` signature conflicts with `ConfigInterface`.
+
+| Option | Effect |
+| --- | --- |
+| Default | Install published dependencies from a tracked lockfile when present. Otherwise resolve fresh. |
+| `--fresh` | Resolve from the consumer manifest without the tracked lock. Repeat `--with package:constraint` to narrow the solve temporarily. |
+| `--local config` | Also prepare a second copy, starting from the published lock. Update only the selected dependencies using Composer path repositories. Repeat for multiple packages. |
+| `--local config=0.5.2` | Simulate a candidate version for a working change. Consumer constraints still apply. |
+| `--class 'config=BrightNucleus\Config\ConfigFactory'` | Use reflection in each install to check which file PHP loads before running tests. |
+
+For a clean dependency at the published commit, Duct Tape maps a matching
+Git tag to the locked version. Otherwise Composer infers the version, often
+`dev-main` or `dev-master`. If that conflicts with the consumer, select an
+explicit simulated version for the experiment. Keep simulations out of
+release evidence.
+
+Each run copies tracked and non-ignored untracked consumer files into
+temporary directories with separate vendor trees. It excludes existing
+vendor files, untracked locks and `auth.json`. Composer setup disables
+plugins and scripts. Local packages are symlinked to their working trees.
+Run class checks and test commands only with trusted code, since they can
+write through those links. A failed install, source check or command returns
+nonzero. Temporary installs are removed on success and failure.
+
+Run `php tests/verify.php` for offline Composer fixtures. Run
+`php tests/verify.php --pilot` for the [W3](https://github.com/brightnucleus/duct-tape/issues/8)
+rehearsal with GitHub and Packagist access, gettext and mbstring. It clones
+the four pilot packages into a temporary workspace and introduces controlled
+failures in those copies to prove only the local consumers see the changes.
 
 ## Find a package and its consumers
 

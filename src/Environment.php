@@ -4,13 +4,13 @@ namespace BrightNucleus\DuctTape;
 
 use RuntimeException;
 
-/** Run tools without a shell or prompts. Never echo remote URLs or authentication errors. */
-function runTool(array $command, ?string $directory = null): array
+/** Run tools without a shell or prompts. Keep Git and authentication errors private by default. */
+function runTool(array $command, ?string $directory = null, ?array $env = null, bool $includeErrors = false): array
 {
     if (!function_exists('proc_open')) {
         throw new RuntimeException('Enable proc_open in the PHP CLI configuration.');
     }
-    $env = getenv();
+    $env ??= getenv();
     // In particular, a call from a Git hook must not address its parent's index.
     foreach (['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
         'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_NAMESPACE', 'GIT_PREFIX'] as $key) {
@@ -23,7 +23,7 @@ function runTool(array $command, ?string $directory = null): array
     $descriptors = [
         0 => ['pipe', 'r'],
         1 => ['pipe', 'w'],
-        2 => ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w'],
+        2 => $includeErrors ? ['redirect', 1] : ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w'],
     ];
     $process = @proc_open($command, $descriptors, $pipes, $directory ?? dirname(__DIR__), $env);
     if (!$process) {

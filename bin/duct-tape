@@ -70,22 +70,32 @@ Usage
   bin/duct-tape sync <names...> [--dry-run] [--root DIR]   Clone or safely fast-forward
   bin/duct-tape status [names...] [--root DIR]             Inspect local checkouts offline
   bin/duct-tape doctor [names...] [--github]               Check development tools and access
+  bin/duct-tape verify <consumer> [--root DIR] [--fresh] [--with package:constraint]
+      [--local name[=version]]... [--class name=Class] [-- program args...]
+                                                           Compare isolated Composer installs
 
 Select repositories, Composer packages or @sets. Add --dependencies or --consumers
 to include transitive runtime relationships. The default root is Duct Tape's parent.
 
   bin/duct-tape sync view --dependencies --dry-run
   bin/duct-tape status @pilot
+  bin/duct-tape verify view --fresh --with doctrine/collections:^2 --local config -- php vendor/bin/phpunit --no-coverage
 HELP;
 
 try {
-    if ($argc === 1 || in_array('--help', $argv, true) || in_array('-h', $argv, true)) {
+    $options = array_slice($argv, 1, (array_search('--', $argv, true) ?: $argc) - 1);
+    if ($argc === 1 || in_array('--help', $options, true) || in_array('-h', $options, true)) {
         echo $usage, "\n";
         exit(0);
     }
-    if (in_array($argv[1], ['sync', 'status', 'doctor'], true)) {
+    if (in_array($argv[1], ['sync', 'status', 'doctor', 'verify'], true)) {
         require __DIR__ . '/../src/Environment.php';
         require __DIR__ . '/../src/Checkout.php';
+        if ($argv[1] === 'verify') {
+            require __DIR__ . '/../src/Composer.php';
+            require __DIR__ . '/../src/Verify.php';
+            exit(verify(array_slice($argv, 2), readJson(CATALOG)));
+        }
         require __DIR__ . '/../src/Workspace.php';
         exit(workspace($argv[1], array_slice($argv, 2), readJson(CATALOG),
             readJson(__DIR__ . '/../catalog/sets.json'), readJson(SUPPORT)));
