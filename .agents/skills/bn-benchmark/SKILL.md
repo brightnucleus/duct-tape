@@ -1,0 +1,42 @@
+---
+name: bn-benchmark
+description: Design or run a reproducible Bright Nucleus performance comparison for PHP components or a WordPress consumer. Use when assessing a performance change, establishing a baseline or evaluating a regression.
+---
+
+# Compare equivalent workloads
+
+State the operation, baseline and candidate revisions, and the behavior that
+must remain identical. Use the existing package harness if present. Check the
+[benchmark work item](https://github.com/brightnucleus/duct-tape/issues/14)
+for the status of shared tooling. For a requested measurement without a harness,
+use a disposable driver and include its exact invocation and fixture in the result.
+For a planning request, specify the protocol and leave timings unclaimed.
+
+## Select one representative operation
+
+| Component | Fixed inputs | Correctness check |
+| --- | --- | --- |
+| Config | Key depth, key count, merge order and hit/miss mix | Same merged values and missing-key behavior |
+| Injector | Object graph, aliases and shared bindings | Same constructed types and instance reuse |
+| View and shortcodes | Template, attributes, inner content and dependencies | Identical rendered output and registered handles |
+| Collection | Seeded WordPress data, query, sort and page size | Same ordered IDs and number of rows |
+
+Use the [consumer verification procedure](../bn-verify/SKILL.md) to check actual
+source paths before timing. If a candidate returns early, changes the expected
+output or fails to load, record a correctness failure and stop that comparison.
+
+## Measure and report
+
+- Hold host, PHP build, extensions, OPcache/JIT, fixtures and unrelated locks
+  constant. Record differences. Disable coverage during timing. Keep setup
+  and downloads outside the timed region unless measuring setup itself.
+- Separate a fresh process from repeated work with warm caches. Warm up both
+  revisions equally. Alternate their order and retain raw samples. Use a
+  monotonic clock such as `hrtime(true)` and enough work per sample to exceed
+  timer noise. Isolate peak memory measurements by process.
+- For WordPress, fix the core version and cache state, reset database fixtures
+  consistently, and record query count alongside latency.
+- Report the invocation, sample count, units, median, spread, peak memory and
+  relative change. Include a same-revision repeat to estimate noise. Flag
+  changed dependencies or overlapping variability before calling a regression.
+  Keep measured results distinct from proposed CI thresholds.

@@ -1,0 +1,57 @@
+---
+name: bn-verify
+description: Verify a Bright Nucleus change in standalone PHP, Composer consumers and real WordPress. Compare released dependencies with selected local package revisions and diagnose differences.
+---
+
+# Verify a cross-package change
+
+Select the changed package and the smallest consumer path that exercises its
+contract. For example, a view change can reach a WordPress shortcode through
+`config → view → shortcodes`. Check the package in isolation before using a
+consumer so another project's dependencies cannot supply a missing requirement.
+
+## Prove which version runs
+
+Use two clean copies of the same consumer with separate vendor directories.
+Keep PHP, extensions, development tools and unrelated dependency versions
+equal. Record any differences that cannot be held fixed.
+
+1. **Released control.** Resolve the intended published versions. Check the
+   lock and source references. Distinguish a package's committed lock from a
+   fresh downstream solve.
+2. **Local candidate.** In the second disposable root only, put Composer
+   `path` repositories for the selected clones before Packagist. Use the actual
+   Composer names and update just the relevant dependency set. If a branch
+   fails a constraint, record the conflict before testing a proposed version.
+   A path repository may report `dev-master` even at the tagged commit. For
+   an identical-source control, compare the clean checkout's HEAD with
+   the published lock's `source.reference` before setting the path repository's
+   `options.versions` mapping to the matching tag. Label a simulated candidate
+   version explicitly and keep it out of release evidence.
+3. **Source check.** Verify the lock, path and a representative loaded class.
+   Reject a comparison if Composer silently used a release instead of the
+   checkout. Run this example from a consumer of `brightnucleus/view`.
+
+```sh
+composer show brightnucleus/view --path
+php -r 'require "vendor/autoload.php"; echo realpath((new ReflectionClass(BrightNucleus\Views::class))->getFileName()), PHP_EOL;'
+```
+
+## Choose the test environment
+
+| Scope | Evidence |
+| --- | --- |
+| PHP unit | Inspect the actual PHPUnit configuration and test scripts. Start with the focused test, then run the affected suite on the supported minimum and current PHP. |
+| WordPress unit | Where the bootstrap supplies mocks, verify registration arguments, return values and error handling without a database. |
+| WordPress integration | Inspect the package's wp-env mappings and `WP_TESTS_DIR`. Use a disposable database, real core and the integration bootstrap. Verify a known test ran and assert observable results such as rendered content and enqueue counts. |
+| Multiple plugins | If dependency collisions are suspected, test independently installed plugins in both load orders and record the actual loaded class paths. |
+
+For `shortcodes` and `collection`, inspect `tests/Unit`, `tests/Integration` and
+`phpunit-integration.xml` separately. The default XML may discover both suites
+under the unit bootstrap. A missing WordPress library can terminate the
+bootstrap with a message and a successful exit status. Check counts, risky,
+incomplete and skipped tests, not just the exit code.
+
+Return a matrix by consumer, source revision, runtime, test command, count and
+result. Identify the first differing behavior and any blocked environments.
+Remove only environments and fixtures created for this run.
