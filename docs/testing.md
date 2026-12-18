@@ -5,7 +5,7 @@ runs, including the deliberate failures. The
 [versioned caller target](https://github.com/brightnucleus/.github/blob/0619e55e10e7c547b85cbec0c8e7366996242ea2/.github/workflows/reusable-testing-v2.yml)
 lives alongside the old workflow. Both
 [exceptions](https://github.com/brightnucleus/exceptions/blob/35ea957931ee62e56e1b8185de28362e866de6a2/.github/workflows/testing.yml)
-and [localization](https://github.com/brightnucleus/localization/blob/25f68ad212b5c785841848e4e7682f2fc7f984a9/.github/workflows/testing.yml)
+and [localization](https://github.com/brightnucleus/localization/blob/c36236cc3aa0a7a916dc5e9d4da15ed74415d7bc/.github/workflows/testing.yml)
 use the pinned workflow on `master`. The other eight callers on `@main`
 still use the old path.
 
@@ -42,17 +42,19 @@ jobs:
 | --- | --- |
 | `minimum-php` | Required. Run current dependencies on every listed PHP minor from this version through 8.6, plus lowest dependencies at the minimum. The list starts at 8.0. Unknown versions fail planning. |
 | `minimum-tests` | Set a positive floor from an observed run. Defaults to 1. Review any reduction. |
-| `test-tools` | Optional Composer constraints, one per line. Both dependency jobs honor them. The localization pilot adds `brain/monkey:^2.8` and expects 8 tests. |
+| `test-tools` | Optional Composer constraints, one per line. Both dependency jobs honor them. Localization adds `brain/monkey:^2.8` and expects 9 tests with the P4 fallback case. |
 | `configuration` | Optional package-relative PHPUnit XML file. Otherwise supply exactly one of `phpunit.xml` or `phpunit.xml.dist`. A missing or empty selection fails. |
 | `extensions` | Additional required PHP extensions, comma separated. The base set includes DOM, mbstring, SimpleXML, tokenizer, XML and XMLWriter. |
 | `coverage-php` | Optional additional Xdebug job on a selected minor. Only pushes and manual runs save the verified Clover file as a seven-day GitHub artifact. Fork pull requests need no secrets. |
 
 Composer 2.11.4 runs a fresh update with scripts and plugins disabled.
 The lowest job prefers the lowest stable versions compatible with the
-test tools and advisory policy. Check a tracked lock separately. For
-example, the localization lock fails on PHP 8.5.4 with Patchwork 2.2.2.
-The pilot retains that package's existing PHP 8.0 CI baseline while its
-runtime minimum remains undecided.
+test tools and advisory policy. Check a tracked lock separately. The original
+Localization lock failed on PHP 8.5.4 with Patchwork 2.2.2 even when a fresh
+install passed. [P4](https://github.com/brightnucleus/duct-tape/issues/18)
+updates the lock to Patchwork 2.2.6 and tests it on PHP 8.0 and 8.6 separately
+from the fresh matrix. PHP 8.0 remains a CI baseline for this package.
+Its runtime minimum remains undecided.
 
 The [runner](https://github.com/brightnucleus/.github/tree/07004c2e46d0e7a633d82a5c3b582e5399b0dc34/ci)
 reports the configuration, paths and PHPUnit results. It requires a fresh
@@ -85,7 +87,7 @@ arguments on its command.
 ```sh
 BN_MIN_TESTS=14 bin/duct-tape verify exceptions --fresh --with 'phpunit/phpunit:^9.6' \
   -- php "$PWD/../.github/ci/phpunit.php"
-BN_MIN_TESTS=8 bin/duct-tape verify localization --fresh --with 'phpunit/phpunit:^9.6' \
+BN_MIN_TESTS=9 bin/duct-tape verify localization --fresh --with 'phpunit/phpunit:^9.6' \
   --with 'brain/monkey:^2.8' -- php "$PWD/../.github/ci/phpunit.php"
 ```
 

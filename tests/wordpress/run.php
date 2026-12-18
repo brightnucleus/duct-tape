@@ -12,11 +12,11 @@ foreach (['GitHub', 'Inventory', 'Environment', 'Checkout', 'Composer', 'Verify'
 function preparePlugins(array $env): array
 {
     $catalog = readJson(__DIR__ . '/../../catalog/repositories.json');
-    $published = '/suite/plugins/published';
-    $locked = installPublished($published, [], $env);
-    reportInstall($published, $locked, []);
-    $content = '/suite/plugins/content';
-    reportInstall($content, installPublished($content, [], $env), []);
+    foreach (['published', 'content'] as $plugin) {
+        $directory = "/suite/plugins/$plugin";
+        $locks[$plugin] = installPublished($directory, [], $env);
+        reportInstall($directory, $locks[$plugin], []);
+    }
     if (getenv('BN_COLLECTION')) {
         $collection = projectSource('/workspace', 'collection', $catalog);
         echo "Experimental collection {$collection['head']}", $collection['dirty'] ? ' + working changes' : '', "\n";
@@ -28,11 +28,16 @@ function preparePlugins(array $env): array
     [$name, $version] = array_pad(explode('=', getenv('BN_LOCAL'), 2), 2, null);
     $source = projectSource('/workspace', $name, $catalog);
     $locals = [$source['package'] => $source + ['version' => $version]];
+    $plugin = $name === 'custom-content' ? 'content' : 'published';
+    $published = "/suite/plugins/$plugin";
+    $locked = $locks[$plugin];
     $local = '/suite/plugins/local';
     mkdir($local);
     copy("$published/composer.json", "$local/composer.json");
     copy("$published/plugin.php", "$local/plugin.php");
-    symlink("$published/views", "$local/views");
+    if ($plugin === 'published') {
+        symlink("$published/views", "$local/views");
+    }
     $updated = installLocal($local, $published, $locked, $locals, [], $env);
     reportInstall($local, $updated, $locals);
     reportDependencyChanges($locked, $updated, $locals);

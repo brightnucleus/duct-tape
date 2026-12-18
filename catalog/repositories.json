@@ -224,13 +224,13 @@
         "id": 65473481,
         "branch": "master",
         "archived": false,
-        "head": "1ca7c118217e5d79699524fb29d7a1f19b8f394c",
+        "head": "7499157f273bfde71084f9a08ca3f4c3d99689ba",
         "tag": "v0.2.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/custom-content",
         "type": "library",
         "require": {
-            "brightnucleus/config": ">=0.4.3",
+            "brightnucleus/config": ">=0.4.5",
             "brightnucleus/contracts": ">=0.1.1",
             "brightnucleus/exceptions": ">=0.2.5",
             "brightnucleus/localization": ">=0.2.0",
@@ -262,9 +262,9 @@
         "id": 51924198,
         "branch": "master",
         "archived": false,
-        "head": "3dc7983bd03eea3396934d0dc0c8c7793108a690",
+        "head": "3776b7d0066a5c5428e4e4296a48b122c64cc1a2",
         "tag": "v0.3.5",
-        "ahead": 1,
+        "ahead": 2,
         "package": "brightnucleus/dependencies",
         "type": "library",
         "require": {
@@ -284,12 +284,13 @@
             "yoast/phpunit-polyfills": "^3"
         },
         "scripts": {
-            "test": "echo 'No tests yet.'",
-            "test-coverage": "echo 'No tests yet.'"
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 0,
+        "testFiles": 1,
         "configs": {
-            "phpcs.xml.dist": "present"
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
         },
         "workflows": {
             "code-quality.yml": "active",
@@ -491,9 +492,9 @@
         "id": 65717015,
         "branch": "master",
         "archived": false,
-        "head": "25f68ad212b5c785841848e4e7682f2fc7f984a9",
+        "head": "c36236cc3aa0a7a916dc5e9d4da15ed74415d7bc",
         "tag": "v0.2.0",
-        "ahead": 1,
+        "ahead": 2,
         "package": "brightnucleus/localization",
         "type": "library",
         "require-dev": {

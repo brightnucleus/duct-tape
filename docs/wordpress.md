@@ -27,26 +27,31 @@ Both plugins lock Doctrine Collections to 2.6.0 while
 These fixture choices leave package minimums unchanged. The WordPress minimum
 for `dependencies` [remains open](https://github.com/brightnucleus/duct-tape/issues/18).
 
-## Compare a local view
+## Compare a local package
 
 Use trusted checkouts. Supply the same `--root DIR` to both commands if the
 clones live elsewhere. Omit `collection` and `--collection` to test rendering
 and registration alone.
 
 ```sh
-bin/duct-tape sync view collection
+bin/duct-tape sync view dependencies custom-content collection
 tests/wordpress/run.sh --local view=0.5.2 --collection
+tests/wordpress/run.sh --local dependencies=0.4.0 --collection
+tests/wordpress/run.sh --local custom-content=0.2.1 --collection
 ```
 
 The [W3 comparison](../README.md#compare-published-and-local-dependencies)
-starts from the render plugin's lock and updates only `brightnucleus/view` in
-a second install. Check the printed Git revision, simulated or verified
-version, other dependency changes and loaded paths. The released view loads
-from the render plugin's vendor directory and the checkout from
-`/workspace/view`. The example simulates the [P3 patch](https://github.com/brightnucleus/duct-tape/issues/17).
+updates only the selected package in a second install. View and Dependencies
+use the render plugin's lock. Custom Content uses the content plugin's lock.
+Check the printed Git revision, simulated or verified version, other dependency
+changes and loaded paths. The released package loads from the plugin's vendor
+directory and the checkout from `/workspace/PACKAGE`. The commands simulate
+the [P3](https://github.com/brightnucleus/duct-tape/issues/17) and
+[P4](https://github.com/brightnucleus/duct-tape/issues/18) proposals.
 Use `--local view` for a clean checkout matching the locked tag. Keep
 simulations out of release evidence. A change that needs new downloads
-will fail in the offline test container.
+will fail in the offline test container. The shortcode benchmark accepts
+only View as a local comparison.
 
 `--collection` loads the experimental, untagged checkout from
 `/workspace/collection/src` in every case. It uses the plugins' locked
@@ -70,7 +75,17 @@ call removed methods. Two small plugins have independent Composer installs.
   registered script starts off the queue and ends with one entry and one
   localization containing the first tone.
 - **F3** The content plugin registers a book post type and links its topic
-  taxonomy. With `--collection`, a real `WP_Query` over two inserted posts
+  taxonomy. The test checks a locked block template, REST visibility, custom
+  capabilities and a menu override alongside German defaults. The v0.2.0
+  catalog renders “Taxonomy bearbeiten”. The rebuilt catalog must render
+  “Taxonomie bearbeiten” and translate the lower-case singular too.
+- **F4** Two scripts and a print stylesheet retain their metadata when
+  enqueued manually and through `wp_enqueue_scripts`. Each localized object
+  appears once, including a separate object added by WordPress on the same
+  handle. On WordPress 6.3 and later, Dependencies v0.3.5 loses the footer
+  flag when the parameter name changes. The candidate must preserve it on
+  both core versions.
+- **F5** With `--collection`, a real `WP_Query` over two inserted posts
   returns only the published ID through `PostCollection`. The first read
   hydrates the collection and a second read issues no query. The test reads
   cached post metadata and runs a separate metadata query to check that
@@ -78,7 +93,7 @@ call removed methods. Two small plugins have independent Composer installs.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. The full comparison runs
-eight cases with 26 assertions each when collection is enabled.
+eight cases with 60 assertions each when collection is enabled.
 
 ## Rehearse a failure
 

@@ -5,12 +5,13 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 root=$(dirname "$repo")
 targets=(minimum current)
-local_view=
+local_package=
 collection=
 benchmark=
 printf -v invocation '%q ' "$0" "$@"
 usage() {
-    echo 'Usage: tests/wordpress/run.sh [--minimum|--current] [--root DIR] [--local view[=VERSION]] [--collection]'
+    echo 'Usage: tests/wordpress/run.sh [--minimum|--current] [--root DIR] [--local PACKAGE[=VERSION]] [--collection]'
+    echo '       PACKAGE is view, dependencies or custom-content'
     echo '       tests/wordpress/run.sh --benchmark NEW_DIR [--root DIR] [--local view[=VERSION]]'
 }
 while (($#)); do
@@ -20,8 +21,8 @@ while (($#)); do
             targets=("${1#--}") ;;
         --root) root=${2:?Missing workspace root}; shift ;;
         --local)
-            [[ ${2:-} =~ ^view(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
-            local_view=$2; shift ;;
+            [[ -z "$local_package" && ${2:-} =~ ^(view|dependencies|custom-content)(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
+            local_package=$2; shift ;;
         --collection) collection=1 ;;
         --benchmark)
             [[ -z "$benchmark" && -n ${2:-} && $2 != -* ]] || { usage >&2; exit 2; }
@@ -42,6 +43,7 @@ mount_package() {
 }
 if [[ -n "$benchmark" ]]; then
     [[ -z "$collection" && ${targets[*]} != minimum ]] || { usage >&2; exit 2; }
+    [[ -z "$local_package" || ${local_package%%=*} == view ]] || { usage >&2; exit 2; }
     [[ ! -e "$benchmark" && ! -L "$benchmark" ]] || { echo 'Supply a new output directory.' >&2; exit 2; }
     targets=(current)
     revision=$(git -C "$repo" rev-parse HEAD)
@@ -51,7 +53,7 @@ if [[ -n "$benchmark" ]]; then
     mounts+=(--mount "type=bind,src=$repo/benchmarks,dst=/duct/benchmarks,readonly"
         -e BN_BENCHMARK=1 -e "BN_COMMAND=$invocation" -e "BN_COMMIT=$revision" -e "BN_DIRTY=$dirty")
 fi
-if [[ -n "$local_view" ]]; then mount_package view; fi
+if [[ -n "$local_package" ]]; then mount_package "${local_package%%=*}"; fi
 if [[ -n "$collection" ]]; then mount_package collection; fi
 
 mysql=mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
@@ -110,7 +112,7 @@ run_pair() (
     docker run --cidfile "$state/test" --network "container:$db" "${mounts[@]}" \
         -e "BN_BUILD_SECONDS=$((built - started))" -e "BN_DB_SECONDS=$((SECONDS - built))" \
         -e "WP_TESTS_DIR=${WP_TESTS_DIR-/suite/core/vendor/wp-phpunit/wp-phpunit}" \
-        -e COMPOSER_DISABLE_NETWORK=1 -e "BN_LOCAL=$local_view" -e "BN_COLLECTION=$collection" \
+        -e COMPOSER_DISABLE_NETWORK=1 -e "BN_LOCAL=$local_package" -e "BN_COLLECTION=$collection" \
         "$image" php /duct/tests/wordpress/run.php
     if [[ -n "$benchmark" ]]; then
         [[ -s "$state/results/results.json" && -s "$state/results/summary.md" ]]

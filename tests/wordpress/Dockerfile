@@ -29,6 +29,8 @@ COPY render/plugin.php plugins/published/
 COPY render/views plugins/published/views
 COPY content/plugin.php plugins/content/
 
-# A Docker bind mount can retain the host user's UID. Trust only the two fixture paths.
+# A Docker bind mount can retain the host user's UID. Trust only the fixture paths.
 RUN git config --global --add safe.directory /workspace/view \
+    && git config --global --add safe.directory /workspace/dependencies \
+    && git config --global --add safe.directory /workspace/custom-content \
     && git config --global --add safe.directory /workspace/collection

@@ -9,17 +9,27 @@
         "evidence": "P2 (#16) passed 55 tests on PHP 8.0–8.6, including OptionsResolver 2.8.0 at the PHP floor. View with Doctrine 2.6.0, Custom Content, offline country lookups and eight real WordPress cases passed against released and local Config. Use a current compatible resolver on PHP 8.1+ to avoid deprecations in 2.8 and 3.4.",
         "remaining": []
     },
+    "custom-content": {
+        "tag": "v0.2.0",
+        "base": "1ca7c118217e5d79699524fb29d7a1f19b8f394c",
+        "head": "7499157f273bfde71084f9a08ca3f4c3d99689ba",
+        "version": "0.2.1",
+        "rationale": "Propose a patch. Rebuild the German catalog from its existing translations and exclude Config 0.4.3 and 0.4.4, which lack the required createSubConfig() method. Keep the existing registration schema and PHP requirements.",
+        "consumers": "Testbed requires ^0.1.1 and already excludes v0.2.0. Update Config alongside Custom Content in older locks. Plan Config 0.5.2 first for fresh PHP 8.0 installs.",
+        "evidence": "P4 (#18) passed ten tests on PHP 8.0–8.6, including Config v0.4.5 at the low end. Eight WordPress cases confirmed translated defaults, explicit labels, templates, REST visibility, capabilities and taxonomy associations. The original Alpine missing-key failure did not recur in a clean install.",
+        "remaining": []
+    },
     "dependencies": {
         "tag": "v0.3.5",
         "base": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
-        "head": "3dc7983bd03eea3396934d0dc0c8c7793108a690",
+        "head": "3776b7d0066a5c5428e4e4296a48b122c64cc1a2",
         "version": "0.4.0",
-        "rationale": "Use a new pre-1.0 minor. The manifest now requires PHP >=8.0 and raises the config, contracts, exceptions and invoker floors. WordPress calls now explicitly resolve globally.",
+        "rationale": "Use a new pre-1.0 minor. The manifest requires PHP >=8.0 and raises the Config, Contracts, Exceptions and Invoker floors. Preserve script footer placement on WordPress 6.3+ and route omitted or null enqueue arguments through the same invocation error as an empty array.",
         "consumers": "admin-page >=0.3.1, shortcodes >=0.3 and testbed >=0.2 all admit 0.4.0. Older PHP deployments need the 0.3 line. A ^0.3 constraint would exclude 0.4.0.",
-        "evidence": "On PHP 8.5.4 and 8.6.1 with Doctrine Collections 2.6.0 the shortcodes consumer loaded both v0.3.5 and simulated 0.4.0. Two calls for one script enqueued it once with stub WordPress functions in each copy.",
+        "evidence": "P4 (#18) passed nine tests on PHP 8.0–8.6. Shortcodes enqueued once in both installs. Eight WordPress cases on 6.0.19 and 7.2 checked registration, metadata, localization, footer placement and manual and automatic enqueue. The WordPress minimum remains unconfirmed.",
         "remaining": [
-            "Replace the placeholder suite and check registration, localization and enqueue in real WordPress under Duct Tape #18 and #13.",
-            "Verify the PHP 8.0 path through config under #16. Check admin-page and testbed separately before rollout."
+            "Plan Config 0.5.2 for fresh PHP 8.0 installs and Invoker 0.3.1 for missing-handle errors without gettext. Both candidates passed locally.",
+            "Check Admin Page and Testbed separately before rollout."
         ]
     },
     "injector": {

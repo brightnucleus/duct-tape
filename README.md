@@ -321,7 +321,7 @@ bin/duct-tape verify service-locator --fresh --local injector=0.5.1 \
 ```
 
 The first check uses stub WordPress functions. The [T3 consumer](docs/wordpress.md)
-exercises real rendering with the released `dependencies` package. The second
+compares the released and local `dependencies` packages in real WordPress. The second
 currently stops on PHPUnit 4 and a Composer 1 plugin. For a runtime control,
 sync `service-locator` and `injector` into a disposable `--root DIR`, remove
 only `require-dev` from that copy of the consumer manifest and repeat with

@@ -7,8 +7,10 @@ use BrightNucleus\Config\Config;
 use BrightNucleus\Config\ConfigFactory;
 use BrightNucleus\CustomContent\CustomContent;
 use BrightNucleus\Dependency\DependencyManager;
+use BrightNucleus\Localization\LocalizationTrait;
 use BrightNucleus\Shortcode\ShortcodeManager;
 use BrightNucleus\View\ViewBuilder;
+use Composer\InstalledVersions;
 
 final class ConsumerTest extends WP_UnitTestCase
 {
@@ -17,20 +19,18 @@ final class ConsumerTest extends WP_UnitTestCase
         global $wp_version, $wpdb;
         printf("\nPHP %s, WordPress %s, MySQL %s\n", PHP_VERSION, $wp_version, $wpdb->get_var('SELECT VERSION()'));
         self::assertContains(getenv('WP_VERSION'), [$wp_version, "$wp_version.0"]);
-        $mode = getenv('BN_MODE');
-        $first = getenv('BN_FIRST') === 'content' ? 'content' : $mode;
-        $render = WP_PLUGIN_DIR . "/$mode/vendor/brightnucleus";
-        $config = WP_PLUGIN_DIR . "/$first/vendor/brightnucleus/config";
+        $render = WP_PLUGIN_DIR . '/' . BN_RENDER_PLUGIN . '/vendor/brightnucleus';
+        $content = WP_PLUGIN_DIR . '/' . BN_CONTENT_PLUGIN . '/vendor/brightnucleus';
+        $config = (getenv('BN_FIRST') === 'content' ? $content : $render) . '/config';
         $this->assertSource(ConfigFactory::class, $config);
         $this->assertSource(Config::class, $config);
-        $this->assertSource(CustomContent::class, WP_PLUGIN_DIR . '/content/vendor/brightnucleus/custom-content');
-        $this->assertSource(DependencyManager::class, "$render/dependencies");
+        $this->assertSource(CustomContent::class, BN_LOCAL_PACKAGE === 'custom-content' ? '/workspace/custom-content' : "$content/custom-content");
+        $this->assertSource(LocalizationTrait::class, "$content/localization");
+        $this->assertSource(DependencyManager::class, BN_LOCAL_PACKAGE === 'dependencies' ? '/workspace/dependencies' : "$render/dependencies");
         $this->assertSource(ShortcodeManager::class, "$render/shortcodes");
-        $this->assertSource(ViewBuilder::class, $mode === 'local' ? '/workspace/view' : "$render/view");
+        $this->assertSource(ViewBuilder::class, BN_LOCAL_PACKAGE === 'view' ? '/workspace/view' : "$render/view");
 
-        self::assertTrue(post_type_exists('bn_book'));
-        self::assertTrue(taxonomy_exists('bn_topic'));
-        self::assertTrue(is_object_in_taxonomy('bn_book', 'bn_topic'));
+        $this->checkContent();
         self::assertTrue(shortcode_exists('bn_greeting'));
         self::assertTrue(wp_script_is('bn-greeting', 'registered'));
         self::assertFalse(wp_script_is('bn-greeting', 'enqueued'));
@@ -44,9 +44,87 @@ final class ConsumerTest extends WP_UnitTestCase
         self::assertSame('var bnGreeting = {"tone":"bright"};', $data);
         echo "$firstOutput $secondOutput, one enqueue, $data\n";
 
+        $this->checkAssets();
         if (getenv('BN_COLLECTION')) {
             $this->checkCollection();
         }
+    }
+
+    private function checkContent(): void
+    {
+        self::assertTrue(post_type_exists('bn_book'));
+        self::assertTrue(taxonomy_exists('bn_topic'));
+        self::assertTrue(is_object_in_taxonomy('bn_book', 'bn_topic'));
+        self::assertTrue(is_textdomain_loaded('bn-custom-content'));
+        $book = get_post_type_object('bn_book');
+        self::assertSame('Elemente', $book->labels->name);
+        self::assertSame('Element bearbeiten', $book->labels->edit_item);
+        self::assertSame('Bibliothek', $book->labels->menu_name);
+        self::assertTrue($book->show_in_rest);
+        self::assertSame('edit_books', $book->cap->edit_posts);
+        self::assertSame([['core/paragraph', ['placeholder' => 'Summary']]], $book->template);
+        self::assertSame('all', $book->template_lock);
+        $topic = get_taxonomy('bn_topic');
+        self::assertSame('Taxonomien', $topic->labels->name);
+        // The compiled v0.2.0 catalog still has the English singular in both cases.
+        $version = InstalledVersions::getPrettyVersion('brightnucleus/custom-content');
+        $singular = ltrim($version, 'v') === '0.2.0' ? 'Taxonomy' : 'Taxonomie';
+        self::assertSame("$singular bearbeiten", $topic->labels->edit_item);
+        self::assertSame(strtolower($singular), _x('taxonomy', 'taxonomy lower case singular name', 'bn-custom-content'));
+        self::assertTrue($topic->show_in_rest);
+        self::assertSame('assign_topics', $topic->cap->assign_terms);
+        self::assertSame('manage_categories', $topic->cap->edit_terms);
+    }
+
+    private function checkAssets(): void
+    {
+        global $wp_version;
+        $assets = new DependencyManager(ConfigFactory::createFromArray([
+            'scripts' => [
+                [
+                    'handle' => 'bn-reader', 'src' => '/reader.js', 'deps' => ['jquery'], 'ver' => '1.2',
+                    'in_footer' => true,
+                    'localize' => ['name' => 'bnReader', 'data' => ['view' => 'book']],
+                ],
+                [
+                    'handle' => 'bn-index', 'src' => '/index.js',
+                    'localize' => ['name' => 'bnIndex', 'data' => ['view' => 'topic']],
+                ],
+            ],
+            'styles' => [[
+                'handle' => 'bn-print', 'src' => '/print.css', 'deps' => ['dashicons'], 'ver' => '2', 'media' => 'print',
+            ]],
+        ]));
+        $assets->register();
+        self::assertTrue(wp_script_is('bn-reader', 'registered'));
+        self::assertTrue(wp_style_is('bn-print', 'registered'));
+        self::assertFalse(wp_script_is('bn-reader', 'enqueued'));
+        self::assertFalse(wp_script_is('bn-index', 'enqueued'));
+        self::assertFalse(wp_style_is('bn-print', 'enqueued'));
+        $script = wp_scripts()->registered['bn-reader'];
+        $style = wp_styles()->registered['bn-print'];
+        self::assertSame(['/reader.js', ['jquery'], '1.2'], [$script->src, $script->deps, $script->ver]);
+        self::assertSame(['/print.css', ['dashicons'], '2', 'print'], [$style->src, $style->deps, $style->ver, $style->args]);
+
+        // v0.3.5 loses the footer flag when WordPress changes the parameter name in 6.3.
+        $version = InstalledVersions::getPrettyVersion('brightnucleus/dependencies');
+        $lostFooter = ltrim($version, 'v') === '0.3.5' && version_compare($wp_version, '6.3', '>=');
+        self::assertSame($lostFooter ? false : 1, wp_scripts()->get_data('bn-reader', 'group'));
+        self::assertTrue(wp_localize_script('bn-reader', 'bnOther', ['source' => 'core']));
+        self::assertTrue($assets->enqueue_handle('bn-reader'));
+        self::assertTrue(wp_script_is('bn-reader', 'enqueued'));
+        do_action('wp_enqueue_scripts');
+        self::assertTrue(wp_script_is('bn-index', 'enqueued'));
+        self::assertTrue(wp_style_is('bn-print', 'enqueued'));
+        self::assertTrue($assets->enqueue_handle('bn-index'));
+        self::assertSame(1, count(array_keys(wp_scripts()->queue, 'bn-reader', true)));
+        self::assertSame(1, count(array_keys(wp_scripts()->queue, 'bn-index', true)));
+        self::assertSame(1, count(array_keys(wp_styles()->queue, 'bn-print', true)));
+        self::assertSame(
+            'var bnReader = {"view":"book"};' . "\n" . 'var bnOther = {"source":"core"};',
+            wp_scripts()->get_data('bn-reader', 'data')
+        );
+        self::assertSame('var bnIndex = {"view":"topic"};', wp_scripts()->get_data('bn-index', 'data'));
     }
 
     private function assertSource(string $class, string $root): void
