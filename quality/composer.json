@@ -1,0 +1,16 @@
+{
+    "name": "brightnucleus/quality-tools",
+    "description": "Isolated PHP quality tools for Bright Nucleus packages",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "phpcompatibility/php-compatibility": "^10.0@alpha",
+        "phpstan/phpstan": "^2.4",
+        "squizlabs/php_codesniffer": "^4.0.2"
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    }
+}
