@@ -9,8 +9,9 @@ The [roadmap and package audit](https://github.com/brightnucleus/duct-tape/issue
 records the tested revisions, PHP and Composer results, and rollout order.
 Use Duct Tape to inspect packages, prepare checkouts, compare isolated
 Composer installs, [test a WordPress consumer](docs/wordpress.md),
+[compare performance](docs/benchmarks.md),
 [review upstream work](#review-upstream-work) and
-[plan releases](#plan-independent-releases). Benchmarks are planned.
+[plan releases](#plan-independent-releases).
 
 ## Set up a workspace
 
@@ -141,6 +142,22 @@ For [real WordPress tests](docs/wordpress.md), run `tests/wordpress/run.sh`
 with Docker. Add `--local view` to compare a checkout with the published
 release in both plugin load orders. Add `--collection` to exercise a real
 database query. The PHP unit checks run independently.
+
+## Compare performance
+
+Run [the benchmarks](docs/benchmarks.md) from Duct Tape with a new output
+directory for each comparison. Start with the same locked releases on both
+sides to estimate noise. The second command uses Docker.
+
+```sh
+php benchmarks/run.php --output benchmarks/results/php
+tests/wordpress/run.sh --benchmark benchmarks/results/wordpress
+```
+
+Use `--local config` or `--local injector=0.5.1` with the PHP command and
+`--local view` with WordPress to compare a checkout against the release.
+The injector example simulates the proposed version of its untagged commit.
+Review the source paths and correctness checks before interpreting timings.
 
 ## Check the package generator
 

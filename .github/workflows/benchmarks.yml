@@ -1,0 +1,74 @@
+name: Benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        type: choice
+        description: Repeat the locked baselines or compare a package against its release
+        options: [repeat, config, injector, view]
+        default: repeat
+        required: true
+      revision:
+        description: Optional full package commit SHA (defaults to the current branch tip)
+        type: string
+      version:
+        description: Optional simulated Composer version for the package checkout
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.6'
+          tools: composer:2.11.4
+          extensions: gettext, mbstring
+          coverage: none
+
+      - name: Compare on one runner
+        shell: bash
+        env:
+          PACKAGE: ${{ inputs.package }}
+          REVISION: ${{ inputs.revision }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          args=()
+          case "$PACKAGE" in
+            repeat)
+              [[ -z "$REVISION" && -z "$VERSION" ]] || { echo 'Select a package for a candidate.' >&2; exit 1; } ;;
+            config|injector|view)
+              root="$RUNNER_TEMP/packages"
+              bin/duct-tape sync "$PACKAGE" --root "$root"
+              if [[ -n "$REVISION" ]]; then
+                [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected a full commit SHA.' >&2; exit 1; }
+                git -C "$root/$PACKAGE" switch --detach "$REVISION"
+              fi
+              args=(--root "$root" --local "$PACKAGE${VERSION:+=$VERSION}") ;;
+            *) exit 1 ;;
+          esac
+          if [[ "$PACKAGE" != view ]]; then
+            php benchmarks/run.php --output benchmarks/results/php "${args[@]}"
+          fi
+          if [[ "$PACKAGE" == repeat || "$PACKAGE" == view ]]; then
+            tests/wordpress/run.sh --benchmark benchmarks/results/wordpress "${args[@]}"
+          fi
+          cat benchmarks/results/*/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save raw samples and comparisons
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmarks-${{ inputs.package }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: benchmarks/results/
+          if-no-files-found: error
+          retention-days: 14

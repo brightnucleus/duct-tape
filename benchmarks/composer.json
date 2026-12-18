@@ -1,0 +1,10 @@
+{
+    "name": "duct-tape/component-benchmarks",
+    "description": "Locked consumers for the config and injector benchmarks",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "brightnucleus/config": "^0.5",
+        "brightnucleus/injector": "^0.5"
+    }
+}

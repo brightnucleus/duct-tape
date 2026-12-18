@@ -22,7 +22,7 @@ function preparePlugins(array $env): array
         echo "Experimental collection {$collection['head']}", $collection['dirty'] ? ' + working changes' : '', "\n";
     }
     if (!getenv('BN_LOCAL')) {
-        return ['published'];
+        return ['published' => null];
     }
 
     [$name, $version] = array_pad(explode('=', getenv('BN_LOCAL'), 2), 2, null);
@@ -36,7 +36,7 @@ function preparePlugins(array $env): array
     $updated = installLocal($local, $published, $locked, $locals, [], $env);
     reportInstall($local, $updated, $locals);
     reportDependencyChanges($locked, $updated, $locals);
-    return ['published', 'local'];
+    return ['published' => null, 'local' => $locals[$source['package']]];
 }
 
 /** Each order needs a new process. PHP cannot unload the first plugin's classes. */
@@ -63,11 +63,30 @@ function testOrder(string $mode, string $first): bool
 }
 
 try {
+    $start = hrtime(true);
+    $plugins = preparePlugins(composerEnvironment('/suite'));
     $ok = true;
-    foreach (preparePlugins(composerEnvironment('/suite')) as $mode) {
+    foreach (array_keys($plugins) as $mode) {
         foreach (['render', 'content'] as $first) {
             $ok = testOrder($mode, $first) && $ok;
         }
+    }
+    if ($ok && getenv('BN_BENCHMARK')) {
+        require __DIR__ . '/../../benchmarks/compare.php';
+        $base = '/suite/plugins/published';
+        $candidate = isset($plugins['local']) ? '/suite/plugins/local' : $base;
+        compareBenchmarks('/suite/results', compact('base', 'candidate'), $plugins['local'] ?? null, [
+            'wordpress' => true,
+            'command' => trim(getenv('BN_COMMAND')),
+            'duct_tape' => getenv('BN_COMMIT'),
+            'duct_tape_dirty' => (bool) getenv('BN_DIRTY'),
+            'content_dependencies' => benchmarkDependencies('/suite/plugins/content'),
+            'setup_seconds' => [
+                'install_including_downloads' => (int) getenv('BN_BUILD_SECONDS'),
+                'database_startup' => (int) getenv('BN_DB_SECONDS'),
+                'install_and_tests' => (hrtime(true) - $start) / 1e9,
+            ],
+        ]);
     }
     exit($ok ? 0 : 1);
 } catch (Throwable $error) {

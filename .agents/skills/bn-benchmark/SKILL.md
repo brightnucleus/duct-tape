@@ -6,19 +6,30 @@ description: Design or run a reproducible Bright Nucleus performance comparison 
 # Compare equivalent workloads
 
 State the operation, baseline and candidate revisions, and the behavior that
-must remain identical. Use the existing package harness if present. Check the
-[benchmark work item](https://github.com/brightnucleus/duct-tape/issues/14)
-for the status of shared tooling. For a requested measurement without a harness,
-use a disposable driver and include its exact invocation and fixture in the result.
+must remain identical. Start with the [shared benchmarks](../../../docs/benchmarks.md)
+for config, injector and the WordPress shortcode. For other operations use
+the package harness or a disposable driver and include its invocation and fixture.
 For a planning request, specify the protocol and leave timings unclaimed.
 
 From Duct Tape use `bin/duct-tape inventory view` and
 `bin/duct-tape status view --consumers` with the selected name. Start
 with a [verified consumer pair](../../../README.md#compare-published-and-local-dependencies).
-Pass the same driver after `--` to measure inside each install. Alternate
-the order separately for comparative runs since `verify` starts with
-published dependencies. Require the [real WordPress check](https://github.com/brightnucleus/duct-tape/issues/13)
-before timing integrated rendering.
+Run the relevant same-revision control, then use a new directory for the
+candidate. For example, with a trusted `view` checkout beside Duct Tape, run
+
+```sh
+tests/wordpress/run.sh --benchmark benchmarks/results/repeat
+tests/wordpress/run.sh --benchmark benchmarks/results/candidate --local view
+```
+
+The runner checks [both plugin orders](../../../docs/wordpress.md) before
+timing. For PHP, use `php benchmarks/run.php --output benchmarks/results/php`
+and repeat with `--local config` or a reviewed injector version such as
+`--local injector=0.5.1` for the untagged change. Supply the same
+`--root DIR` as sync. Confirm the lock, actual revision, loaded files and
+any simulated version in `results.json`. Read `summary.md` alongside the raw
+samples. Keep simulations separate from release evidence. Rehearse the
+slowdown check with `php tests/benchmarks.php --pilot benchmarks/results/pilot`.
 
 ## Select one representative operation
 

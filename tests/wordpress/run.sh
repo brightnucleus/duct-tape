@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run only the real WordPress consumer. All writes stay in disposable containers.
+# Run the real WordPress consumer and optionally save a benchmark comparison.
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -7,8 +7,11 @@ root=$(dirname "$repo")
 targets=(minimum current)
 local_view=
 collection=
+benchmark=
+printf -v invocation '%q ' "$0" "$@"
 usage() {
     echo 'Usage: tests/wordpress/run.sh [--minimum|--current] [--root DIR] [--local view[=VERSION]] [--collection]'
+    echo '       tests/wordpress/run.sh --benchmark NEW_DIR [--root DIR] [--local view[=VERSION]]'
 }
 while (($#)); do
     case "$1" in
@@ -20,6 +23,9 @@ while (($#)); do
             [[ ${2:-} =~ ^view(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
             local_view=$2; shift ;;
         --collection) collection=1 ;;
+        --benchmark)
+            [[ -z "$benchmark" && -n ${2:-} && $2 != -* ]] || { usage >&2; exit 2; }
+            benchmark=$2; shift ;;
         --help) usage; exit 0 ;;
         *) usage >&2; exit 2 ;;
     esac
@@ -34,6 +40,17 @@ mount_package() {
     [[ -d "$root/$1" && ! -L "$root/$1" ]] || { echo "Run bin/duct-tape sync $1 or check --root" >&2; exit 1; }
     mounts+=(--mount "type=bind,src=$(cd "$root/$1" && pwd -P),dst=/workspace/$1,readonly")
 }
+if [[ -n "$benchmark" ]]; then
+    [[ -z "$collection" && ${targets[*]} != minimum ]] || { usage >&2; exit 2; }
+    [[ ! -e "$benchmark" && ! -L "$benchmark" ]] || { echo 'Supply a new output directory.' >&2; exit 2; }
+    targets=(current)
+    revision=$(git -C "$repo" rev-parse HEAD)
+    changes=$(git -C "$repo" status --porcelain)
+    dirty=0
+    if [[ -n "$changes" ]]; then dirty=1; fi
+    mounts+=(--mount "type=bind,src=$repo/benchmarks,dst=/duct/benchmarks,readonly"
+        -e BN_BENCHMARK=1 -e "BN_COMMAND=$invocation" -e "BN_COMMIT=$revision" -e "BN_DIRTY=$dirty")
+fi
 if [[ -n "$local_view" ]]; then mount_package view; fi
 if [[ -n "$collection" ]]; then mount_package collection; fi
 
@@ -49,7 +66,12 @@ run_pair() (
             wp=7.2.0 ;;
     esac
     echo "Preparing $1 WordPress $wp"
+    started=$SECONDS
     image=$(docker build --quiet --build-arg "PHP_IMAGE=$php" --build-arg "WP_VERSION=$wp" "$repo/tests/wordpress")
+    if [[ -n "$benchmark" ]] && ! docker image inspect "$mysql" >/dev/null 2>&1; then
+        docker pull --quiet "$mysql"
+    fi
+    built=$SECONDS
     state=$(mktemp -d)
     cleanup() {
         local status=$?
@@ -71,6 +93,11 @@ run_pair() (
     trap cleanup EXIT
     trap 'exit 130' INT
     trap 'exit 143' TERM
+    if [[ -n "$benchmark" ]]; then
+        # A stopped rootless container cannot always remount read-only checkouts for docker cp.
+        mkdir "$state/results"
+        mounts+=(--mount "type=bind,src=$state/results,dst=/suite/results")
+    fi
     db=$(docker run --detach --cidfile "$state/mysql" --network none --tmpfs /var/lib/mysql \
         -e "MYSQL_ROOT_PASSWORD=${state##*/}" -e MYSQL_DATABASE=wordpress \
         -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress "$mysql")
@@ -81,9 +108,16 @@ run_pair() (
         sleep 1
     done
     docker run --cidfile "$state/test" --network "container:$db" "${mounts[@]}" \
+        -e "BN_BUILD_SECONDS=$((built - started))" -e "BN_DB_SECONDS=$((SECONDS - built))" \
         -e "WP_TESTS_DIR=${WP_TESTS_DIR-/suite/core/vendor/wp-phpunit/wp-phpunit}" \
         -e COMPOSER_DISABLE_NETWORK=1 -e "BN_LOCAL=$local_view" -e "BN_COLLECTION=$collection" \
         "$image" php /duct/tests/wordpress/run.php
+    if [[ -n "$benchmark" ]]; then
+        [[ -s "$state/results/results.json" && -s "$state/results/summary.md" ]]
+        mkdir -p -- "$(dirname "$benchmark")"
+        mkdir -- "$benchmark"
+        cp -- "$state/results/results.json" "$state/results/summary.md" "$benchmark/"
+    fi
 )
 
 for target in "${targets[@]}"; do run_pair "$target"; done
