@@ -4,9 +4,9 @@
         "boilerplate": "485219d0e00b237a32ed1b4e0c3a03400626bd66",
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
         "config": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
-        "contracts": "81b4d393fcede28005a57c0c177be604343efcd2",
+        "contracts": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
         "country-codes": "2b429082ebf94275394357f8e929b14644546fc5",
-        "exceptions": "35ea957931ee62e56e1b8185de28362e866de6a2",
+        "exceptions": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
         "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
         "injector": "2bc329ab2b2f361da59a3fb532588271e30a4009",
         "jasper-client": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
@@ -236,8 +236,8 @@
             "updatedAt": "2016-06-08T09:21:08Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "The changelog records removal of beberlei/assert in 0.2.5. The current manifest omits it.",
-            "next": "Confirm the tagged dependency list and error-path tests before closing."
+            "evidence": "The v0.2.5 and current manifests omit beberlei/assert. P1 verified all 13 exception classes through PHP 8.6.",
+            "next": "Propose closure as implemented with the v0.2.5 manifest and the P1 test results."
         },
         {
             "url": "https://github.com/brightnucleus/geolite2-country/issues/3",

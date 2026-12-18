@@ -176,9 +176,9 @@
         "id": 51918142,
         "branch": "master",
         "archived": false,
-        "head": "81b4d393fcede28005a57c0c177be604343efcd2",
+        "head": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
         "tag": "v0.2.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/contracts",
         "type": "library",
         "require": {
@@ -187,15 +187,17 @@
         "require-dev": {
             "malukenho/docheader": "^1",
             "php-parallel-lint/php-parallel-lint": "^1",
+            "phpunit/phpunit": "^9.6",
             "squizlabs/php_codesniffer": "^3"
         },
         "scripts": {
-            "test": "echo 'No tests yet.'",
-            "test-coverage": "echo 'No tests yet.'"
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 0,
+        "testFiles": 1,
         "configs": {
-            "phpcs.xml.dist": "present"
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
         },
         "workflows": {
             "code-quality.yml": "active",
@@ -304,9 +306,9 @@
         "id": 51855162,
         "branch": "master",
         "archived": false,
-        "head": "35ea957931ee62e56e1b8185de28362e866de6a2",
+        "head": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
         "tag": "v0.4.0",
-        "ahead": 1,
+        "ahead": 2,
         "package": "brightnucleus/exceptions",
         "type": "library",
         "require": {
@@ -405,9 +407,9 @@
         "id": 51913787,
         "branch": "master",
         "archived": false,
-        "head": "c20a8b9d544fcaad78a398d0a2754891595074cc",
+        "head": "397b9d11dbcc71fb6e38a9c4a5c761ad4aa0712d",
         "tag": "v0.3.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/invoker",
         "type": "library",
         "require": {
@@ -425,7 +427,7 @@
             "test": "vendor/bin/phpunit --colors",
             "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 4,
+        "testFiles": 5,
         "configs": {
             "phpcs.xml.dist": "present",
             "phpunit.xml.dist": "present"
