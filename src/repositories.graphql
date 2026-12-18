@@ -1,0 +1,34 @@
+query($endCursor: String) {
+  organization(login: "brightnucleus") {
+    repositories(first: 25, after: $endCursor, orderBy: {field: NAME, direction: ASC}) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        databaseId
+        name
+        visibility
+        isArchived
+        isEmpty
+        defaultBranchRef {
+          name
+          target {
+            ... on Commit {
+              oid
+              tree { entries { name oid size type } }
+            }
+          }
+        }
+        manifest: object(expression: "HEAD:composer.json") {
+          ... on Blob { oid isTruncated text }
+        }
+        refs(first: 100, refPrefix: "refs/tags/") {
+          totalCount
+          nodes {
+            name
+            target { oid ... on Tag { target { oid } } }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+    "maintained": {
+        "php": {
+            "whenDeclared": "keep declared minimum",
+            "whenMissing": "review individually",
+            "testThrough": "8.6"
+        },
+        "proposedTargets": {
+            "composer": "2",
+            "wordpress": {"minimum": null, "testThrough": "7.2"}
+        }
+    },
+    "repositories": {
+        ".github":             {"role": "infrastructure", "support": "maintained"},
+        "admin-page":          {"role": "library", "support": "experimental", "wordpress": true},
+        "boilerplate":         {"role": "template tool", "support": "maintained"},
+        "chainmail":           {"role": "library", "support": "experimental"},
+        "collection":          {"role": "library", "support": "experimental", "wordpress": true, "checkExtensions": ["ctype"]},
+        "config":              {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"]},
+        "config-52":           {"role": "library", "support": "legacy", "note": "The documented PHP 5.2 runtime is the reason for this variant."},
+        "contracts":           {"role": "library", "support": "maintained"},
+        "country-codes":       {"role": "composer plugin", "support": "review", "checkExtensions": ["curl"]},
+        "custom-content":      {"role": "library", "support": "maintained", "wordpress": true},
+        "dependencies":        {"role": "library", "support": "maintained", "wordpress": true},
+        "duct-tape":           {"role": "infrastructure", "support": "maintained"},
+        "exceptions":          {"role": "library", "support": "maintained"},
+        "form":                {"role": "library", "support": "experimental", "wordpress": true},
+        "geolite2-country":    {"role": "composer plugin", "support": "review", "checkExtensions": ["curl", "zlib"]},
+        "injector":            {"role": "library", "support": "maintained", "checkExtensions": ["gettext"], "note": "The README says PHP 7.0+. Check the optional APC cache separately."},
+        "invoker":             {"role": "library", "support": "maintained", "checkExtensions": ["gettext"]},
+        "jasper-client":       {"role": "library", "support": "review", "checkExtensions": ["soap"], "note": "The unfinished client depends on the external Jasper service."},
+        "keys":                {"role": "library", "support": "maintained"},
+        "localization":        {"role": "library", "support": "maintained", "wordpress": true},
+        "mime-types":          {"role": "composer plugin", "support": "review", "checkExtensions": ["curl"]},
+        "namespace-backtracer":{"role": "library", "support": "maintained"},
+        "options-store":       {"role": "library", "support": "experimental", "wordpress": true, "note": "WordPress applies to the WordPress option repository."},
+        "php-releases":        {"role": "composer plugin", "support": "legacy", "checkExtensions": ["curl", "dom"]},
+        "phpfeature":          {"role": "library", "support": "legacy", "note": "The README targets PHP 5.2 at runtime and 5.3.2 for development."},
+        "service-locator":     {"role": "library", "support": "maintained", "checkExtensions": ["gettext"]},
+        "settings":            {"role": "library", "support": "maintained", "wordpress": true, "checkExtensions": ["gettext"]},
+        "shortcodes":          {"role": "library", "support": "maintained", "wordpress": true},
+        "static-facade":       {"role": "library", "support": "maintained"},
+        "testbed":             {"role": "test consumer", "support": "experimental", "wordpress": true},
+        "validation":          {"role": "library", "support": "maintained"},
+        "values":              {"role": "library", "support": "experimental", "checkExtensions": ["iconv", "mbstring"], "note": "The UTF-8 conversion path checks mbstring and falls back to iconv."},
+        "view":                {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"]}
+    }
+}

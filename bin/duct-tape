@@ -1,0 +1,93 @@
+#!/usr/bin/env php
+<?php declare(strict_types=1);
+
+namespace BrightNucleus\DuctTape;
+
+use RuntimeException;
+use Throwable;
+
+require __DIR__ . '/../src/GitHub.php';
+require __DIR__ . '/../src/Inventory.php';
+
+const CATALOG = __DIR__ . '/../catalog/repositories.json';
+const SUPPORT = __DIR__ . '/../catalog/support.json';
+
+function listRepositories(array $catalog, array $policy): void
+{
+    printf(
+        "%d repositories, %d Composer projects. Test maintained packages through PHP %s.\n\n",
+        count($catalog),
+        count(packageIndex($catalog)),
+        $policy['maintained']['php']['testThrough']
+    );
+    $format = "%-21s %-16s %-13s %-8s %-10s %-13s %s\n";
+    printf($format, 'Repository', 'Role', 'Support', 'Branch', 'PHP', 'Tag + commits', '*Test.php');
+    foreach ($catalog as $repo => $facts) {
+        $choice = supportFor($repo, $facts, $policy);
+        $tag = $facts['tag'] ?? '-';
+        if (!empty($facts['ahead'])) {
+            $tag .= ' +' . $facts['ahead'];
+        }
+        printf(
+            $format,
+            $repo,
+            $choice['role'],
+            $choice['support'],
+            $facts['branch'] ?? '-',
+            $facts['require']['php'] ?? (isset($facts['package']) ? 'unknown' : '-'),
+            $tag,
+            $facts['testFiles'] ?? '-'
+        );
+    }
+}
+
+function showRepository(array $catalog, array $policy, string $input): void
+{
+    $repo = packageIndex($catalog)[$input] ?? $input;
+    $facts = $catalog[$repo] ?? throw new RuntimeException("Unknown repository or Composer package $input.");
+    $result = [
+        'repository' => "brightnucleus/$repo",
+        'source' => $facts,
+        'consumers' => array_map(fn($group) => (object) $group, consumers($catalog, $repo)),
+        'policy' => supportFor($repo, $facts, $policy),
+    ];
+    echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), "\n";
+}
+
+$usage = <<<'HELP'
+Usage
+  bin/duct-tape inventory                  List the local catalog
+  bin/duct-tape inventory <name>           Show a repository or Composer package and its consumers
+  bin/duct-tape inventory --refresh        Read GitHub and update catalog/repositories.json
+HELP;
+
+try {
+    if ($argc === 1 || in_array($argv[1], ['-h', '--help'], true)) {
+        echo $usage, "\n";
+        exit(0);
+    }
+    if ($argv[1] !== 'inventory' || $argc > 3) {
+        throw new RuntimeException($usage);
+    }
+
+    $policy = readJson(SUPPORT);
+    $input = $argv[2] ?? null;
+    if ($input === '--refresh') {
+        $messages = refresh(CATALOG, __NAMESPACE__ . '\github');
+        echo $messages ? implode("\n", $messages) : 'Catalog is current.', "\n";
+        $repos = readJson(CATALOG);
+        foreach (array_diff_key($repos, $policy['repositories']) as $name => $facts) {
+            fwrite(STDERR, "No support decision for $name.\n");
+        }
+        foreach (array_diff_key($policy['repositories'], $repos) as $name => $choice) {
+            fwrite(STDERR, "Review the unmatched support entry for $name.\n");
+        }
+    } elseif ($input === null) {
+        listRepositories(readJson(CATALOG), $policy);
+    } else {
+        showRepository(readJson(CATALOG), $policy, $input);
+    }
+} catch (Throwable $error) {
+    fwrite(STDERR, $error->getMessage() . "\n");
+    exit(1);
+}

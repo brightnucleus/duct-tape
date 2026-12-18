@@ -9,7 +9,23 @@ Use the [dated audit](https://github.com/brightnucleus/duct-tape/issues/1) as
 a comparison point. Refresh evidence from the selected repositories. Report the
 date, visibility, missing access and any source revisions that differ.
 
-## Find the repositories
+## Start with the Duct Tape catalog
+
+Run `bin/duct-tape inventory` from the Duct Tape root for the offline list.
+Use `bin/duct-tape inventory view` or a Composer name for JSON containing
+source facts, direct consumers, transitive runtime paths and support policy.
+Read `source.require.php` as the declared constraint. Use `policy.php` for
+maintained package test targets. Review missing minimums individually and
+keep `proposedTargets` separate from agreed policy.
+
+For a requested refresh, run `bin/duct-tape inventory --refresh` and review
+`git diff -- catalog/repositories.json`. This replaces the local snapshot on
+a complete read. Recheck the [PHP support calendar](https://www.php.net/supported-versions.php)
+and keep [support choices](../../../catalog/support.json) separate.
+For a read-only audit, compare live results in a disposable copy
+or use the GitHub API directly. See the [catalog guide](../../../README.md#find-a-package-and-its-consumers).
+
+## Verify the repository list
 
 Use the organization API with pagination. Count infrastructure, templates,
 plugins, test consumers and libraries separately. Include archived repositories
@@ -25,7 +41,7 @@ clone. GitHub's push timestamp can reflect another branch. Verify the origin and
 branch of existing checkouts and preserve local changes. Keep an empty repository
 in the results even if it has no HEAD. Report incomplete reads separately.
 
-## Map the change
+## Cross-check local changes
 
 Read each root `composer.json` at that revision. Index by Composer name and map
 back to the repository. For a directory of audited clones, this prints internal

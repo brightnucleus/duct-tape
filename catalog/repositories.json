@@ -1,0 +1,841 @@
+{
+    ".github": {
+        "id": 730124922,
+        "branch": "main",
+        "archived": false,
+        "head": "67815474d14b29cd2ec7b5a4e1ca15a891c0996a",
+        "tag": null,
+        "ahead": null,
+        "testFiles": 0,
+        "workflows": {
+            "reusable-code-quality.yml": "active",
+            "reusable-testing.yml": "active"
+        }
+    },
+    "admin-page": {
+        "id": 81575676,
+        "branch": "master",
+        "archived": false,
+        "head": "d044cba20a0e246fdd9301edf095df9c6e0cba88",
+        "tag": "v0.1.6",
+        "ahead": 0,
+        "package": "brightnucleus/admin-page",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4.3",
+            "brightnucleus/dependencies": ">=0.3.1",
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/invoker": ">=0.2.0",
+            "brightnucleus/options-store": ">=0.1.6",
+            "brightnucleus/view": ">=0.2.0",
+            "doctrine/collections": "^1.4"
+        },
+        "testFiles": 0
+    },
+    "boilerplate": {
+        "id": 60709584,
+        "branch": "master",
+        "archived": false,
+        "head": "f1ba44e9270d839977219e3710f8b496282263e4",
+        "tag": "v0.1.7",
+        "ahead": 2,
+        "package": "brightnucleus/boilerplate",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4",
+            "brightnucleus/exceptions": ">=0.2",
+            "composer/composer": "^1.1 || ^2",
+            "mustache/mustache": "^2.10",
+            "symfony/finder": "^3.1"
+        },
+        "testFiles": 0
+    },
+    "chainmail": {
+        "id": 49744162,
+        "branch": "master",
+        "archived": false,
+        "head": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
+        "tag": null,
+        "ahead": null,
+        "package": "brightnucleus/chainmail",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4",
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/view": ">=0.2",
+            "doctrine/collections": "^1.3"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "~5.1"
+        },
+        "testFiles": 5,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "collection": {
+        "id": 159740933,
+        "branch": "master",
+        "archived": false,
+        "head": "0ae839e8e30a0684a0bb0f0c348908641e3e5441",
+        "tag": null,
+        "ahead": null,
+        "package": "brightnucleus/collection",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.2.0",
+            "doctrine/collections": "*"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "mikey179/vfsstream": "^1.6",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": [
+                "@test:unit",
+                "@test:integration"
+            ],
+            "test:unit": "vendor/bin/phpunit --colors --testsuite unit",
+            "test:integration": [
+                "@wp-env:start",
+                "wp-env run tests-cli --env-cwd=/var/www/html/wp-content/plugins/brightnucleus-collection vendor/bin/phpunit --colors -c phpunit-integration.xml"
+            ],
+            "test:integration:only": "wp-env run tests-cli --env-cwd=/var/www/html/wp-content/plugins/brightnucleus-collection vendor/bin/phpunit --colors -c phpunit-integration.xml",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 10,
+        "configs": {
+            "phpunit-integration.xml": "present",
+            "phpunit.xml.dist": "present"
+        }
+    },
+    "config": {
+        "id": 50661216,
+        "branch": "main",
+        "archived": false,
+        "head": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
+        "tag": "v0.5.1",
+        "ahead": 0,
+        "package": "brightnucleus/config",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.4",
+            "php": ">=8.0",
+            "symfony/options-resolver": ">=2.8"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "mikey179/vfsstream": "^1.6",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 4,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml": "present",
+            "phpunit.xml.dist": "empty"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "config-52": {
+        "id": 55142081,
+        "branch": "master",
+        "archived": false,
+        "head": "cb2dea1f5e7dd9b6a19c5c90e13b0953d340c246",
+        "tag": "v0.1.0",
+        "ahead": 0,
+        "package": "brightnucleus/config-52",
+        "type": "library",
+        "require": {
+            "xrstf/composer-php52": "^1"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "^4.8"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "contracts": {
+        "id": 51918142,
+        "branch": "master",
+        "archived": false,
+        "head": "81b4d393fcede28005a57c0c177be604343efcd2",
+        "tag": "v0.2.0",
+        "ahead": 0,
+        "package": "brightnucleus/contracts",
+        "type": "library",
+        "require": {
+            "php": ">=8.0"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1",
+            "squizlabs/php_codesniffer": "^3"
+        },
+        "scripts": {
+            "test": "echo 'No tests yet.'",
+            "test-coverage": "echo 'No tests yet.'"
+        },
+        "testFiles": 0,
+        "configs": {
+            "phpcs.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "country-codes": {
+        "id": 53122984,
+        "branch": "master",
+        "archived": false,
+        "head": "2b429082ebf94275394357f8e929b14644546fc5",
+        "tag": "v0.3.2",
+        "ahead": 0,
+        "package": "brightnucleus/country-codes",
+        "type": "composer-plugin",
+        "require": {
+            "brightnucleus/config": ">=0.2",
+            "brightnucleus/exceptions": ">=0.3.0",
+            "composer-plugin-api": "^1",
+            "php": ">=5.4"
+        },
+        "testFiles": 0
+    },
+    "custom-content": {
+        "id": 65473481,
+        "branch": "master",
+        "archived": false,
+        "head": "1ca7c118217e5d79699524fb29d7a1f19b8f394c",
+        "tag": "v0.2.0",
+        "ahead": 0,
+        "package": "brightnucleus/custom-content",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4.3",
+            "brightnucleus/contracts": ">=0.1.1",
+            "brightnucleus/exceptions": ">=0.2.5",
+            "brightnucleus/localization": ">=0.2.0",
+            "doctrine/collections": ">=1.3"
+        },
+        "require-dev": {
+            "brain/monkey": "^2",
+            "malukenho/docheader": "^1",
+            "mikey179/vfsstream": "^1.6",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 3,
+        "configs": {
+            "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "dependencies": {
+        "id": 51924198,
+        "branch": "master",
+        "archived": false,
+        "head": "3dc7983bd03eea3396934d0dc0c8c7793108a690",
+        "tag": "v0.3.5",
+        "ahead": 1,
+        "package": "brightnucleus/dependencies",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.5",
+            "brightnucleus/contracts": ">=0.2",
+            "brightnucleus/exceptions": ">=0.3",
+            "brightnucleus/invoker": ">=0.2",
+            "php": ">=8.0"
+        },
+        "require-dev": {
+            "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "wp-coding-standards/wpcs": "^3.0",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "echo 'No tests yet.'",
+            "test-coverage": "echo 'No tests yet.'"
+        },
+        "testFiles": 0,
+        "configs": {
+            "phpcs.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "duct-tape": {
+        "id": 1501807421,
+        "branch": "main",
+        "archived": false
+    },
+    "exceptions": {
+        "id": 51855162,
+        "branch": "master",
+        "archived": false,
+        "head": "2f791ebaf93f6131941b2762c61f5ac0bac89796",
+        "tag": "v0.4.0",
+        "ahead": 0,
+        "package": "brightnucleus/exceptions",
+        "type": "library",
+        "require": {
+            "php": ">=8.0"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "form": {
+        "id": 164196354,
+        "branch": "master",
+        "archived": false,
+        "head": "001957f31cccdba1f4c50552fa92a5b6223fe314",
+        "tag": null,
+        "ahead": null,
+        "package": "brightnucleus/form",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": "^0.3.0",
+            "brightnucleus/options-store": "^0.1.0",
+            "brightnucleus/validation": "^0.1.0",
+            "brightnucleus/values": "^0.2.0"
+        },
+        "testFiles": 0
+    },
+    "geolite2-country": {
+        "id": 53076434,
+        "branch": "master",
+        "archived": false,
+        "head": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
+        "tag": "v0.2.3",
+        "ahead": 0,
+        "package": "brightnucleus/geolite2-country",
+        "type": "composer-plugin",
+        "require": {
+            "composer-plugin-api": "^1",
+            "php": ">=5.4"
+        },
+        "testFiles": 0
+    },
+    "injector": {
+        "id": 57315926,
+        "branch": "master",
+        "archived": false,
+        "head": "2bc329ab2b2f361da59a3fb532588271e30a4009",
+        "tag": "v0.5.0",
+        "ahead": 1,
+        "package": "brightnucleus/injector",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4",
+            "brightnucleus/exceptions": ">=0.4",
+            "friendsofphp/proxy-manager-lts": "^1"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "invoker": {
+        "id": 51913787,
+        "branch": "master",
+        "archived": false,
+        "head": "c20a8b9d544fcaad78a398d0a2754891595074cc",
+        "tag": "v0.3.0",
+        "ahead": 0,
+        "package": "brightnucleus/invoker",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.4",
+            "php": ">=8.0"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 4,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "jasper-client": {
+        "id": 100164109,
+        "branch": "master",
+        "archived": false,
+        "head": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
+        "tag": "v0.1.3",
+        "ahead": 0,
+        "package": "brightnucleus/jasper-client",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": "^0.4.3",
+            "brightnucleus/exceptions": "^0.3",
+            "guzzlehttp/guzzle": "^6.2",
+            "http-interop/http-factory-guzzle": "^0.1.0",
+            "phpro/soap-client": "^0.5.2",
+            "psr/log": "^1.0"
+        },
+        "require-dev": {
+            "php-vcr/php-vcr": "^1.3",
+            "php-vcr/phpunit-testlistener-vcr": "^3.0",
+            "phpunit/phpunit": "~6",
+            "symfony/filesystem": "~2.8|~3.0",
+            "zendframework/zend-code": "^3.1"
+        },
+        "testFiles": 3,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "keys": {
+        "id": 96251442,
+        "branch": "master",
+        "archived": false,
+        "head": "1eb8043fea7a61b7ef17a8a2496e3fba79723762",
+        "tag": "v0.1.2",
+        "ahead": 0,
+        "package": "brightnucleus/keys",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/validation": ">=0.1",
+            "ramsey/uuid": "^3"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "~6"
+        },
+        "testFiles": 2,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "localization": {
+        "id": 65717015,
+        "branch": "master",
+        "archived": false,
+        "head": "c6772126b1ef791d5318741c1c0109093e5bee75",
+        "tag": "v0.2.0",
+        "ahead": 0,
+        "package": "brightnucleus/localization",
+        "type": "library",
+        "require-dev": {
+            "brain/monkey": "^2",
+            "malukenho/docheader": "^1",
+            "mikey179/vfsstream": "^1.6",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 2,
+        "configs": {
+            "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "mime-types": {
+        "id": 104864018,
+        "branch": "master",
+        "archived": false,
+        "head": "2c345401ef3697af19adfcab7c0ac168ce911866",
+        "tag": "v0.2.0",
+        "ahead": 0,
+        "package": "brightnucleus/mime-types",
+        "type": "composer-plugin",
+        "require": {
+            "composer-plugin-api": "^1.1",
+            "php": ">=5.3"
+        },
+        "testFiles": 0
+    },
+    "namespace-backtracer": {
+        "id": 61421583,
+        "branch": "master",
+        "archived": false,
+        "head": "7a6ae55be0046385e6c689389ca8714329ee5e53",
+        "tag": "v0.1.1",
+        "ahead": 1,
+        "package": "brightnucleus/namespace-backtracer",
+        "type": "library",
+        "require-dev": {
+            "phpunit/phpunit": "~4"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "options-store": {
+        "id": 81198565,
+        "branch": "master",
+        "archived": false,
+        "head": "9a9ef2a160bbacd69fe3e9db0be8ed89e6905ef1",
+        "tag": "v0.1.12",
+        "ahead": 0,
+        "package": "brightnucleus/options-store",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4.7",
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/keys": ">=0.1",
+            "brightnucleus/values": ">=0.2",
+            "doctrine/collections": "^1.4"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "~6"
+        },
+        "testFiles": 3,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "php-releases": {
+        "id": 55164075,
+        "branch": "master",
+        "archived": false,
+        "head": "8aa470b08f48c4853e438344b379d78d071cc364",
+        "tag": "v0.1.0",
+        "ahead": 1,
+        "package": "brightnucleus/php-releases",
+        "type": "composer-plugin",
+        "require": {
+            "brightnucleus/config-52": "^0.1",
+            "composer-plugin-api": "^1",
+            "php": ">=5.2",
+            "xrstf/composer-php52": "^1"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "^4.8"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "phpfeature": {
+        "id": 49596481,
+        "branch": "master",
+        "archived": false,
+        "head": "e45f517a2326be5149ea18803c5e0795497a48ee",
+        "tag": "v0.2.7",
+        "ahead": 1,
+        "package": "brightnucleus/phpfeature",
+        "type": "library",
+        "require": {
+            "brightnucleus/config-52": "^0.1",
+            "brightnucleus/php-releases": "^0.1",
+            "xrstf/composer-php52": "^1"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "^4.8"
+        },
+        "testFiles": 2,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "service-locator": {
+        "id": 64695383,
+        "branch": "master",
+        "archived": false,
+        "head": "6adc14e3a0fa9d71cef4c9fdab10ec0c1bba69ae",
+        "tag": "v0.3.1",
+        "ahead": 0,
+        "package": "brightnucleus/service-locator",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.4.7",
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/injector": ">=0.3",
+            "container-interop/container-interop": "^1",
+            "pimple/pimple": "^3",
+            "psr/log": "^1"
+        },
+        "require-dev": {
+            "php-composter/php-composter-phpcs-psr2": ">=0.2.0",
+            "phpunit/phpunit": "~4"
+        },
+        "testFiles": 0,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml": "present"
+        }
+    },
+    "settings": {
+        "id": 55394108,
+        "branch": "master",
+        "archived": false,
+        "head": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+        "tag": "v0.1.5",
+        "ahead": 0,
+        "package": "brightnucleus/settings",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.2",
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/invoker": ">=0.1"
+        },
+        "testFiles": 0,
+        "configs": {
+            "phpcs.xml": "present",
+            "phpunit.xml": "present"
+        }
+    },
+    "shortcodes": {
+        "id": 51926570,
+        "branch": "master",
+        "archived": false,
+        "head": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
+        "tag": "v0.5.0",
+        "ahead": 0,
+        "package": "brightnucleus/shortcodes",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.5",
+            "brightnucleus/contracts": ">=0.2",
+            "brightnucleus/dependencies": ">=0.3",
+            "brightnucleus/exceptions": ">=0.4",
+            "brightnucleus/invoker": ">=0.2",
+            "brightnucleus/view": ">=0.5",
+            "gamajo/template-loader": ">=1.2",
+            "php": ">=8.0"
+        },
+        "require-dev": {
+            "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "wp-coding-standards/wpcs": "^3.0",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": [
+                "@test:unit",
+                "@test:integration"
+            ],
+            "test:unit": "vendor/bin/phpunit --colors --testsuite unit",
+            "test:integration": [
+                "@wp-env:start",
+                "wp-env run tests-cli --env-cwd=/var/www/html/wp-content/plugins/brightnucleus-shortcodes vendor/bin/phpunit --colors -c phpunit-integration.xml"
+            ],
+            "test:integration:only": "wp-env run tests-cli --env-cwd=/var/www/html/wp-content/plugins/brightnucleus-shortcodes vendor/bin/phpunit --colors -c phpunit-integration.xml",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 9,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit-integration.xml": "present",
+            "phpunit.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    },
+    "static-facade": {
+        "id": 71889104,
+        "branch": "master",
+        "archived": false,
+        "head": "c555ae713e5b85e230ea9edcb0da3c69b30af8be",
+        "tag": "v0.1.1",
+        "ahead": 1,
+        "package": "brightnucleus/static-facade",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.2"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "~5"
+        },
+        "testFiles": 2,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "testbed": {
+        "id": 52002739,
+        "branch": "master",
+        "archived": false,
+        "head": "3b31215f1cf278ae6f014fe601fe01f7022f2680",
+        "tag": "v0.1.1",
+        "ahead": 8,
+        "package": "brightnucleus/testbed",
+        "type": "wordpress-plugin",
+        "require": {
+            "brightnucleus/config": ">=0.2",
+            "brightnucleus/custom-content": "^0.1.1",
+            "brightnucleus/dependencies": ">=0.2",
+            "brightnucleus/shortcodes": ">=0.2",
+            "composer/installers": "^1.0"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "~4.8"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpcs.xml": "present",
+            "phpunit.xml": "present"
+        }
+    },
+    "validation": {
+        "id": 96251077,
+        "branch": "master",
+        "archived": false,
+        "head": "5c9be02c942da6c88bbbe30ab314441e535677f2",
+        "tag": "v0.1.0",
+        "ahead": 0,
+        "package": "brightnucleus/validation",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.2"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "~6"
+        },
+        "testFiles": 0,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "values": {
+        "id": 81199096,
+        "branch": "master",
+        "archived": false,
+        "head": "e9bdfbec949f6f964631aacaccaa98a0f13d916f",
+        "tag": "v0.2.0",
+        "ahead": 0,
+        "package": "brightnucleus/values",
+        "type": "library",
+        "require": {
+            "brightnucleus/exceptions": ">=0.2",
+            "brightnucleus/validation": ">=0.1",
+            "doctrine/collections": "^1.4"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "^6"
+        },
+        "testFiles": 4,
+        "configs": {
+            "phpunit.xml": "present"
+        }
+    },
+    "view": {
+        "id": 59908312,
+        "branch": "master",
+        "archived": false,
+        "head": "3e5746a4c1b1550971be60747eae42ca675eb4b3",
+        "tag": "v0.5.1",
+        "ahead": 0,
+        "package": "brightnucleus/view",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": ">=0.5",
+            "brightnucleus/exceptions": ">=0.4",
+            "doctrine/collections": ">=1.3",
+            "php": ">=8.0",
+            "symfony/finder": ">=3.1"
+        },
+        "require-dev": {
+            "malukenho/docheader": "^1",
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "squizlabs/php_codesniffer": "^3",
+            "yoast/phpunit-polyfills": "^3"
+        },
+        "scripts": {
+            "test": "vendor/bin/phpunit --colors",
+            "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
+        },
+        "testFiles": 5,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "disabled_inactivity"
+        }
+    }
+}
