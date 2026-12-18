@@ -1,7 +1,7 @@
 {
     "auditedAt": "2026-12-18T10:15:13Z",
     "reviewedHeads": {
-        "boilerplate": "f1ba44e9270d839977219e3710f8b496282263e4",
+        "boilerplate": "485219d0e00b237a32ed1b4e0c3a03400626bd66",
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
         "config": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
         "contracts": "81b4d393fcede28005a57c0c177be604343efcd2",
@@ -23,8 +23,8 @@
             "updatedAt": "2016-06-10T08:24:46Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "Setup::getSetupTasks hard-codes the creation steps, including cleanup.",
-            "next": "Compare the library and WordPress profiles after the CI pilots. Identify steps that need switches."
+            "evidence": "Setup::getSetupTasks still defines the steps in PHP. Setup now limits cleanup to the three generator directories.",
+            "next": "Revisit configurable steps if a second profile needs them. The generator currently supports libraries only."
         },
         {
             "url": "https://github.com/brightnucleus/chainmail/issues/9",

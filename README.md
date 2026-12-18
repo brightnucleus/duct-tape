@@ -128,6 +128,26 @@ rehearsal with GitHub and Packagist access, gettext and mbstring. It clones
 the four pilot packages into a temporary workspace and introduces controlled
 failures in those copies to prove only the local consumers see the changes.
 
+## Check the package generator
+
+Run the [W5](https://github.com/brightnucleus/duct-tape/issues/10) rehearsal
+against a trusted checkout of `brightnucleus/boilerplate`. It needs Composer
+2.9+, Packagist access and PHP with mbstring and XML support. Use PHP 8.3+
+to exercise both the default and the author override. PHP 8.1 and 8.2 can
+run the override case. Both commands accept `--root DIR`.
+
+```sh
+bin/duct-tape sync boilerplate
+php tests/boilerplate.php
+```
+
+This runs Composer project scripts in temporary copies of the working tree,
+with plugins disabled. It creates libraries, checks their metadata and
+autoloading, runs lint, PSR-12 and PHPUnit, and verifies that invalid input
+and reruns leave existing work intact. A simulated GitHub response feeds the
+generated files into a temporary inventory. No repository is published and
+the checked-in catalog stays unchanged.
+
 ## Find a package and its consumers
 
 Use PHP CLI 8.0 or later. These lookups read the local catalog without

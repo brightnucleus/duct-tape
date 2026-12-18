@@ -62,6 +62,10 @@ php -r 'require "vendor/autoload.php"; echo realpath((new ReflectionClass(Bright
 
 ## Choose the test environment
 
+For `boilerplate`, use the [generator rehearsal](../../../README.md#check-the-package-generator)
+on a trusted checkout. It runs the Composer creation hooks in temporary copies.
+Check the generated library on the default PHP minimum and the selected override.
+
 | Scope | Evidence |
 | --- | --- |
 | PHP unit | Inspect the actual PHPUnit configuration and test scripts. Start with the focused test, then run the affected suite on the supported minimum and current PHP. |

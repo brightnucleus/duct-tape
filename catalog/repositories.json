@@ -36,17 +36,17 @@
         "id": 60709584,
         "branch": "master",
         "archived": false,
-        "head": "f1ba44e9270d839977219e3710f8b496282263e4",
+        "head": "485219d0e00b237a32ed1b4e0c3a03400626bd66",
         "tag": "v0.1.7",
-        "ahead": 2,
+        "ahead": 3,
         "package": "brightnucleus/boilerplate",
         "type": "library",
         "require": {
-            "brightnucleus/config": ">=0.4",
-            "brightnucleus/exceptions": ">=0.2",
-            "composer/composer": "^1.1 || ^2",
-            "mustache/mustache": "^2.10",
-            "symfony/finder": "^3.1"
+            "brightnucleus/config": "^0.5",
+            "brightnucleus/exceptions": "^0.4",
+            "composer-runtime-api": "^2.2",
+            "mustache/mustache": "^3.2",
+            "php": ">=8.1"
         },
         "testFiles": 0
     },
