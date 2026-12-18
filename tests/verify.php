@@ -72,6 +72,7 @@ function offlineChecks(string $root): void
     file_put_contents("$config/composer.json", json_encode($library));
     mkdir("$config/src");
     file_put_contents("$config/src/Value.php", "<?php namespace Fixture; class Value { const VALUE = 'published'; }");
+    file_put_contents("$config/src/Noisy.php", '<?php namespace Fixture; fwrite(STDERR, "Autoload notice\n"); class Noisy {}');
     file_put_contents("$config/src/Plugin.php", "<?php throw new RuntimeException('Plugin execution was enabled.');");
     $head = fixtureCommit($config);
     git($config, ['tag', 'v0.5.1'], 'Cannot tag the fixture.');
@@ -116,6 +117,9 @@ PROBE);
     check(str_contains($output, 'verified tag v0.5.1') && str_contains($output, "Value published from $config/src/Value.php")
         && str_contains($output, '/published/vendor/brightnucleus/config/src/Value.php'), 'Tracked lock and matching tag load the same class from independent locations');
     check(substr_count($output, 'exit 0') === 2, 'Composer scripts and an explicitly allowed plugin stayed disabled');
+    $noisy = compare($root, ['view', '--class', 'config=Fixture\\Noisy']);
+    check(str_contains($noisy, 'Autoload notice') && str_contains($noisy, 'Loaded Fixture\\Noisy from '),
+        'Class verification preserves diagnostics separately from the reflected file path');
     $fresh = compare($root, ['view', '--fresh', ...$probe]);
     check(str_contains($fresh, 'brightnucleus/config v0.5.2') && str_contains($fresh, 'Published fresh solve'), 'Fresh resolution ignores the tracked lock in the disposable root only');
     check(str_contains(compare($root, ['view', '--local', 'exceptions'], 1), 'Missing independent checkout'), 'An absent local clone cannot fall back to a release');

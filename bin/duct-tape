@@ -67,6 +67,8 @@ Usage
   bin/duct-tape inventory                  List the local catalog
   bin/duct-tape inventory <name>           Show a repository or Composer package and its consumers
   bin/duct-tape inventory --refresh        Read GitHub and update catalog/repositories.json
+  bin/duct-tape triage [names...] [--refresh]             Review the backlog and optional live changes
+  bin/duct-tape release-plan <names...>                   Recheck proposals against GitHub and Packagist
   bin/duct-tape sync <names...> [--dry-run] [--root DIR]   Clone or safely fast-forward
   bin/duct-tape status [names...] [--root DIR]             Inspect local checkouts offline
   bin/duct-tape doctor [names...] [--github]               Check development tools and access
@@ -87,6 +89,26 @@ try {
     if ($argc === 1 || in_array('--help', $options, true) || in_array('-h', $options, true)) {
         echo $usage, "\n";
         exit(0);
+    }
+    if (in_array($argv[1], ['triage', 'release-plan'], true)) {
+        require __DIR__ . '/../src/Workspace.php';
+        $catalog = readJson(CATALOG);
+        $triage = $argv[1] === 'triage';
+        $arguments = array_slice($argv, 2);
+        $names = $triage ? array_diff($arguments, ['--refresh']) : $arguments;
+        $selection = selectRepositories($catalog, readJson(__DIR__ . '/../catalog/sets.json'), $names, false, false);
+        $api = __NAMESPACE__ . '\github';
+        if ($triage) {
+            require __DIR__ . '/../src/Triage.php';
+            $report = triage(readJson(__DIR__ . '/../catalog/triage.json'), $catalog, $selection,
+                in_array('--refresh', $arguments, true) ? $api : null);
+        } else {
+            require __DIR__ . '/../src/ReleasePlan.php';
+            $report = releasePlan(readJson(__DIR__ . '/../catalog/releases.json'), $catalog, $selection,
+                $api, __NAMESPACE__ . '\packagist');
+        }
+        echo json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), "\n";
+        exit($report['errors'] ? 1 : 0);
     }
     if (in_array($argv[1], ['sync', 'status', 'doctor', 'verify'], true)) {
         require __DIR__ . '/../src/Environment.php';

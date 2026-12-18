@@ -1,0 +1,28 @@
+{
+    "dependencies": {
+        "tag": "v0.3.5",
+        "base": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
+        "head": "3dc7983bd03eea3396934d0dc0c8c7793108a690",
+        "version": "0.4.0",
+        "rationale": "Use a new pre-1.0 minor. The manifest now requires PHP >=8.0 and raises the config, contracts, exceptions and invoker floors. WordPress calls now explicitly resolve globally.",
+        "consumers": "admin-page >=0.3.1, shortcodes >=0.3 and testbed >=0.2 all admit 0.4.0. Older PHP deployments need the 0.3 line. A ^0.3 constraint would exclude 0.4.0.",
+        "evidence": "On PHP 8.5.4 and 8.6.1 with Doctrine Collections 2.6.0 the shortcodes consumer loaded both v0.3.5 and simulated 0.4.0. Two calls for one script enqueued it once with stub WordPress functions in each copy.",
+        "remaining": [
+            "Replace the placeholder suite and check registration, localization and enqueue in real WordPress under Duct Tape #18 and #13.",
+            "Verify the PHP 8.0 path through config under #16. Check admin-page and testbed separately before rollout."
+        ]
+    },
+    "injector": {
+        "tag": "v0.5.0",
+        "base": "ae144744b04ad2ccff6355bf5364e4b848c68df5",
+        "head": "2bc329ab2b2f361da59a3fb532588271e30a4009",
+        "version": "0.5.1",
+        "rationale": "Propose a patch. Explicit nullable types preserve existing null defaults and argument names. The interpolation change preserves the argument key. Even v0.5.0 requires exceptions >=0.4, whose first matching release requires PHP >=8.0.",
+        "consumers": "service-locator >=0.3 admits 0.5.1. Its full solve is blocked by PHPUnit 4 and a Composer 1 plugin.",
+        "evidence": "The injector suite ran 120 tests with 200 assertions. PHP 8.5.4 passed and 8.6.1 flagged one risky result. On both runtimes a disposable service-locator copy without require-dev constructed and reused one service with v0.5.0 and simulated 0.5.1. On PHP 8.6.1 only v0.5.0 emitted deprecations in this control.",
+        "remaining": [
+            "Reconcile the README's PHP 7.0+ claim with the dependency floor and the missing PHP constraint. Verify the minimum and reconsider the version if support narrows.",
+            "Resolve the risky static dispatch test on PHP 8.6.1 and verify the full service-locator consumer under Duct Tape #21."
+        ]
+    }
+}

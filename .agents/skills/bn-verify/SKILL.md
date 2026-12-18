@@ -6,7 +6,9 @@ description: Verify a Bright Nucleus change in standalone PHP, Composer consumer
 # Verify a cross-package change
 
 Select the changed package and the smallest consumer path that exercises its
-contract. For example, a view change can reach a WordPress shortcode through
+contract. Start with `bin/duct-tape inventory view` and
+`bin/duct-tape doctor @pilot` for the example below. A view change can
+reach a WordPress shortcode through
 `config → view → shortcodes`. Check the package in isolation before using a
 consumer so another project's dependencies cannot supply a missing requirement.
 
@@ -72,6 +74,9 @@ For `shortcodes` and `collection`, inspect `tests/Unit`, `tests/Integration` and
 under the unit bootstrap. A missing WordPress library can terminate the
 bootstrap with a message and a successful exit status. Check counts, risky,
 incomplete and skipped tests, not just the exit code.
+Record which [T1 jobs](https://github.com/brightnucleus/duct-tape/issues/11)
+ran. Keep a passing stub or unit test separate from the
+[T3 real WordPress check](https://github.com/brightnucleus/duct-tape/issues/13).
 
 Return a matrix by consumer, source revision, runtime, test command, count and
 result. Identify the first differing behavior and any blocked environments.

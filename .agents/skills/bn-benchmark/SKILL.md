@@ -12,6 +12,14 @@ for the status of shared tooling. For a requested measurement without a harness,
 use a disposable driver and include its exact invocation and fixture in the result.
 For a planning request, specify the protocol and leave timings unclaimed.
 
+From Duct Tape use `bin/duct-tape inventory view` and
+`bin/duct-tape status view --consumers` with the selected name. Start
+with a [verified consumer pair](../../../README.md#compare-published-and-local-dependencies).
+Pass the same driver after `--` to measure inside each install. Alternate
+the order separately for comparative runs since `verify` starts with
+published dependencies. Require the [real WordPress check](https://github.com/brightnucleus/duct-tape/issues/13)
+before timing integrated rendering.
+
 ## Select one representative operation
 
 | Component | Fixed inputs | Correctness check |

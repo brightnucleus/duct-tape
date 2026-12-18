@@ -29,6 +29,21 @@ function github(string $endpoint, bool $paginate = false): array
     return json_decode($output, true, flags: JSON_THROW_ON_ERROR);
 }
 
+/** REST list endpoints return one array per page with gh --paginate --slurp. */
+function githubList(string $endpoint, callable $api): array
+{
+    $pages = $api($endpoint . (str_contains($endpoint, '?') ? '&' : '?') . 'per_page=100', true);
+    if (!$pages) {
+        throw new RuntimeException("No pages received for $endpoint.");
+    }
+    foreach ($pages as $page) {
+        if (!is_array($page) || array_values($page) !== $page) {
+            throw new RuntimeException("Incomplete list for $endpoint.");
+        }
+    }
+    return array_merge(...$pages);
+}
+
 /** Match by immutable repository ID so a rename cannot masquerade as a deletion. */
 function discover(array $previous, callable $api): array
 {
@@ -88,8 +103,7 @@ function discover(array $previous, callable $api): array
     return $repos;
 }
 
-/** Find the highest stable version reachable from this exact default-branch commit. */
-function releaseDistance(array $repo, string $head, callable $api): array
+function stableTags(array $repo, callable $api): array
 {
     $base = 'repos/brightnucleus/' . $repo['name'];
     $refs = $repo['refs'];
@@ -117,6 +131,14 @@ function releaseDistance(array $repo, string $head, callable $api): array
 
     $tags = array_filter($tags, fn($tag) => preg_match('/^v?\d+\.\d+\.\d+$/D', $tag), ARRAY_FILTER_USE_KEY);
     uksort($tags, fn($a, $b) => version_compare(ltrim($b, 'v'), ltrim($a, 'v')) ?: strcmp($a, $b));
+    return $tags;
+}
+
+/** Find the highest stable version reachable from this exact default-branch commit. */
+function releaseDistance(array $repo, string $head, callable $api, ?array $tags = null): array
+{
+    $base = 'repos/brightnucleus/' . $repo['name'];
+    $tags ??= stableTags($repo, $api);
     foreach ($tags as $tag => $sha) {
         if ($sha === $head) {
             return [$tag, 0];

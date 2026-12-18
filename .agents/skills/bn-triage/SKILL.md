@@ -10,12 +10,17 @@ to find existing decisions and avoid a second ticket for the same work.
 
 ## Establish coverage
 
-For an organization pass, enumerate every visible repository including those
-with zero items. Page through all states. GitHub's issues endpoint also returns
-PRs. Split on the `pull_request` field, distinguish merged from closed unmerged,
-and deduplicate by canonical URL. Keep Duct Tape planning issues separate from
-the upstream counts. Reconcile totals with per-repository results and report any
-inaccessible or truncated pages.
+From Duct Tape use `bin/duct-tape triage shortcodes` to see the reviewed rows
+offline. Run `bin/duct-tape triage --refresh` for the whole organization or
+add repository names to narrow it. Check `counts` for every upstream repository,
+including empty results. Keep Duct Tape planning issues outside those totals.
+Retry any names in `errors`. A partial read cannot establish closure.
+
+Follow the [backlog workflow](../../../README.md#review-upstream-work).
+Preserve the 36 issues and 8 PRs in `original`. Reconcile each canonical URL
+with its numbered Duct Tape work item. Check `later` separately. A changed
+timestamp, comment count, default branch or patch SHA calls for another
+review. An empty `changed` list still needs a current reproduction before action.
 
 ## Check each claim
 
@@ -24,7 +29,8 @@ inspect its actual diff, review threads, base, head, conflicts and checks. Compa
 the behavior at the latest published version and default branch. Check direct
 commits too. An old open report may already be fixed or only await a release.
 
-Reproduce the smallest observable difference in a disposable copy when possible.
+Use `bin/duct-tape inventory <name>` to find affected consumers and
+[compare isolated installs](../bn-verify/SKILL.md) for a reproduction.
 For a conflicting patch, test its idea against current names and contracts.
 For an installer, isolate resolution, plugin activation, data acquisition,
 parsing and lookup. A passing parser test covers only one of those steps.
@@ -38,7 +44,9 @@ parsing and lookup. A passing parser test covers only one of those steps.
 | Unsupported premise, obsolete source or optional redesign | Explain what to drop or defer and what would justify revisiting it. |
 | Missing service, credentials, fixture or maintainer decision | Mark unverified and identify the specific missing evidence. |
 
-Return one row per open item with upstream URL, evidence, recommendation,
-affected package and next step. Retain useful closed examples as regression
-cases. Before any requested tracker change, re-read the item and stop that
-action if the state, patch or scope changed. Keep other assessments moving.
+Return the evidence, proposed outcome, owner package and next step per URL.
+Retain useful closed examples as regression cases. Before an authorized
+tracker change, preview it and re-read the discussion, state and patch.
+Stop that action if the scope changed. After an interruption check the
+existing item, work link and comments before retrying. Update a matching
+record in place and skip completed actions.

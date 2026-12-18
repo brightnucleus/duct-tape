@@ -75,6 +75,9 @@ Packagist reference, PHP and extension constraints, test and style tools, and
 workflow state. Verify actual test files and recent runs. A manifest entry,
 badge or XML filename alone cannot establish that tests ran. Flag untagged
 projects and distinguish documentation-only commits from unreleased code.
+For selected leads, run `bin/duct-tape release-plan dependencies injector`
+with the relevant names to reconcile tags, Packagist and direct commits.
+Use `bin/duct-tape triage --refresh` for the upstream backlog.
 
 Report changes since the prior inventory, unresolved constraints and the
 smallest useful set of consumer checks. Keep support or retirement decisions

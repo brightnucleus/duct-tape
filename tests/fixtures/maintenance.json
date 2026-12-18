@@ -1,0 +1,102 @@
+{
+    "ranges": {
+        "dependencies": {
+            "tag": "v0.3.5",
+            "base": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
+            "head": "3dc7983bd03eea3396934d0dc0c8c7793108a690",
+            "subject": "Update for PHP 8.0+",
+            "files": [
+                ".github/workflows/code-quality.yml",
+                ".github/workflows/testing.yml",
+                ".gitignore",
+                "composer.json",
+                "composer.lock",
+                "phpcs.xml",
+                "phpcs.xml.dist",
+                "src/AbstractDependencyHandler.php",
+                "src/DependencyHandlerInterface.php",
+                "src/DependencyManager.php",
+                "src/ScriptHandler.php",
+                "src/StyleHandler.php"
+            ],
+            "published": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892"
+        },
+        "injector": {
+            "tag": "v0.5.0",
+            "base": "ae144744b04ad2ccff6355bf5364e4b848c68df5",
+            "head": "2bc329ab2b2f361da59a3fb532588271e30a4009",
+            "subject": "Improve compat with PHP 8.4",
+            "files": [
+                "phpunit.xml.dist",
+                "src/CachingReflector.php",
+                "src/Exception/InjectionException.php",
+                "src/Injector.php",
+                "tests/InjectorTest.php",
+                "tests/bootstrap.php",
+                "tests/fixtures/TestClasses.php"
+            ],
+            "published": "ae144744b04ad2ccff6355bf5364e4b848c68df5"
+        }
+    },
+    "head": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
+    "shortcodes": [
+        {
+            "number": 29,
+            "html_url": "https://github.com/brightnucleus/shortcodes/pull/29",
+            "state": "open",
+            "created_at": "2023-08-10T20:45:34Z",
+            "updated_at": "2023-08-10T20:45:34Z",
+            "comments": 0,
+            "pull_request": {
+                "merged_at": null
+            }
+        },
+        {
+            "number": 28,
+            "html_url": "https://github.com/brightnucleus/shortcodes/issues/28",
+            "state": "open",
+            "created_at": "2023-08-10T20:01:59Z",
+            "updated_at": "2023-08-10T20:01:59Z",
+            "comments": 0
+        },
+        {
+            "number": 27,
+            "html_url": "https://github.com/brightnucleus/shortcodes/pull/27",
+            "state": "closed",
+            "created_at": "2020-07-07T06:53:23Z",
+            "updated_at": "2020-07-07T14:01:58Z",
+            "comments": 0,
+            "pull_request": {
+                "merged_at": "2020-07-07T13:36:05Z"
+            }
+        },
+        {
+            "number": 24,
+            "html_url": "https://github.com/brightnucleus/shortcodes/issues/24",
+            "state": "open",
+            "created_at": "2016-10-10T17:18:50Z",
+            "updated_at": "2016-10-10T17:48:09Z",
+            "comments": 1
+        }
+    ],
+    "pull": {
+        "html_url": "https://github.com/brightnucleus/shortcodes/pull/29",
+        "updated_at": "2023-08-10T20:45:34Z",
+        "head": {
+            "sha": "9b7992585012d726323ea7787fe079335d94d002"
+        },
+        "base": {
+            "sha": "5cd4831efab6000b04d9a0305592de8e54756ad9",
+            "ref": "master"
+        },
+        "review_comments": 0
+    },
+    "merged": {
+        "html_url": "https://github.com/brightnucleus/testbed/pull/1",
+        "base": {
+            "ref": "master"
+        },
+        "merge_commit_sha": "ad00ac185b6fe2afca0b225ab43b4b6fe22f2aec",
+        "merged_at": "2016-03-29T14:14:44Z"
+    }
+}

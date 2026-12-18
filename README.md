@@ -7,8 +7,10 @@ reusable GitHub Actions and community defaults.
 
 The [roadmap and package audit](https://github.com/brightnucleus/duct-tape/issues/1)
 records the tested revisions, PHP and Composer results, and rollout order.
-Use Duct Tape to inspect packages, prepare checkouts and compare isolated
-Composer installs. Shared integration tests and benchmarks are planned.
+Use Duct Tape to inspect packages, prepare checkouts, compare isolated
+Composer installs, [review upstream work](#review-upstream-work) and
+[plan releases](#plan-independent-releases). Shared integration tests and
+benchmarks are planned.
 
 ## Set up a workspace
 
@@ -195,6 +197,104 @@ Recheck the [PHP support calendar](https://www.php.net/supported-versions.php)
 on refresh. Raising an existing PHP or WordPress minimum can exclude
 consumers. Check their constraints first, plan a breaking release where
 required and document the last compatible version and migration path.
+
+## Review upstream work
+
+```sh
+bin/duct-tape triage shortcodes
+bin/duct-tape triage --refresh
+bin/duct-tape triage --refresh country-codes
+```
+
+The first command reads the [reviewed backlog](catalog/triage.json) offline.
+The other two read GitHub with the same authenticated CLI as inventory.
+Both maintenance commands print JSON. Neither edits the catalog, issues,
+PRs, tags or releases.
+
+The 18 December 2026 audit covers 36 issues and 8 PRs. Each `original` entry
+has one canonical URL. Its repository owns the item and `work` is the Duct
+Tape issue number. The proposed outcome, evidence and next check stay beside
+the reviewed revision. A refresh counts all states for each upstream repository,
+including empty results. Duct Tape planning issues are excluded.
+
+Compare `current` with the reviewed fields. `changed` flags a different head,
+state, discussion timestamp, comment count or PR revision. `later` includes
+new arrivals, even if already closed, and older items reopened since the audit.
+Review them there without changing the original cohort. Before acting, read
+the full conversation, inspect the current diff and reproduce the claim.
+Advance a repository's `reviewedHeads` entry only after checking all its rows.
+On an interrupted tracker update, look up the canonical URL and the existing
+work item, including closed issues and comments, before retrying.
+
+## Plan independent releases
+
+```sh
+bin/duct-tape release-plan dependencies injector
+bin/duct-tape release-plan exceptions chainmail testbed
+```
+
+This live preview needs GitHub CLI access and PHP HTTPS streams for Packagist.
+It rebuilds the runtime order from current manifests and shows consumer
+constraints, changes since the highest reachable stable tag and open PRs.
+Review the actual API diff and consumer behavior before recording a version
+in [the proposals](catalog/releases.json). Each proposal pins its base tag,
+base commit and candidate commit. The planner never assigns a first version.
+
+| Result | Next check |
+| --- | --- |
+| `untagged`, `unlisted`, `needs review` | Decide whether to distribute the project, what should ship and whether any user-facing change needs a release. |
+| `blocked`, `proposed` | Review the remaining checks, migration impact and version with the maintainer. A simulation proves only the tested combination. |
+| `stale`, `conflict` | Reconcile the candidate, tags and package index. Reassess the affected proposal and hold dependent releases. |
+| `tagged`, `published` | A tag exists. Wait for the matching index entry or verify the published install. Never recreate the tag. |
+
+Both reports return nonzero for incomplete reads. Inspect `errors`, keep
+independent results and rerun just the affected names. A failed organization
+read needs a complete retry. A successful preview can still report blockers.
+
+### Rehearse the proposals
+
+The candidates are independent. The proposed `dependencies` 0.4.0 raises
+runtime requirements. The proposed `injector` 0.5.1 makes nullable types
+explicit. Both still have open checks. Use clean clones at the reported SHAs.
+
+```sh
+bin/duct-tape sync dependencies shortcodes injector service-locator
+bin/duct-tape verify shortcodes --fresh --with 'doctrine/collections:^2' \
+  --local dependencies=0.4.0 --class 'dependencies=BrightNucleus\Dependency\DependencyManager' \
+  -- php "$PWD/tests/fixtures/shortcodes.php"
+bin/duct-tape verify service-locator --fresh --local injector=0.5.1 \
+  --class 'injector=BrightNucleus\Injector\Injector' -- php "$PWD/tests/fixtures/service-locator.php"
+```
+
+The first check uses stub WordPress functions. Real rendering is tracked
+in [T3](https://github.com/brightnucleus/duct-tape/issues/13). The second
+currently stops on PHPUnit 4 and a Composer 1 plugin. For a runtime control,
+sync `service-locator` and `injector` into a disposable `--root DIR`, remove
+only `require-dev` from that copy of the consumer manifest and repeat with
+the same `--root DIR`. Report the full solve separately.
+
+### Recheck and resume
+
+Before each separately authorized publication, rerun `release-plan` for the
+package. Compare the exact SHA, base tag and commit, proposed version,
+included work, required checks and any existing GitHub release or draft with
+the approved scope. After a timeout, check those records again before taking
+another action. Record completed steps by package, version and SHA.
+
+After publication, match the tag commit to Packagist's source reference.
+Run a fresh consumer with the exact version, no local overrides and a class
+check. For example, to rehearse with the existing `dependencies` release, use
+the command below. Replace `0.3.5` with the confirmed version when it ships.
+
+```sh
+bin/duct-tape verify shortcodes --fresh --with 'brightnucleus/dependencies:0.3.5' \
+  --with 'doctrine/collections:^2' --class 'dependencies=BrightNucleus\Dependency\DependencyManager' \
+  -- php "$PWD/tests/fixtures/shortcodes.php"
+```
+
+Check the locked reference, loaded path and actual result before advancing
+consumers. Repeat without temporary compatibility constraints when resolved.
+Run `php tests/maintenance.php` for the offline W4 checks.
 
 ## Development workflows
 

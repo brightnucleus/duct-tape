@@ -171,13 +171,19 @@ function verifyClasses(string $directory, array $classes, array $paths, array $e
 {
     $probe = <<<'PHP'
 require 'vendor/autoload.php';
-echo (new ReflectionClass($argv[1]))->getFileName();
+$file = (new ReflectionClass($argv[1]))->getFileName();
+echo "\0", $file;
 PHP;
     foreach ($classes as $class => $package) {
         if (!isset($paths[$package])) {
             throw new RuntimeException("Cannot check $class. $package is absent from the install.");
         }
-        [$code, $file] = runTool([PHP_BINARY, '-r', $probe, '--', $class], $directory, $env, true);
+        [$code, $output] = runTool([PHP_BINARY, '-r', $probe, '--', $class], $directory, $env, true);
+        // Loading a class can emit deprecations. NUL separates those messages from the path.
+        [$messages, $file] = array_pad(explode("\0", $output, 2), 2, '');
+        if ($messages !== '') {
+            fwrite(STDERR, rtrim($messages) . "\n");
+        }
         $actual = !$code && $file !== '' ? realpath($file) : false;
         if (!$actual || !str_starts_with($actual, $paths[$package] . '/')) {
             throw new RuntimeException("Expected $class from {$paths[$package]}. PHP reported $file");

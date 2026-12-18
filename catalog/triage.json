@@ -1,0 +1,442 @@
+{
+    "auditedAt": "2026-12-18T10:15:13Z",
+    "reviewedHeads": {
+        "boilerplate": "f1ba44e9270d839977219e3710f8b496282263e4",
+        "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
+        "config": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
+        "contracts": "81b4d393fcede28005a57c0c177be604343efcd2",
+        "country-codes": "2b429082ebf94275394357f8e929b14644546fc5",
+        "exceptions": "2f791ebaf93f6131941b2762c61f5ac0bac89796",
+        "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
+        "injector": "2bc329ab2b2f361da59a3fb532588271e30a4009",
+        "jasper-client": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
+        "namespace-backtracer": "7a6ae55be0046385e6c689389ca8714329ee5e53",
+        "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
+        "settings": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+        "shortcodes": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
+        "view": "3e5746a4c1b1550971be60747eae42ca675eb4b3"
+    },
+    "original": [
+        {
+            "url": "https://github.com/brightnucleus/boilerplate/issues/1",
+            "work": 10,
+            "updatedAt": "2016-06-10T08:24:46Z",
+            "comments": 0,
+            "outcome": "keep",
+            "evidence": "Setup::getSetupTasks hard-codes the creation steps, including cleanup.",
+            "next": "Compare the library and WordPress profiles after the CI pilots. Identify steps that need switches."
+        },
+        {
+            "url": "https://github.com/brightnucleus/chainmail/issues/9",
+            "work": 29,
+            "updatedAt": "2016-02-10T10:34:00Z",
+            "comments": 0,
+            "outcome": "defer",
+            "evidence": "The old duplication report proposes a shared base class without a behavior failure.",
+            "next": "Find a repeated defect in sections and templates before extracting an abstraction."
+        },
+        {
+            "url": "https://github.com/brightnucleus/chainmail/issues/10",
+            "work": 29,
+            "updatedAt": "2016-02-10T10:34:45Z",
+            "comments": 0,
+            "outcome": "propose closure",
+            "evidence": "ChainMail already uses ConfigFactory and ConfigInterface on the untagged branch.",
+            "next": "Render a local template with supplied configuration and no mail transport."
+        },
+        {
+            "url": "https://github.com/brightnucleus/config/issues/15",
+            "work": 16,
+            "updatedAt": "2016-02-19T15:54:10Z",
+            "comments": 0,
+            "outcome": "combine",
+            "evidence": "The nested validation question overlaps the schema request in #18. The current schema handles required keys and defaults.",
+            "next": "Test nested missing keys, type errors and valid defaults under #18."
+        },
+        {
+            "url": "https://github.com/brightnucleus/config/issues/18",
+            "work": 16,
+            "updatedAt": "2016-08-11T10:46:09Z",
+            "comments": 1,
+            "outcome": "keep",
+            "evidence": "Required keys and defaults only cover part of the requested schema. The discussion links #15.",
+            "next": "Specify optional keys, nested types and callback behavior in one set of cases."
+        },
+        {
+            "url": "https://github.com/brightnucleus/config/issues/19",
+            "work": 16,
+            "updatedAt": "2016-08-11T10:47:51Z",
+            "comments": 0,
+            "outcome": "narrow",
+            "evidence": "The request combines introductory usage with a complete reference site.",
+            "next": "Run the README examples and list gaps in file loading, merge and schema documentation."
+        },
+        {
+            "url": "https://github.com/brightnucleus/config/issues/20",
+            "work": 16,
+            "updatedAt": "2016-10-10T17:13:50Z",
+            "comments": 0,
+            "outcome": "defer",
+            "evidence": "Replacing OptionsResolver assumes a limitation or plugin conflict that still needs a current example.",
+            "next": "Check modern nested resolution and reproduce a two-plugin conflict before replacing it."
+        },
+        {
+            "url": "https://github.com/brightnucleus/config/issues/22",
+            "work": 16,
+            "updatedAt": "2022-10-20T11:11:06Z",
+            "comments": 3,
+            "outcome": "keep",
+            "evidence": "ConfigFactory skips unreadable files. PR 27 handled a null argument, leaving missing-file behavior open.",
+            "next": "Compare one missing file with fallback across multiple files before proposing strict errors."
+        },
+        {
+            "url": "https://github.com/brightnucleus/contracts/issues/1",
+            "work": 15,
+            "updatedAt": "2016-02-17T14:46:28Z",
+            "comments": 0,
+            "outcome": "defer",
+            "evidence": "A required dequeue method would break existing Enqueueable implementations.",
+            "next": "Find a consumer that needs reversal and test an optional interface separately."
+        },
+        {
+            "url": "https://github.com/brightnucleus/contracts/issues/2",
+            "work": 15,
+            "updatedAt": "2016-06-12T14:40:30Z",
+            "comments": 2,
+            "outcome": "defer",
+            "evidence": "The discussion identifies registrations whose side effects cannot be undone. Registerable has no reversal contract.",
+            "next": "Test a reversible registration and a separate optional interface before changing implementers."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/1",
+            "work": 24,
+            "updatedAt": "2016-03-04T09:23:23Z",
+            "comments": 0,
+            "outcome": "combine",
+            "evidence": "Installation writes into vendor. The report describes mkdir failure and #7 also mentions read-only targets.",
+            "next": "Test an unwritable destination on first install and retry alongside #7 and #16."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/7",
+            "work": 24,
+            "updatedAt": "2020-11-16T12:24:00Z",
+            "comments": 6,
+            "outcome": "combine",
+            "evidence": "The discussion reproduces a US fallback after deleting the database. Lookup can hide a failed install.",
+            "next": "Compare a missing map with an unknown country and an explicit fallback."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/8",
+            "work": 24,
+            "updatedAt": "2019-10-23T14:23:12Z",
+            "comments": 0,
+            "outcome": "keep",
+            "evidence": "The fixture maps Virgin Islands, U.S. to VI but lookup returns the sentinel with or without PR 21. Config splits periods.",
+            "next": "Test literal punctuation in both lookup directions independently of downloads."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/12",
+            "work": 24,
+            "updatedAt": "2024-04-24T17:48:19Z",
+            "comments": 3,
+            "outcome": "keep",
+            "evidence": "The plugin requires Composer plugin API 1. Its class lacks deactivate and uninstall.",
+            "next": "Exercise clean install, update and removal on Composer 2 with offline data."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/pull/13",
+            "work": 24,
+            "updatedAt": "2026-01-18T08:01:10Z",
+            "comments": 4,
+            "patch": "35fe5157580b5c5afd4a712807664b750702b038",
+            "base": "2b429082ebf94275394357f8e929b14644546fc5",
+            "reviewComments": 0,
+            "outcome": "supersede",
+            "evidence": "The proposed URL returned HTTP 404 HTML, as did the current URL and the identical change in PR 17.",
+            "next": "Verify source terms and CSV contents before replacing the downloader."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/14",
+            "work": 24,
+            "updatedAt": "2021-07-07T08:48:30Z",
+            "comments": 0,
+            "outcome": "keep",
+            "evidence": "The parser assumes a second CSV field. The current download returned HTML.",
+            "next": "Reject HTML, empty files and short rows while preserving a known-good map."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/16",
+            "work": 24,
+            "updatedAt": "2021-07-07T09:09:22Z",
+            "comments": 0,
+            "outcome": "combine",
+            "evidence": "No executable suite covers the install and lookup failures in #1, #7 and #8.",
+            "next": "Collect offline fixtures for malformed input, missing data and both lookup directions."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/pull/17",
+            "work": 24,
+            "updatedAt": "2022-05-06T18:21:19Z",
+            "comments": 0,
+            "patch": "242abdb719728d7eb305fadd9d5405be35c31c3b",
+            "base": "2b429082ebf94275394357f8e929b14644546fc5",
+            "reviewComments": 0,
+            "outcome": "supersede",
+            "evidence": "This matches PR 13 byte for byte. The replacement also returns HTTP 404.",
+            "next": "Evaluate one deterministic source under the same delivery decision as PR 13."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/pull/18",
+            "work": 24,
+            "updatedAt": "2022-05-27T06:36:07Z",
+            "comments": 0,
+            "patch": "3cf17d82c0dbf671f4970f3f3fb02e388be3b6ce",
+            "base": "2b429082ebf94275394357f8e929b14644546fc5",
+            "reviewComments": 0,
+            "outcome": "drop",
+            "evidence": "Removing the plugin API constraint leaves the Composer 1 lifecycle implementation in place.",
+            "next": "Verify the chosen Composer 2 installation path under #12 before retiring the patch."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/pull/19",
+            "work": 24,
+            "updatedAt": "2023-12-09T07:11:17Z",
+            "comments": 0,
+            "patch": "596c0f22e50c63c25830a37426e2bb35823113c0",
+            "base": "2b429082ebf94275394357f8e929b14644546fc5",
+            "reviewComments": 0,
+            "outcome": "refresh",
+            "evidence": "Only the plugin API range changes to ^2. The required lifecycle methods are absent.",
+            "next": "Retain the Composer 2 goal and test the full lifecycle if the plugin stays."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/issues/20",
+            "work": 24,
+            "updatedAt": "2026-01-18T07:59:25Z",
+            "comments": 1,
+            "outcome": "keep",
+            "evidence": "Three calls to str_getcsv without an escape argument produced three deprecations on the CSV fixture.",
+            "next": "Run the quoted comma and apostrophe fixture with the change in PR 21."
+        },
+        {
+            "url": "https://github.com/brightnucleus/country-codes/pull/21",
+            "work": 24,
+            "updatedAt": "2026-12-18T08:20:46Z",
+            "comments": 0,
+            "patch": "012d86bcbc516d7b15e54f1fb4889540f75e7283",
+            "base": "2b429082ebf94275394357f8e929b14644546fc5",
+            "reviewComments": 0,
+            "outcome": "reuse",
+            "evidence": "An explicit escape argument removed all three notices with identical generated bytes on PHP 8.5 and 8.6. Lookup #8 still fails.",
+            "next": "Retain attribution and add escaped quote and malformed-row cases before applying."
+        },
+        {
+            "url": "https://github.com/brightnucleus/exceptions/issues/1",
+            "work": 15,
+            "updatedAt": "2016-06-08T09:21:08Z",
+            "comments": 0,
+            "outcome": "propose closure",
+            "evidence": "The changelog records removal of beberlei/assert in 0.2.5. The current manifest omits it.",
+            "next": "Confirm the tagged dependency list and error-path tests before closing."
+        },
+        {
+            "url": "https://github.com/brightnucleus/geolite2-country/issues/3",
+            "work": 25,
+            "updatedAt": "2018-02-02T14:16:05Z",
+            "comments": 0,
+            "outcome": "combine",
+            "evidence": "Switching the historical HTTP endpoints to HTTPS alone does not address the licensed download in #4.",
+            "next": "Check the official updater and current terms with #4."
+        },
+        {
+            "url": "https://github.com/brightnucleus/geolite2-country/issues/4",
+            "work": 25,
+            "updatedAt": "2020-03-04T10:39:51Z",
+            "comments": 4,
+            "outcome": "keep",
+            "evidence": "The installed updater expects a legacy compressed database and MD5. The discussion identifies changed access requirements.",
+            "next": "Choose an updater or migration target before testing synthetic archives."
+        },
+        {
+            "url": "https://github.com/brightnucleus/geolite2-country/pull/5",
+            "work": 25,
+            "updatedAt": "2020-03-04T10:40:35Z",
+            "comments": 0,
+            "patch": "7782e64a3c860fe9812475ae2b4f22d22417d175",
+            "base": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
+            "reviewComments": 0,
+            "outcome": "refresh",
+            "evidence": "The archive and SHA-256 ideas are useful. The patch takes a key from the root manifest, can log the expanded URL and leaves plugin API 1.",
+            "next": "Review delivery under #4 and test missing configuration and corrupt archives without real credentials."
+        },
+        {
+            "url": "https://github.com/brightnucleus/injector/issues/2",
+            "work": 21,
+            "updatedAt": "2017-06-06T06:02:51Z",
+            "comments": 1,
+            "outcome": "propose closure",
+            "evidence": "The maintainer explained bootstrap wiring versus passing an injector into application code.",
+            "next": "Preserve the explanation and confirm there is no outstanding example request."
+        },
+        {
+            "url": "https://github.com/brightnucleus/jasper-client/issues/1",
+            "work": 28,
+            "updatedAt": "2018-09-04T11:02:40Z",
+            "comments": 0,
+            "outcome": "unverified",
+            "evidence": "GetLineInformation types exist under Other. The configured WSDL list does not identify an authoritative endpoint.",
+            "next": "Obtain an approved WSDL or service contract and verify the operation binding."
+        },
+        {
+            "url": "https://github.com/brightnucleus/namespace-backtracer/issues/1",
+            "work": 22,
+            "updatedAt": "2016-06-18T07:13:37Z",
+            "comments": 0,
+            "outcome": "keep",
+            "evidence": "The existing tests use supplied traces and overrides. Real nested calls remain uncovered.",
+            "next": "Call across two namespaces and check global fallback without PHPUnit frames."
+        },
+        {
+            "url": "https://github.com/brightnucleus/phpfeature/issues/1",
+            "work": 27,
+            "updatedAt": "2016-01-14T07:44:43Z",
+            "comments": 0,
+            "outcome": "combine",
+            "evidence": "The code still uses version_compare. A difference affecting real PHP releases needs an example.",
+            "next": "Specify strict bounds and prerelease cases with #3 before choosing a comparator."
+        },
+        {
+            "url": "https://github.com/brightnucleus/phpfeature/issues/2",
+            "work": 27,
+            "updatedAt": "2016-01-14T07:45:52Z",
+            "comments": 0,
+            "outcome": "keep if maintained",
+            "evidence": "The known feature list stops at PHP 7.3. The PHP 5.2 family is legacy.",
+            "next": "Confirm a current consumer and authoritative version data before expanding the list."
+        },
+        {
+            "url": "https://github.com/brightnucleus/phpfeature/issues/3",
+            "work": 27,
+            "updatedAt": "2016-03-31T16:46:20Z",
+            "comments": 1,
+            "outcome": "reassess",
+            "evidence": "The maintainer noted progress in 0.2.5 after the original minimum-version report.",
+            "next": "Check >5.4.2 and prereleases against actual release data with #1."
+        },
+        {
+            "url": "https://github.com/brightnucleus/phpfeature/issues/5",
+            "work": 27,
+            "updatedAt": "2016-01-14T10:21:49Z",
+            "comments": 1,
+            "outcome": "defer",
+            "evidence": "The discussion allows alternative feature data through ConfigInterface. Constants could introduce a second list.",
+            "next": "Decide the source of truth and maintenance status before exposing names."
+        },
+        {
+            "url": "https://github.com/brightnucleus/phpfeature/issues/7",
+            "work": 27,
+            "updatedAt": "2016-02-10T10:17:57Z",
+            "comments": 0,
+            "outcome": "propose closure",
+            "evidence": "The historical Codacy threshold on validate has no current failing behavior attached.",
+            "next": "Revisit only if a current measurement and a validation example justify it."
+        },
+        {
+            "url": "https://github.com/brightnucleus/phpfeature/issues/8",
+            "work": 27,
+            "updatedAt": "2016-02-10T10:18:22Z",
+            "comments": 0,
+            "outcome": "propose closure",
+            "evidence": "The old NPath score for checkRequirement predates the current minimum-version review.",
+            "next": "Measure the current implementation and check the boundary cases in #3 first."
+        },
+        {
+            "url": "https://github.com/brightnucleus/settings/issues/3",
+            "work": 20,
+            "updatedAt": "2016-09-13T06:58:47Z",
+            "comments": 0,
+            "outcome": "keep",
+            "evidence": "The usage section is still a placeholder.",
+            "next": "Run an example registering a menu, section and field in WordPress."
+        },
+        {
+            "url": "https://github.com/brightnucleus/settings/issues/4",
+            "work": 20,
+            "updatedAt": "2016-09-13T07:00:20Z",
+            "comments": 0,
+            "outcome": "defer",
+            "evidence": "Generic field templates would change the current caller-supplied view contract.",
+            "next": "Cover custom and missing views before choosing any default."
+        },
+        {
+            "url": "https://github.com/brightnucleus/settings/pull/6",
+            "work": 20,
+            "updatedAt": "2024-03-22T14:59:42Z",
+            "comments": 0,
+            "patch": "2ded5918552ac654b518b06b3bbaca8e6cddf75f",
+            "base": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+            "reviewComments": 0,
+            "outcome": "reuse",
+            "evidence": "The patch applies cleanly and removes three interpolation deprecations. The nullable constructor notice remains.",
+            "next": "Test menu and submenu callbacks and cover the constructor separately."
+        },
+        {
+            "url": "https://github.com/brightnucleus/shortcodes/issues/24",
+            "work": 19,
+            "updatedAt": "2016-10-10T17:48:09Z",
+            "comments": 1,
+            "outcome": "defer",
+            "evidence": "The existing template loader supports theme overrides. Equivalent view behavior is unproven.",
+            "next": "Compare child theme, parent theme and fallback lookup before removing the loader."
+        },
+        {
+            "url": "https://github.com/brightnucleus/shortcodes/issues/28",
+            "work": 19,
+            "updatedAt": "2023-08-10T20:01:59Z",
+            "comments": 0,
+            "outcome": "keep",
+            "evidence": "A factory expecting options receives a config key as a named argument and fails on PHP 8.",
+            "next": "Cover mismatched parameter names and verify argument order with PR 29."
+        },
+        {
+            "url": "https://github.com/brightnucleus/shortcodes/pull/29",
+            "work": 19,
+            "updatedAt": "2023-08-10T20:45:34Z",
+            "comments": 0,
+            "patch": "9b7992585012d726323ea7787fe079335d94d002",
+            "base": "5cd4831efab6000b04d9a0305592de8e54756ad9",
+            "reviewComments": 0,
+            "outcome": "refresh",
+            "evidence": "The patch conflicts with current names. Applying array_values only at the callable boundary produced a parser successfully.",
+            "next": "Preserve attribution and named mappings on the class and injector paths."
+        },
+        {
+            "url": "https://github.com/brightnucleus/view/issues/2",
+            "work": 17,
+            "updatedAt": "2019-07-16T18:12:03Z",
+            "comments": 3,
+            "outcome": "defer",
+            "evidence": "The request combines existing context merging with new lazy evaluation and cache semantics.",
+            "next": "Characterize precedence for global and local context before specifying caching."
+        },
+        {
+            "url": "https://github.com/brightnucleus/view/issues/3",
+            "work": 17,
+            "updatedAt": "2016-05-30T05:45:47Z",
+            "comments": 0,
+            "outcome": "narrow",
+            "evidence": "The report asks whether rendering returns or echoes output across AbstractView and the facade.",
+            "next": "Capture both output and return values through the interface, facade and concrete views."
+        },
+        {
+            "url": "https://github.com/brightnucleus/view/issues/4",
+            "work": 17,
+            "updatedAt": "2017-11-13T13:38:12Z",
+            "comments": 5,
+            "outcome": "narrow",
+            "evidence": "Doctrine Collections 3 changes add to void and prevents loading Locations. The same evidence does not implicate Finder.",
+            "next": "Check bounds or adaptation with Doctrine 2 and 3, then test independent plugin load orders."
+        }
+    ],
+    "later": []
+}

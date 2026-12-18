@@ -10,6 +10,23 @@ only for an implementation request. Check the package's own instructions,
 its [support decision](https://github.com/brightnucleus/duct-tape/issues/6)
 and the latest tag before changing a compatibility promise.
 
+Start in Duct Tape. Substitute the selected package for `config`.
+
+```sh
+bin/duct-tape inventory config
+bin/duct-tape triage --refresh config
+bin/duct-tape doctor config
+bin/duct-tape status config --consumers
+```
+
+Use [selective sync](../../../README.md#set-up-a-workspace) for missing
+clones. Compare `bin/duct-tape verify config` with
+`bin/duct-tape verify config --fresh`. Append the package's actual test
+command after `--` when available. Check the same PHP versions, dependency
+sets and executable test counts as [T1](https://github.com/brightnucleus/duct-tape/issues/11).
+Keep [T2 style checks](https://github.com/brightnucleus/duct-tape/issues/12)
+separate from behavior changes.
+
 ## Separate the failure modes
 
 Use a clean disposable copy for experiments. Record the revision, actual
