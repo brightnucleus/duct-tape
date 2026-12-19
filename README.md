@@ -1,5 +1,9 @@
 # Bright Nucleus Duct Tape
 
+**[Resume work](STATUS.md)** to see where we stopped, what is still local,
+what to check next and which changes reached GitHub. The
+[decision log](docs/decisions.md) explains the compatibility and release policy.
+
 Start here for changes that span Bright Nucleus packages. Each package keeps its
 own Git history, Composer dependencies, tests and releases. The existing
 [organization repository](https://github.com/brightnucleus/.github) hosts
@@ -325,27 +329,41 @@ read needs a complete retry. A successful preview can still report blockers.
 
 ### Rehearse the proposals
 
-The candidates are independent. The proposed `dependencies` 0.4.0 raises
-runtime requirements. The `injector` 0.6.0 proposal would replace the
-documented PHP 7.0 minimum with 8.0. Its current commit makes nullable
-types explicit and still lacks the PHP constraint. Both proposals have
-open checks. Use clean clones at the reported SHAs.
+The proposed `dependencies` 0.4.0 raises runtime requirements. Check
+Shortcodes against the published and local packages at the reported SHAs.
 
 ```sh
-bin/duct-tape sync dependencies shortcodes injector service-locator
+bin/duct-tape sync dependencies shortcodes
 bin/duct-tape verify shortcodes --fresh --with 'doctrine/collections:^2' \
   --local dependencies=0.4.0 --class 'dependencies=BrightNucleus\Dependency\DependencyManager' \
   -- php "$PWD/tests/fixtures/shortcodes.php"
-bin/duct-tape verify service-locator --fresh --local injector=0.6.0 \
-  --class 'injector=BrightNucleus\Injector\Injector' -- php "$PWD/tests/fixtures/service-locator.php"
 ```
 
-The first check uses stub WordPress functions. The [T3 consumer](docs/wordpress.md)
-compares the released and local `dependencies` packages in real WordPress. The second
-currently stops on PHPUnit 4 and a Composer 1 plugin. For a runtime control,
-sync `service-locator` and `injector` into a disposable `--root DIR`, remove
-only `require-dev` from that copy of the consumer manifest and repeat with
-the same `--root DIR`. Report the full solve separately.
+This check uses stub WordPress functions. The [T3 consumer](docs/wordpress.md)
+compares the same packages in real WordPress.
+
+Use [Injector 1d9cacc](https://github.com/brightnucleus/injector/commit/1d9cacc57253fe6674f7daf78c75d5085d845e8b)
+and [Service Locator 38ee356](https://github.com/brightnucleus/service-locator/commit/38ee3567a343f429c71b8e98c536d5ce1db917c0)
+to rehearse the [P7](https://github.com/brightnucleus/duct-tape/issues/21)
+proposals for 0.6.0 and 0.4.0 respectively. Both declare PHP 8.0 or later.
+On PHP 8.5, run the comparison with and without `--fresh` to check both
+the current solve and the development lock. Verify the revisions after sync.
+
+```sh
+bin/duct-tape sync injector service-locator
+bin/duct-tape verify service-locator --fresh --local injector=0.6.0 \
+  --class 'injector=BrightNucleus\Injector\Injector' \
+  -- php -d error_reporting=-1 "$PWD/tests/fixtures/service-locator.php"
+```
+
+Check the loaded Injector paths and diagnostics even on exit zero. The
+[provider fixture](tests/fixtures/service-locator.php) registers a shared
+alias, checks lazy construction and reuse, and distinguishes missing
+services from failed injections. It reports the Pimple and container
+interface versions. Injector v0.5.0 emits PHP deprecations. On PHP 8.0,
+record the [Config v0.5.1 failure](https://github.com/brightnucleus/duct-tape/issues/16)
+and repeat the fresh comparison with `--with brightnucleus/config:0.5.0`.
+Recheck without the pin once the Config fix ships.
 
 ### Recheck and resume
 

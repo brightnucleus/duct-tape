@@ -372,20 +372,21 @@
         "id": 57315926,
         "branch": "master",
         "archived": false,
-        "head": "2bc329ab2b2f361da59a3fb532588271e30a4009",
+        "head": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
         "tag": "v0.5.0",
-        "ahead": 1,
+        "ahead": 2,
         "package": "brightnucleus/injector",
         "type": "library",
         "require": {
             "brightnucleus/config": ">=0.4",
             "brightnucleus/exceptions": ">=0.4",
-            "friendsofphp/proxy-manager-lts": "^1"
+            "friendsofphp/proxy-manager-lts": "^1",
+            "php": ">=8.0"
         },
         "require-dev": {
             "malukenho/docheader": "^1",
             "php-parallel-lint/php-parallel-lint": "^1.4",
-            "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+            "phpunit/phpunit": "^9.6",
             "squizlabs/php_codesniffer": "^3",
             "yoast/phpunit-polyfills": "^3"
         },
@@ -393,7 +394,7 @@
             "test": "vendor/bin/phpunit --colors",
             "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 1,
+        "testFiles": 2,
         "configs": {
             "phpcs.xml.dist": "present",
             "phpunit.xml.dist": "present"
@@ -625,9 +626,9 @@
         "id": 64695383,
         "branch": "master",
         "archived": false,
-        "head": "6adc14e3a0fa9d71cef4c9fdab10ec0c1bba69ae",
+        "head": "38ee3567a343f429c71b8e98c536d5ce1db917c0",
         "tag": "v0.3.1",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/service-locator",
         "type": "library",
         "require": {
@@ -635,14 +636,18 @@
             "brightnucleus/exceptions": ">=0.2",
             "brightnucleus/injector": ">=0.3",
             "container-interop/container-interop": "^1",
+            "php": ">=8.0",
             "pimple/pimple": "^3",
             "psr/log": "^1"
         },
         "require-dev": {
-            "php-composter/php-composter-phpcs-psr2": ">=0.2.0",
-            "phpunit/phpunit": "~4"
+            "phpunit/phpunit": "^9.6",
+            "squizlabs/php_codesniffer": "^3.13"
         },
-        "testFiles": 0,
+        "scripts": {
+            "test": "phpunit"
+        },
+        "testFiles": 1,
         "configs": {
             "phpcs.xml.dist": "present",
             "phpunit.xml": "present"

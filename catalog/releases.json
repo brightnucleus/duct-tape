@@ -38,14 +38,13 @@
     "injector": {
         "tag": "v0.5.0",
         "base": "ae144744b04ad2ccff6355bf5364e4b848c68df5",
-        "head": "2bc329ab2b2f361da59a3fb532588271e30a4009",
+        "head": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
         "version": "0.6.0",
-        "rationale": "Use a new pre-1.0 minor to replace the documented PHP 7.0+ promise with PHP >=8.0. The current commit preserves null defaults, argument names and interpolation keys but still omits a PHP constraint.",
-        "consumers": "Service Locator >=0.3 admits 0.6.0. A ^0.5 constraint excludes it. Even v0.5.0 fails a fresh PHP 7.4 solve because Exceptions >=0.4 requires PHP >=8.0.",
-        "evidence": "The injector suite ran 120 tests with 200 assertions. PHP 8.5.4 passed and 8.6.1 flagged one risky result. A disposable copy declaring PHP >=8.0 as simulated 0.6.0 passed the cold and warm Injector workloads and the runtime-only Service Locator check on PHP 8.5.4. The full install is blocked on PHPUnit 4 and PHPCS 2 advisories (#21).",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0 and exclude Laminas Code below 4.0, which can generate invalid mixed types in PHP 8 proxies. Preserve static receiver inspection, shared objects and cache behavior while fixing dispatch, type resolution and retries after failed construction.",
+        "consumers": "Service Locator requires Injector >=0.3 and admits 0.6.0. A ^0.5 constraint excludes it. Exceptions >=0.4 prevents a fresh v0.5.0 install on PHP 7.4. Injector v0.4.3 and Service Locator v0.3.1 passed the provider check on PHP 7.4.33 with gettext.",
+        "evidence": "P7 (#21) passed 129 tests and 232 assertions on PHP 8.0–8.6 with compatible Config versions. All 154 public and protected members matched v0.5.0. The provider comparison passed against v0.5.0, 2bc329a and this commit. Only v0.5.0 emitted deprecations on PHP 8.5.4.",
         "remaining": [
-            "Declare PHP >=8.0, update the README and candidate commit, and verify the minimum and migration path.",
-            "Resolve the risky static dispatch test on PHP 8.6.1 and verify the full service-locator consumer under Duct Tape #21."
+            "Recheck fresh PHP 8.0 installs after Config 0.5.2 (#16)."
         ]
     },
     "invoker": {
@@ -57,6 +56,19 @@
         "consumers": "admin-page >=0.2.0, dependencies >=0.2, settings >=0.1 and shortcodes >=0.2 accept 0.3.1. No new release of exceptions or contracts is required.",
         "evidence": "P1 (#15) passed 54 Invoker tests on PHP 8.0–8.6. Both dependencies and shortcodes passed with the candidate and released packages with gettext. Without gettext only the candidate preserved the expected errors in both consumers. The WordPress checks passed on 6.0.19 and 7.2 with Doctrine Collections 2.6.0.",
         "remaining": []
+    },
+    "service-locator": {
+        "tag": "v0.3.1",
+        "base": "6adc14e3a0fa9d71cef4c9fdab10ec0c1bba69ae",
+        "head": "38ee3567a343f429c71b8e98c536d5ce1db917c0",
+        "version": "0.4.0",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Preserve provider registration, lazy creation, Pimple 3, Container Interop 1.x and exception contracts. Error handling now works without gettext.",
+        "consumers": "No direct consumers in the catalog. Keep ^0.3 with Injector ^0.4 on PHP 7.4. Use Pimple 3.6.2 on PHP 8.5 and 8.6. Interop 1.2 requires psr/container 1.x. A contract migration needs separate review.",
+        "evidence": "P7 (#21) passed seven tests and 30 assertions on PHP 8.0–8.6 with compatible Config versions. All 53 public and protected members matched v0.3.1. The real provider fixture verified mappings, lazy service creation, shared dependencies and lookup errors with published and local Injector.",
+        "remaining": [
+            "Recheck PHP 8.0 after Config 0.5.2 (#16). Verify the published Injector 0.6.0 and refresh the development lock.",
+            "Reconcile the GitHub dependency alerts reported at push with the updated lock. Composer flagged the abandoned Interop package."
+        ]
     },
     "settings": {
         "tag": "v0.1.5",
