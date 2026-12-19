@@ -365,6 +365,32 @@ record the [Config v0.5.1 failure](https://github.com/brightnucleus/duct-tape/is
 and repeat the fresh comparison with `--with brightnucleus/config:0.5.0`.
 Recheck without the pin once the Config fix ships.
 
+For [P9](https://github.com/brightnucleus/duct-tape/issues/23), compare the
+published and local packages in Admin Page's dependency graph on PHP 8.5.
+Use the existing checkouts of the six dependencies below. The Exceptions
+version simulates the current checkout against its published API.
+
+```sh
+bin/duct-tape verify admin-page --fresh \
+  --local validation=0.2.0 --local keys=0.2.0 --local values=0.3.0 \
+  --local options-store=0.2.0 --local config=0.5.2 --local exceptions=0.4.0 \
+  --class 'validation=BrightNucleus\Validation\Validatable' \
+  --class 'keys=BrightNucleus\Keys\Key' --class 'values=BrightNucleus\Values\Value\StringValue' \
+  --class 'options-store=BrightNucleus\OptionsStore\ConfigurableOptionsStore' \
+  --class 'config=BrightNucleus\Config\Config' \
+  --class 'exceptions=BrightNucleus\Exception\ExceptionInterface' \
+  -- php -d error_reporting=-1 "$PWD/tests/fixtures/options-store.php"
+```
+
+The [storage fixture](tests/fixtures/options-store.php) uses in-memory
+WordPress stubs. It reads a v0.1.2 key, saves a label and an integer,
+clears the identity map and checks the escaped output. Expect v0.1.12
+of Options Store to reject its own stored `"42"`. The candidate must
+return the integer `42` and preserve the stored string. Check both output
+lines and the six class paths in each install. See [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization)
+before updating Keys on a shared store. Real WordPress results and the
+separate Form constraint check are in [P9](https://github.com/brightnucleus/duct-tape/issues/23).
+
 ### Recheck and resume
 
 Before each separately authorized publication, rerun `release-plan` for the

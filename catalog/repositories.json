@@ -471,18 +471,22 @@
         "id": 96251442,
         "branch": "master",
         "archived": false,
-        "head": "1eb8043fea7a61b7ef17a8a2496e3fba79723762",
+        "head": "255663fcd385e97a58d8ac82c703ab6b45787818",
         "tag": "v0.1.2",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/keys",
         "type": "library",
         "require": {
             "brightnucleus/exceptions": ">=0.2",
             "brightnucleus/validation": ">=0.1",
+            "php": ">=8.0",
             "ramsey/uuid": "^3"
         },
         "require-dev": {
-            "phpunit/phpunit": "~6"
+            "phpunit/phpunit": "^9.6"
+        },
+        "scripts": {
+            "test": "phpunit"
         },
         "testFiles": 2,
         "configs": {
@@ -563,9 +567,9 @@
         "id": 81198565,
         "branch": "master",
         "archived": false,
-        "head": "9a9ef2a160bbacd69fe3e9db0be8ed89e6905ef1",
+        "head": "0840b0dfba04980a479031bd52ebc25aa0a5a96e",
         "tag": "v0.1.12",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/options-store",
         "type": "library",
         "require": {
@@ -573,12 +577,16 @@
             "brightnucleus/exceptions": ">=0.2",
             "brightnucleus/keys": ">=0.1",
             "brightnucleus/values": ">=0.2",
-            "doctrine/collections": "^1.4"
+            "doctrine/collections": "^1.4",
+            "php": ">=8.0"
         },
         "require-dev": {
-            "phpunit/phpunit": "~6"
+            "phpunit/phpunit": "^9.6"
         },
-        "testFiles": 3,
+        "scripts": {
+            "test": "phpunit"
+        },
+        "testFiles": 4,
         "configs": {
             "phpunit.xml": "present"
         }
@@ -791,18 +799,22 @@
         "id": 96251077,
         "branch": "master",
         "archived": false,
-        "head": "5c9be02c942da6c88bbbe30ab314441e535677f2",
+        "head": "fd1431a35ea9cf7e4ca2c0c5729c3c7b88c81875",
         "tag": "v0.1.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/validation",
         "type": "library",
         "require": {
-            "brightnucleus/exceptions": ">=0.2"
+            "brightnucleus/exceptions": ">=0.2",
+            "php": ">=8.0"
         },
         "require-dev": {
-            "phpunit/phpunit": "~6"
+            "phpunit/phpunit": "^9.6"
         },
-        "testFiles": 0,
+        "scripts": {
+            "test": "phpunit"
+        },
+        "testFiles": 1,
         "configs": {
             "phpunit.xml": "present"
         }
@@ -811,18 +823,22 @@
         "id": 81199096,
         "branch": "master",
         "archived": false,
-        "head": "e9bdfbec949f6f964631aacaccaa98a0f13d916f",
+        "head": "bcd983e0629e3b92bd60484c39fbbadadda22a7d",
         "tag": "v0.2.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/values",
         "type": "library",
         "require": {
             "brightnucleus/exceptions": ">=0.2",
             "brightnucleus/validation": ">=0.1",
-            "doctrine/collections": "^1.4"
+            "doctrine/collections": "^1.4",
+            "php": ">=8.0"
         },
         "require-dev": {
-            "phpunit/phpunit": "^6"
+            "phpunit/phpunit": "^9.6"
+        },
+        "scripts": {
+            "test": "phpunit"
         },
         "testFiles": 4,
         "configs": {

@@ -30,11 +30,11 @@
         "injector":            {"role": "library", "support": "maintained", "checkExtensions": ["gettext"], "note": "Propose Injector 0.6.0 for PHP 8.0+. On PHP 7.4 use 0.4.x because v0.5.0 requires Exceptions 0.4. Check the optional APC cache separately."},
         "invoker":             {"role": "library", "support": "maintained", "checkExtensions": ["gettext"]},
         "jasper-client":       {"role": "library", "support": "review", "checkExtensions": ["soap"], "note": "The unfinished client depends on the external Jasper service."},
-        "keys":                {"role": "library", "support": "maintained"},
+        "keys":                {"role": "library", "support": "maintained", "note": "Propose 0.2.0 for PHP 8.0+. Keep ^0.1 until all readers of shared PHP records can upgrade together. See D7 in docs/decisions.md."},
         "localization":        {"role": "library", "support": "maintained", "wordpress": true},
         "mime-types":          {"role": "composer plugin", "support": "review", "checkExtensions": ["curl"]},
         "namespace-backtracer":{"role": "library", "support": "maintained", "note": "Propose 0.2.0 for PHP 8.0+. The nested caller and global fallback checks passed with v0.1.1 on PHP 7.4."},
-        "options-store":       {"role": "library", "support": "experimental", "wordpress": true, "note": "WordPress applies to the WordPress option repository."},
+        "options-store":       {"role": "library", "support": "experimental", "wordpress": true, "note": "WordPress applies to the WordPress option repository. Recheck the experimental 0.2.0 proposal after Config and Values. Keep ^0.1 on PHP 7.4."},
         "php-releases":        {"role": "composer plugin", "support": "legacy", "checkExtensions": ["curl", "dom"]},
         "phpfeature":          {"role": "library", "support": "legacy", "note": "The README targets PHP 5.2 at runtime and 5.3.2 for development."},
         "service-locator":     {"role": "library", "support": "maintained", "checkExtensions": ["gettext"], "note": "Propose Service Locator 0.4.0 for PHP 8.0+. The PHP 7.4 provider check passed with Service Locator 0.3.1, Injector 0.4.3 and gettext."},
@@ -42,8 +42,8 @@
         "shortcodes":          {"role": "library", "support": "maintained", "wordpress": true},
         "static-facade":       {"role": "library", "support": "maintained", "note": "Propose 0.2.0 for PHP 8.0+ and named argument forwarding. On PHP 7.4 the consumer passed with v0.1.1 and Exceptions v0.3.0."},
         "testbed":             {"role": "test consumer", "support": "experimental", "wordpress": true},
-        "validation":          {"role": "library", "support": "maintained"},
-        "values":              {"role": "library", "support": "experimental", "checkExtensions": ["iconv", "mbstring"], "note": "The UTF-8 conversion path checks mbstring and falls back to iconv."},
+        "validation":          {"role": "library", "support": "maintained", "note": "Propose 0.2.0 for PHP 8.0+ with unchanged interfaces. Keep ^0.1 on PHP 7.4."},
+        "values":              {"role": "library", "support": "experimental", "checkExtensions": ["filter", "iconv", "mbstring"], "note": "The experimental 0.3.0 proposal preserves stored values. Keep ^0.2 on PHP 7.4. Sanitization uses filter. UTF-8 conversion checks mbstring and falls back to iconv."},
         "view":                {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"]}
     }
 }

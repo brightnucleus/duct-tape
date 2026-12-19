@@ -57,6 +57,20 @@
         "evidence": "P1 (#15) passed 54 Invoker tests on PHP 8.0–8.6. Both dependencies and shortcodes passed with the candidate and released packages with gettext. Without gettext only the candidate preserved the expected errors in both consumers. The WordPress checks passed on 6.0.19 and 7.2 with Doctrine Collections 2.6.0.",
         "remaining": []
     },
+    "keys": {
+        "tag": "v0.1.2",
+        "base": "1eb8043fea7a61b7ef17a8a2496e3fba79723762",
+        "head": "255663fcd385e97a58d8ac82c703ab6b45787818",
+        "version": "0.2.0",
+        "rationale": "Require PHP >=8.0 and coordinate native serialization (D7). Read legacy C records and write modern O records. Preserve direct payloads, JSON, string casts and subclass hooks. Reject invalid UUID inputs.",
+        "consumers": "Options Store >=0.1 allows this Keys version even in older Form installs. Keep Keys ^0.1 on PHP 7.4 and until every reader of shared records can upgrade.",
+        "evidence": "P9 (#23). All 25 tests and 73 assertions passed across PHP 8.0–8.6. All 47 existing public and protected members matched v0.1.2. Two hooks added. PHP 8.0 and 8.6 read legacy nested data written by v0.1.2 on PHP 7.4. Old readers rejected the new objects.",
+        "remaining": [
+            "Follow D7 before new writes. Back up persistent data, drain old workers and upgrade all readers. A rollback must account for new records.",
+            "Review Ramsey UUID 3 deprecations. Its 4.x interface conflicts with the released getHex() return type.",
+            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
+        ]
+    },
     "namespace-backtracer": {
         "tag": "v0.1.1",
         "base": "d4bca86c1d0e5055a5c1ad16cc2f2c6e1819c34a",
@@ -67,6 +81,20 @@
         "evidence": "P8 (#22) passed six tests and 11 assertions in 16 configurations on PHP 8.0–8.6. All 12 public and protected members matched v0.1.1. A consumer installed either version independently of Static Facade.",
         "remaining": [
             "Reconcile the five GitHub dependency alerts reported at push with the updated lock. Composer audit reported no advisories for that lock."
+        ]
+    },
+    "options-store": {
+        "tag": "v0.1.12",
+        "base": "9a9ef2a160bbacd69fe3e9db0be8ed89e6905ef1",
+        "head": "0840b0dfba04980a479031bd52ebc25aa0a5a96e",
+        "version": "0.2.0",
+        "rationale": "Propose an experimental minor for PHP >=8.0. Restore canonical integer strings on read. Preserve the stored representation and public setter validation. Report failed assignments through the existing exception contract.",
+        "consumers": "Admin Page >=0.1.6 permits this version. Form requires ^0.1.0 and excludes it. Keep ^0.1 on PHP 7.4. Coordinate Keys readers even for a transitive update.",
+        "evidence": "P9 (#23). All 34 tests and 110 assertions passed with the local dependency set on PHP 8.0–8.6. All 108 public and protected members matched v0.1.12. WordPress 6.0.19 and 7.2 restored the integer after flushing the cache. Released Options Store rejected the saved value.",
+        "remaining": [
+            "Confirm retention and review Form and Admin Page callback and validation gaps under L6 (#29).",
+            "Recheck without pins or paths after Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 raises strict deprecations on newer PHP.",
+            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
         ]
     },
     "service-locator": {
@@ -116,6 +144,31 @@
         "evidence": "P8 (#22) passed 15 tests and 22 assertions in 16 configurations on PHP 8.0–8.6. All five public and protected members matched v0.1.1. Tests covered shared instances, argument order, defaults, variadic keys, custom errors and Exceptions v0.2.0 and v0.4.0.",
         "remaining": [
             "Reconcile the six GitHub dependency alerts reported at push with the updated lock. Composer audit reported no advisories for that lock."
+        ]
+    },
+    "validation": {
+        "tag": "v0.1.0",
+        "base": "5c9be02c942da6c88bbbe30ab314441e535677f2",
+        "head": "fd1431a35ea9cf7e4ca2c0c5729c3c7b88c81875",
+        "version": "0.2.0",
+        "rationale": "Use a new minor for PHP >=8.0. The validation and exception interfaces are unchanged. PHPUnit 9.6 now exercises a concrete identifier.",
+        "consumers": "Keys and Values admit 0.2.0. Form requires ^0.1.0 and excludes this minor. Use ^0.1 on PHP 7.4.",
+        "evidence": "P9 (#23). Both tests and six assertions passed on PHP 8.0–8.6, including Exceptions v0.2.0 at the floor. The two public methods match v0.1.0.",
+        "remaining": [
+            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
+        ]
+    },
+    "values": {
+        "tag": "v0.2.0",
+        "base": "e9bdfbec949f6f964631aacaccaa98a0f13d916f",
+        "head": "bcd983e0629e3b92bd60484c39fbbadadda22a7d",
+        "version": "0.3.0",
+        "rationale": "Propose an experimental minor for PHP >=8.0. Keep historical filter behavior for stored strings and escape separately at output.",
+        "consumers": "Options Store >=0.2 permits this Values version. Form requires ^0.2.0 and excludes it. Use ^0.2 on PHP 7.4.",
+        "evidence": "P9 (#23). All 76 tests and 96 assertions passed across PHP 8.0–8.6. All 55 public and protected members matched v0.2.0. Stored strings and escaping matched 12 samples, including quotes, tags and ampersands.",
+        "remaining": [
+            "Confirm retention of this experimental library and verify the published install before advancing Options Store.",
+            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
         ]
     },
     "view": {

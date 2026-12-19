@@ -80,3 +80,21 @@ The Dependencies setting of 8.0 came from a PHP update and used a retired
 WPCS key. Its WordPress minimum remains **unconfirmed** pending package
 review. Shortcodes' 6.0 target belongs to that package. The WordPress
 6.0.19 and 7.2 test runs establish evidence for those combinations only.
+
+## D7 · Coordinate upgrades for native Keys serialization
+
+**19 December 2026** · [P9](https://github.com/brightnucleus/duct-tape/issues/23) · [Compatibility policy](#d3--preserve-compatibility-and-release-deliberately)
+
+For the proposed Keys 0.2.0, read legacy PHP `C:` records and write the
+modern `O:` format. Keep `Serializable` for old records and delegate the
+new methods to the existing payload hooks. Preserve JSON, string casts,
+direct payloads and subclass overrides. PHP 8.1 deprecated relying on
+`Serializable` alone. Keys v0.1.2 cannot read the new native records,
+including keys nested in other serialized data.
+
+Keep `^0.1` until every reader can upgrade. Review transitive updates
+through Options Store. Back up persistent data, pause writes, drain old
+workers and deploy compatible readers everywhere before resuming writes.
+Old records can be read in place. To roll back after new writes, keep a
+compatible reader or restore compatible data and reconcile later writes.
+Rebuild disposable caches. Reverting code alone is unsafe.

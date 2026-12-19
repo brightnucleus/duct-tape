@@ -2,40 +2,39 @@
 
 Last checked **19 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[P8 · Namespace Backtracer and Static Facade](https://github.com/brightnucleus/duct-tape/issues/22)
-is pushed.** Next in [E3](https://github.com/brightnucleus/duct-tape/issues/4)
-is [P9 · Validation, Keys, Values and Options Store](https://github.com/brightnucleus/duct-tape/issues/23).
-No tags or releases were published.
+**[P9](https://github.com/brightnucleus/duct-tape/issues/23) is pushed.**
+All nine [E3](https://github.com/brightnucleus/duct-tape/issues/4) package
+groups have landed. The clean-install and release checks below remain open.
+Next is [L1 · Country Codes](https://github.com/brightnucleus/duct-tape/issues/24)
+in [E4](https://github.com/brightnucleus/duct-tape/issues/5). No tags or
+releases were created.
 
-## Pick up P9
+## Resume L1
 
-**A1** Inspect the independent checkouts before syncing. The current catalog
-puts all four on `master` at stable tags. Check live revisions and confirm
-the [support categories](catalog/support.json) before making changes.
+**A1** Inspect Duct Tape `main` and Country Codes `master`. At handoff
+the package checkout was clean at [v0.3.2](https://github.com/brightnucleus/country-codes/tree/2b429082ebf94275394357f8e929b14644546fc5).
+GitHub and Packagist agree. The live review found seven open issues and
+five open PRs. No package in the catalog requires it.
 
 ```sh
 git status --short --branch
-bin/duct-tape status validation keys values options-store form admin-page
-bin/duct-tape sync validation keys values options-store form admin-page --dry-run
-bin/duct-tape triage --refresh validation keys values options-store form admin-page
-bin/duct-tape release-plan validation keys values options-store
+git -C ../country-codes status --short --branch
+bin/duct-tape inventory country-codes
+bin/duct-tape triage --refresh country-codes
+bin/duct-tape release-plan country-codes
 ```
 
-**A2** Start with maintained Validation and Keys. Check the concrete validation
-contract, UUID versions, invalid inputs and identifiers from older releases.
-Compare the existing development tools with runtime-only installs.
-
-**A3** Keep Values and Options Store experimental. Verify old persisted
-values, sanitization, escaping and repository behavior before changing
-storage. Compare published and local Config and Exceptions. Check Form's
-narrow constraints and Admin Page's Doctrine range separately. Record
-retention decisions under [L6](https://github.com/brightnucleus/duct-tape/issues/29).
+**A2** Reproduce the Composer 1 plugin blocker and the literal lookup
+failure in the [P2 fixture](tests/fixtures/country-lookup.php). Check
+source terms and update cadence before choosing a data delivery method.
+Verify offline Composer 2 installation, both lookup directions, invalid
+inputs and failure handling. Keep GeoLite licensing separate under L2.
 
 ## Planned work
 
 | Work | Next step |
 | --- | --- |
-| [P9 · #23](https://github.com/brightnucleus/duct-tape/issues/23) | Start with Validation, then Keys and Values, then Options Store. Confirm which experimental consumers to retain before changing persistence behavior. |
+| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Recheck clean installs after the shared fixes and address the missing Custom Content PHP requirement. Keep publication separate from verification. |
 | [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | The [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) passed creation and simulated discovery. Add the shared quality profile and pinned workflow callers. Confirm live discovery when the first generated project is published. |
 | [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Confirm the next real pilot PR before expanding the testing workflow beyond Exceptions and Localization. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | Independent backlog. Start with [L1 Country Codes](https://github.com/brightnucleus/duct-tape/issues/24). Assess [L2 GeoLite licensing](https://github.com/brightnucleus/duct-tape/issues/25) and [L3 MIME data](https://github.com/brightnucleus/duct-tape/issues/26) separately. |
@@ -52,6 +51,7 @@ releases require explicit approval.
 - **B3 · Package requirements.** Dependencies needs the Config fix, Invoker 0.3.1 for errors without gettext, and Admin Page and Testbed checks. Testbed still has obsolete installers and PHPUnit. Custom Content needs its PHP requirement and migration notes before 0.3.0.
 - **B4 · Service Locator.** Reconcile the GitHub dependency alerts reported at push with the updated lock. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8.** GitHub reported five dependency alerts for Namespace Backtracer and six for Static Facade at push. Reconcile them with the updated locks before either 0.2.0 proposal advances. Composer audit reported no advisories for those locks.
+- **B6 · P9.** GitHub reported one high-severity dependency alert per package at push. Reconcile all four before release. Temporary lock audits reported no advisories. Coordinate Keys readers before new writes. Ramsey UUID 3 still emits deprecations. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. Form also needs Invoker and compatible constraints. Both consumers have WordPress callback and validation gaps under [L6](https://github.com/brightnucleus/duct-tape/issues/29).
 
 ## Completed work
 
@@ -72,7 +72,8 @@ need separate upstream action.
 | [P5 · #19](https://github.com/brightnucleus/duct-tape/issues/19) | Fixed Shortcodes factory calls and verified rendering, theme overrides and localized assets in both plugin orders. |
 | [P6 · #20](https://github.com/brightnucleus/duct-tape/issues/20) | Added a working Settings example and tested registration, rendering and saves. Pushed [Settings 31dfee8](https://github.com/brightnucleus/settings/commit/31dfee81e468b537dc12477035ef5909069dedd0) and [Duct Tape 005b6a6](https://github.com/brightnucleus/duct-tape/commit/005b6a6d5a59dcf4fdba4a673eb6d62658c24687). |
 | [P7 · #21](https://github.com/brightnucleus/duct-tape/issues/21) | Repaired dispatch and resolution in [Injector 1d9cacc](https://github.com/brightnucleus/injector/commit/1d9cacc57253fe6674f7daf78c75d5085d845e8b) and restored provider coverage in [Service Locator 38ee356](https://github.com/brightnucleus/service-locator/commit/38ee3567a343f429c71b8e98c536d5ce1db917c0). All 207 public and protected members matched their tags. Only the two fresh PHP 8.0 installs failed in 38 configurations. Both passed with the Config fix. |
-| [P8 · #22](https://github.com/brightnucleus/duct-tape/issues/22) | Tested real nested calls in [Namespace Backtracer f60d750](https://github.com/brightnucleus/namespace-backtracer/commit/f60d7508243da485747be6d87a157a622b6c68f7) and fixed named arguments and missing-method diagnostics in [Static Facade ab5813d](https://github.com/brightnucleus/static-facade/commit/ab5813db34d097e19bbc68134b997ae6de56b27a). All 32 configurations and nine consumer installs passed. All 17 public and protected members matched v0.1.1. Both propose 0.2.0 for PHP 8.0+. |
+| [P8 · #22](https://github.com/brightnucleus/duct-tape/issues/22) | Tested real nested calls in [Namespace Backtracer f60d750](https://github.com/brightnucleus/namespace-backtracer/commit/f60d7508243da485747be6d87a157a622b6c68f7) and fixed named arguments and missing-method diagnostics in [Static Facade ab5813d](https://github.com/brightnucleus/static-facade/commit/ab5813db34d097e19bbc68134b997ae6de56b27a). [Duct Tape f8e70a7](https://github.com/brightnucleus/duct-tape/commit/f8e70a74a8f888dbfac7edc37f924d0920f90eb8) records all 32 configurations, nine consumer installs and 17 matching public and protected members. Both propose 0.2.0 for PHP 8.0+. |
+| [P9 · #23](https://github.com/brightnucleus/duct-tape/issues/23) | Tested [Validation fd1431a](https://github.com/brightnucleus/validation/commit/fd1431a35ea9cf7e4ca2c0c5729c3c7b88c81875), modernized native serialization in [Keys 255663f](https://github.com/brightnucleus/keys/commit/255663fcd385e97a58d8ac82c703ab6b45787818), preserved stored strings in [Values bcd983e](https://github.com/brightnucleus/values/commit/bcd983e0629e3b92bd60484c39fbbadadda22a7d) and restored integer reads in [Options Store 0840b0d](https://github.com/brightnucleus/options-store/commit/0840b0dfba04980a479031bd52ebc25aa0a5a96e). All 212 existing public and protected members matched. 46 of 49 configurations passed, including every full local run. See [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization) and B6 before any release. |
 
 ## Keeping this page current
 
