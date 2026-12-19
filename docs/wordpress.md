@@ -34,20 +34,23 @@ clones live elsewhere. Omit `collection` and `--collection` to test rendering
 and registration alone.
 
 ```sh
-bin/duct-tape sync view dependencies custom-content collection
+bin/duct-tape sync view dependencies custom-content shortcodes collection
 tests/wordpress/run.sh --local view=0.5.2 --collection
 tests/wordpress/run.sh --local dependencies=0.4.0 --collection
 tests/wordpress/run.sh --local custom-content=0.2.1 --collection
+tests/wordpress/run.sh --local shortcodes=0.5.1 --collection
 ```
 
 The [W3 comparison](../README.md#compare-published-and-local-dependencies)
-updates only the selected package in a second install. View and Dependencies
-use the render plugin's lock. Custom Content uses the content plugin's lock.
+updates only the selected package in a second install. View, Dependencies
+and Shortcodes use the render plugin's lock. Custom Content uses the content
+plugin's lock.
 Check the printed Git revision, simulated or verified version, other dependency
 changes and loaded paths. The released package loads from the plugin's vendor
 directory and the checkout from `/workspace/PACKAGE`. The commands simulate
-the [P3](https://github.com/brightnucleus/duct-tape/issues/17) and
-[P4](https://github.com/brightnucleus/duct-tape/issues/18) proposals.
+the [P3](https://github.com/brightnucleus/duct-tape/issues/17),
+[P4](https://github.com/brightnucleus/duct-tape/issues/18) and
+[P5](https://github.com/brightnucleus/duct-tape/issues/19) proposals.
 Use `--local view` for a clean checkout matching the locked tag. Keep
 simulations out of release evidence. A change that needs new downloads
 will fail in the offline test container. The shortcode benchmark accepts
@@ -90,10 +93,15 @@ call removed methods. Two small plugins have independent Composer installs.
   hydrates the collection and a second read issues no query. The test reads
   cached post metadata and runs a separate metadata query to check that
   `contains` treats `_` and `%` as literals in a SQL `LIKE` pattern.
+- **F6** A second shortcode uses the shared `Views` builder without an
+  injected builder. The attribute parser factory takes `$config` on
+  Shortcodes v0.5.0 and `$options` on the candidate. A separate
+  `TemplatedShortcode` renders its bundled template, then a parent theme
+  override, then a child theme override. All three receive the same label.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. The full comparison runs
-eight cases with 60 assertions each when collection is enabled.
+eight cases with 64 assertions each when collection is enabled.
 
 ## Rehearse a failure
 

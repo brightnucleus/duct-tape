@@ -672,9 +672,9 @@
         "id": 51926570,
         "branch": "master",
         "archived": false,
-        "head": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
+        "head": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
         "tag": "v0.5.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/shortcodes",
         "type": "library",
         "require": {
@@ -709,7 +709,7 @@
             "test:integration:only": "wp-env run tests-cli --env-cwd=/var/www/html/wp-content/plugins/brightnucleus-shortcodes vendor/bin/phpunit --colors -c phpunit-integration.xml",
             "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 9,
+        "testFiles": 10,
         "configs": {
             "phpcs.xml.dist": "present",
             "phpunit-integration.xml": "present",

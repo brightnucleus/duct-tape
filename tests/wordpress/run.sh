@@ -11,7 +11,7 @@ benchmark=
 printf -v invocation '%q ' "$0" "$@"
 usage() {
     echo 'Usage: tests/wordpress/run.sh [--minimum|--current] [--root DIR] [--local PACKAGE[=VERSION]] [--collection]'
-    echo '       PACKAGE is view, dependencies or custom-content'
+    echo '       PACKAGE is view, dependencies, custom-content or shortcodes'
     echo '       tests/wordpress/run.sh --benchmark NEW_DIR [--root DIR] [--local view[=VERSION]]'
 }
 while (($#)); do
@@ -21,7 +21,7 @@ while (($#)); do
             targets=("${1#--}") ;;
         --root) root=${2:?Missing workspace root}; shift ;;
         --local)
-            [[ -z "$local_package" && ${2:-} =~ ^(view|dependencies|custom-content)(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
+            [[ -z "$local_package" && ${2:-} =~ ^(view|dependencies|custom-content|shortcodes)(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
             local_package=$2; shift ;;
         --collection) collection=1 ;;
         --benchmark)

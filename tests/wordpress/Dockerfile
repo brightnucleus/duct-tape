@@ -33,4 +33,5 @@ COPY content/plugin.php plugins/content/
 RUN git config --global --add safe.directory /workspace/view \
     && git config --global --add safe.directory /workspace/dependencies \
     && git config --global --add safe.directory /workspace/custom-content \
+    && git config --global --add safe.directory /workspace/shortcodes \
     && git config --global --add safe.directory /workspace/collection

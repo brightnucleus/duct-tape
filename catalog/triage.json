@@ -13,7 +13,7 @@
         "namespace-backtracer": "7a6ae55be0046385e6c689389ca8714329ee5e53",
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
         "settings": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
-        "shortcodes": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
+        "shortcodes": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
         "view": "256de1d6de69c3863ba65ea87bf0e84679f67f3e"
     },
     "original": [
@@ -386,8 +386,8 @@
             "updatedAt": "2016-10-10T17:48:09Z",
             "comments": 1,
             "outcome": "defer",
-            "evidence": "The existing template loader supports theme overrides. Equivalent view behavior is unproven.",
-            "next": "Compare child theme, parent theme and fallback lookup before removing the loader."
+            "evidence": "P5 verified child theme, parent theme and bundled template precedence in real WordPress 6.0.19 and 7.2. The shared Views fallback also renders a relative view.",
+            "next": "Keep the loader until a replacement passes the same override and context checks."
         },
         {
             "url": "https://github.com/brightnucleus/shortcodes/issues/28",
@@ -395,8 +395,8 @@
             "updatedAt": "2023-08-10T20:01:59Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "A factory expecting options receives a config key as a named argument and fails on PHP 8.",
-            "next": "Cover mismatched parameter names and verify argument order with PR 29."
+            "evidence": "Shortcodes v0.5.0 fails on a factory expecting options instead of config. The P5 candidate passes parser, shortcode and UI arguments in constructor order when names differ.",
+            "next": "Verify the fix in a published patch before proposing closure."
         },
         {
             "url": "https://github.com/brightnucleus/shortcodes/pull/29",
@@ -407,8 +407,8 @@
             "base": "5cd4831efab6000b04d9a0305592de8e54756ad9",
             "reviewComments": 0,
             "outcome": "refresh",
-            "evidence": "The patch conflicts with current names. Applying array_values only at the callable boundary produced a parser successfully.",
-            "next": "Preserve attribution and named mappings on the class and injector paths."
+            "evidence": "The patch conflicts with the current source. Unconditional array_values fixes the parser but breaks working reordered, variadic, mixed and dynamic calls.",
+            "next": "After publication, verify the adaptation in d222adc credited to @jairoprez and propose closing the superseded patch."
         },
         {
             "url": "https://github.com/brightnucleus/view/issues/2",

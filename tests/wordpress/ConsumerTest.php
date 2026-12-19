@@ -8,8 +8,12 @@ use BrightNucleus\Config\ConfigFactory;
 use BrightNucleus\CustomContent\CustomContent;
 use BrightNucleus\Dependency\DependencyManager;
 use BrightNucleus\Localization\LocalizationTrait;
+use BrightNucleus\Shortcode\ShortcodeAttsParser;
 use BrightNucleus\Shortcode\ShortcodeManager;
+use BrightNucleus\Shortcode\TemplatedShortcode;
+use BrightNucleus\View\Location\FilesystemLocation;
 use BrightNucleus\View\ViewBuilder;
+use BrightNucleus\Views;
 use Composer\InstalledVersions;
 
 final class ConsumerTest extends WP_UnitTestCase
@@ -27,7 +31,7 @@ final class ConsumerTest extends WP_UnitTestCase
         $this->assertSource(CustomContent::class, BN_LOCAL_PACKAGE === 'custom-content' ? '/workspace/custom-content' : "$content/custom-content");
         $this->assertSource(LocalizationTrait::class, "$content/localization");
         $this->assertSource(DependencyManager::class, BN_LOCAL_PACKAGE === 'dependencies' ? '/workspace/dependencies' : "$render/dependencies");
-        $this->assertSource(ShortcodeManager::class, "$render/shortcodes");
+        $this->assertSource(ShortcodeManager::class, BN_LOCAL_PACKAGE === 'shortcodes' ? '/workspace/shortcodes' : "$render/shortcodes");
         $this->assertSource(ViewBuilder::class, BN_LOCAL_PACKAGE === 'view' ? '/workspace/view' : "$render/view");
 
         $this->checkContent();
@@ -44,6 +48,7 @@ final class ConsumerTest extends WP_UnitTestCase
         self::assertSame('var bnGreeting = {"tone":"bright"};', $data);
         echo "$firstOutput $secondOutput, one enqueue, $data\n";
 
+        $this->checkShortcodeViews();
         $this->checkAssets();
         if (getenv('BN_COLLECTION')) {
             $this->checkCollection();
@@ -74,6 +79,51 @@ final class ConsumerTest extends WP_UnitTestCase
         self::assertTrue($topic->show_in_rest);
         self::assertSame('assign_topics', $topic->cap->assign_terms);
         self::assertSame('manage_categories', $topic->cap->edit_terms);
+    }
+
+    private function checkShortcodeViews(): void
+    {
+        $views = WP_PLUGIN_DIR . '/' . BN_RENDER_PLUGIN . '/views';
+        Views::addLocation(new FilesystemLocation($views));
+        // v0.5.0 requires the exact parameter name. The candidate must accept a renamed one.
+        $version = InstalledVersions::getPrettyVersion('brightnucleus/shortcodes');
+        $factory = ltrim($version, 'v') === '0.5.0'
+            ? static fn($config) => new ShortcodeAttsParser($config)
+            : static fn($options) => new ShortcodeAttsParser($options);
+        $config = ConfigFactory::createFromArray([
+            'bn_fallback' => [
+                'view' => 'greeting',
+                'custom_atts_parser' => $factory,
+                'atts' => ['tone' => ['default' => 'quiet', 'validate' => 'sanitize_key']],
+            ],
+        ]);
+        (new ShortcodeManager($config))->register();
+        self::assertSame('<p class="quiet">A &amp; B</p>', do_shortcode('[bn_fallback]A & B[/bn_fallback]'));
+
+        $config = ConfigFactory::createFromArray([
+            'bn_notice' => [
+                'view' => "$views/notice.php",
+                'custom_class' => TemplatedShortcode::class,
+                'atts' => ['label' => ['default' => '', 'validate' => 'sanitize_text_field']],
+            ],
+        ]);
+        // Each loader caches the first match. Register a fresh one for each lookup.
+        $render = static function () use ($config): string {
+            (new ShortcodeManager($config))->register();
+            return do_shortcode('[bn_notice label="A & B"]');
+        };
+        $parent = static fn() => __DIR__ . '/themes/parent';
+        $child = static fn() => __DIR__ . '/themes/child';
+        try {
+            self::assertSame('plugin A &amp; B', $render());
+            add_filter('template_directory', $parent);
+            self::assertSame('parent A &amp; B', $render());
+            add_filter('stylesheet_directory', $child);
+            self::assertSame('child A &amp; B', $render());
+        } finally {
+            remove_filter('stylesheet_directory', $child);
+            remove_filter('template_directory', $parent);
+        }
     }
 
     private function checkAssets(): void

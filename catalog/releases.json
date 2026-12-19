@@ -55,6 +55,18 @@
         "evidence": "P1 (#15) passed 54 Invoker tests on PHP 8.0–8.6. Both dependencies and shortcodes passed with the candidate and released packages with gettext. Without gettext only the candidate preserved the expected errors in both consumers. The WordPress checks passed on 6.0.19 and 7.2 with Doctrine Collections 2.6.0.",
         "remaining": []
     },
+    "shortcodes": {
+        "tag": "v0.5.0",
+        "base": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
+        "head": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
+        "version": "0.5.1",
+        "rationale": "Propose a patch for PHP 8 factories with different parameter names. Preserve working named, variadic and dynamic calls, class and injector mappings, public signatures and the PHP 8.0 minimum.",
+        "consumers": "Testbed >=0.2 admits 0.5.1. Composer blocks its Installers 1.x and PHPUnit 4.8 requirements. The two WordPress fixture plugins exercise the integration independently.",
+        "evidence": "P5 (#19) passed 44 tests in 16 configurations on PHP 8.0–8.6. Both WordPress 6.0.19 and 7.2 passed the package integration suite and both plugin orders, including attribute and content rendering, theme overrides, fallback views and one localized enqueue.",
+        "remaining": [
+            "Recheck fresh installs after Config 0.5.2 and View 0.5.2. Config v0.5.1 cannot load on PHP 8.0 and View v0.5.1 allows incompatible Doctrine Collections 3."
+        ]
+    },
     "view": {
         "tag": "v0.5.1",
         "base": "3e5746a4c1b1550971be60747eae42ca675eb4b3",
