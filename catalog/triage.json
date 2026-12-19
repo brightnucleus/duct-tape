@@ -10,7 +10,7 @@
         "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
         "injector": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
         "jasper-client": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
-        "namespace-backtracer": "7a6ae55be0046385e6c689389ca8714329ee5e53",
+        "namespace-backtracer": "f60d7508243da485747be6d87a157a622b6c68f7",
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
         "settings": "31dfee81e468b537dc12477035ef5909069dedd0",
         "shortcodes": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
@@ -292,9 +292,9 @@
             "work": 22,
             "updatedAt": "2016-06-18T07:13:37Z",
             "comments": 0,
-            "outcome": "keep",
-            "evidence": "The existing tests use supplied traces and overrides. Real nested calls remain uncovered.",
-            "next": "Call across two namespaces and check global fallback without PHPUnit frames."
+            "outcome": "propose closure",
+            "evidence": "The P8 suite in f60d750 follows Caller through Relay and an ignored function to Probe. Removing the interface or function filter independently fails the caller check. Namespaced and global functions passed on PHP 8.0–8.6.",
+            "next": "Link the fixtures in f60d750 and propose closing the request for nested calls."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/1",

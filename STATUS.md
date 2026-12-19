@@ -2,40 +2,39 @@
 
 Last checked **19 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[P7 · Injector and Service Locator](https://github.com/brightnucleus/duct-tape/issues/21)
-is pushed.** The next group is [P8 · Namespace Backtracer and Static Facade](https://github.com/brightnucleus/duct-tape/issues/22).
+**[P8 · Namespace Backtracer and Static Facade](https://github.com/brightnucleus/duct-tape/issues/22)
+is pushed.** Next in [E3](https://github.com/brightnucleus/duct-tape/issues/4)
+is [P9 · Validation, Keys, Values and Options Store](https://github.com/brightnucleus/duct-tape/issues/23).
 No tags or releases were published.
 
-## Pick up P8
+## Pick up P9
 
-**A1** Inspect the two independent checkouts before syncing. Both packages
-use `master`. At the original audit, each default branch was one commit
-past v0.1.1. Those changes only affected
-documentation or badges. Check the live history before proposing versions.
+**A1** Inspect the independent checkouts before syncing. The current catalog
+puts all four on `master` at stable tags. Check live revisions and confirm
+the [support categories](catalog/support.json) before making changes.
 
 ```sh
 git status --short --branch
-bin/duct-tape status namespace-backtracer static-facade
-bin/duct-tape sync namespace-backtracer static-facade --dry-run
-bin/duct-tape triage --refresh namespace-backtracer static-facade
-bin/duct-tape release-plan namespace-backtracer static-facade
+bin/duct-tape status validation keys values options-store form admin-page
+bin/duct-tape sync validation keys values options-store form admin-page --dry-run
+bin/duct-tape triage --refresh validation keys values options-store form admin-page
+bin/duct-tape release-plan validation keys values options-store
 ```
 
-**A2** Compare the tracked locks, fresh solves and runtime-only installs.
-Check real nested calls across namespaces, ignored frames and global fallback
-in Namespace Backtracer. Test argument forwarding, shared instances and
-missing methods in Static Facade. Keep both suites independent of WordPress.
+**A2** Start with maintained Validation and Keys. Check the concrete validation
+contract, UUID versions, invalid inputs and identifiers from older releases.
+Compare the existing development tools with runtime-only installs.
 
-**A3** Verify behavior against the last stable tags and document the older
-PHP migration path. Apply the [PHP and release decisions](docs/decisions.md)
-before choosing a release line. Update [E3](https://github.com/brightnucleus/duct-tape/issues/4)
-and the roadmap as work advances.
+**A3** Keep Values and Options Store experimental. Verify old persisted
+values, sanitization, escaping and repository behavior before changing
+storage. Compare published and local Config and Exceptions. Check Form's
+narrow constraints and Admin Page's Doctrine range separately. Record
+retention decisions under [L6](https://github.com/brightnucleus/duct-tape/issues/29).
 
 ## Planned work
 
 | Work | Next step |
 | --- | --- |
-| [P8 · #22](https://github.com/brightnucleus/duct-tape/issues/22) | Restore both standalone utility suites and verify real nested calls and forwarding. |
 | [P9 · #23](https://github.com/brightnucleus/duct-tape/issues/23) | Start with Validation, then Keys and Values, then Options Store. Confirm which experimental consumers to retain before changing persistence behavior. |
 | [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | The [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) passed creation and simulated discovery. Add the shared quality profile and pinned workflow callers. Confirm live discovery when the first generated project is published. |
 | [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Confirm the next real pilot PR before expanding the testing workflow beyond Exceptions and Localization. |
@@ -52,6 +51,7 @@ releases require explicit approval.
 - **B2 · WordPress consumers.** View v0.5.1 allows incompatible Doctrine Collections 3. Shortcodes needs the View 0.5.2 and Config fixes. Check both plugin orders because another plugin can load Doctrine first.
 - **B3 · Package requirements.** Dependencies needs the Config fix, Invoker 0.3.1 for errors without gettext, and Admin Page and Testbed checks. Testbed still has obsolete installers and PHPUnit. Custom Content needs its PHP requirement and migration notes before 0.3.0.
 - **B4 · Service Locator.** Reconcile the GitHub dependency alerts reported at push with the updated lock. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
+- **B5 · P8.** GitHub reported five dependency alerts for Namespace Backtracer and six for Static Facade at push. Reconcile them with the updated locks before either 0.2.0 proposal advances. Composer audit reported no advisories for those locks.
 
 ## Completed work
 
@@ -72,6 +72,7 @@ need separate upstream action.
 | [P5 · #19](https://github.com/brightnucleus/duct-tape/issues/19) | Fixed Shortcodes factory calls and verified rendering, theme overrides and localized assets in both plugin orders. |
 | [P6 · #20](https://github.com/brightnucleus/duct-tape/issues/20) | Added a working Settings example and tested registration, rendering and saves. Pushed [Settings 31dfee8](https://github.com/brightnucleus/settings/commit/31dfee81e468b537dc12477035ef5909069dedd0) and [Duct Tape 005b6a6](https://github.com/brightnucleus/duct-tape/commit/005b6a6d5a59dcf4fdba4a673eb6d62658c24687). |
 | [P7 · #21](https://github.com/brightnucleus/duct-tape/issues/21) | Repaired dispatch and resolution in [Injector 1d9cacc](https://github.com/brightnucleus/injector/commit/1d9cacc57253fe6674f7daf78c75d5085d845e8b) and restored provider coverage in [Service Locator 38ee356](https://github.com/brightnucleus/service-locator/commit/38ee3567a343f429c71b8e98c536d5ce1db917c0). All 207 public and protected members matched their tags. Only the two fresh PHP 8.0 installs failed in 38 configurations. Both passed with the Config fix. |
+| [P8 · #22](https://github.com/brightnucleus/duct-tape/issues/22) | Tested real nested calls in [Namespace Backtracer f60d750](https://github.com/brightnucleus/namespace-backtracer/commit/f60d7508243da485747be6d87a157a622b6c68f7) and fixed named arguments and missing-method diagnostics in [Static Facade ab5813d](https://github.com/brightnucleus/static-facade/commit/ab5813db34d097e19bbc68134b997ae6de56b27a). All 32 configurations and nine consumer installs passed. All 17 public and protected members matched v0.1.1. Both propose 0.2.0 for PHP 8.0+. |
 
 ## Keeping this page current
 

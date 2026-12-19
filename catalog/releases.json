@@ -57,6 +57,18 @@
         "evidence": "P1 (#15) passed 54 Invoker tests on PHP 8.0–8.6. Both dependencies and shortcodes passed with the candidate and released packages with gettext. Without gettext only the candidate preserved the expected errors in both consumers. The WordPress checks passed on 6.0.19 and 7.2 with Doctrine Collections 2.6.0.",
         "remaining": []
     },
+    "namespace-backtracer": {
+        "tag": "v0.1.1",
+        "base": "d4bca86c1d0e5055a5c1ad16cc2f2c6e1819c34a",
+        "head": "f60d7508243da485747be6d87a157a622b6c68f7",
+        "version": "0.2.0",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Runtime code is unchanged. The new suite follows real callers through ignored functions and interfaces.",
+        "consumers": "No direct consumers in the catalog. Keep ^0.1 for older PHP. The nested caller, global fallback and README example passed on PHP 7.4.33 with v0.1.1.",
+        "evidence": "P8 (#22) passed six tests and 11 assertions in 16 configurations on PHP 8.0–8.6. All 12 public and protected members matched v0.1.1. A consumer installed either version independently of Static Facade.",
+        "remaining": [
+            "Reconcile the five GitHub dependency alerts reported at push with the updated lock. Composer audit reported no advisories for that lock."
+        ]
+    },
     "service-locator": {
         "tag": "v0.3.1",
         "base": "6adc14e3a0fa9d71cef4c9fdab10ec0c1bba69ae",
@@ -92,6 +104,18 @@
         "evidence": "P5 (#19) passed 44 tests in 16 configurations on PHP 8.0–8.6. Both WordPress 6.0.19 and 7.2 passed the package integration suite and both plugin orders, including attribute and content rendering, theme overrides, fallback views and one localized enqueue.",
         "remaining": [
             "Recheck fresh installs after Config 0.5.2 and View 0.5.2. Config v0.5.1 cannot load on PHP 8.0 and View v0.5.1 allows incompatible Doctrine Collections 3."
+        ]
+    },
+    "static-facade": {
+        "tag": "v0.1.1",
+        "base": "391e9bd9b11c5eed4c2691bbbfa1bf99bdfc7bb3",
+        "head": "ab5813db34d097e19bbc68134b997ae6de56b27a",
+        "version": "0.2.0",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Forward named and mixed arguments and keep the original missing-method exception and message without the get_class() deprecation.",
+        "consumers": "No direct consumers in the catalog. Keep ^0.1 for older PHP. PHP 7.4.33 selected v0.1.1 with Exceptions v0.3.0. The runtime Exceptions constraint remains >=0.2.",
+        "evidence": "P8 (#22) passed 15 tests and 22 assertions in 16 configurations on PHP 8.0–8.6. All five public and protected members matched v0.1.1. Tests covered shared instances, argument order, defaults, variadic keys, custom errors and Exceptions v0.2.0 and v0.4.0.",
+        "remaining": [
+            "Reconcile the six GitHub dependency alerts reported at push with the updated lock. Composer audit reported no advisories for that lock."
         ]
     },
     "view": {
