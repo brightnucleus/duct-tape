@@ -12,13 +12,13 @@
     "country-codes": {
         "tag": "v0.3.2",
         "base": "2b429082ebf94275394357f8e929b14644546fc5",
-        "head": "563acaa02ac1ac253b166f24f2fda2fa20de79c6",
+        "head": "462fd690715284709dfb6f0cef6888a05181babb",
         "version": "0.4.0",
         "rationale": "Use a breaking minor for PHP >=8.0, removal of CountryPlugin and 49 changed output names. Bundle the map and notices. Accept the old names as aliases and keep the five additional codes. See D8.",
         "consumers": "No catalog consumers. Save the working 0.3.x package, lock and data before upgrading. Keep older sites on that installation. Check readers before persisting new labels.",
-        "evidence": "L1 (#24) passed 13 tests and 1,694 assertions in 15 of 17 configurations, including all PHP 8.0–8.6 local sets. Composer 2 upgrade, offline ZIP checks and all 254 historical lookups passed. PHP 7.4 rejected the simulation. The builder uses CLDR and i18n-iso-countries. Both license notices were present in the archive.",
+        "evidence": "L1 (#24) passed 13 tests and 1,694 assertions in 15 of 17 configurations, including all PHP 8.0–8.6 local sets. Composer 2 upgrade, offline ZIP checks and all 254 historical lookups passed. PHP 7.4 rejected the simulation. Using the pinned MaxMind CSV with CLDR retained all 254 codes and 303 names. Both the Unicode and MaxMind notices passed the ZIP checks.",
         "remaining": [
-            "Keep support under review. Confirm the snapshot maintenance commitment and both notices before release.",
+            "Keep support under review. Confirm the snapshot maintenance commitment and the Unicode and MaxMind notices before release.",
             "Recheck a fresh PHP 8.0 install after Config 0.5.2 (#16). Review the extra PHP 8.6 lowest-dependency errors from Config v0.3.1 separately."
         ]
     },

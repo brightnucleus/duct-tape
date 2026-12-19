@@ -393,13 +393,14 @@ separate Form constraint check are in [P9](https://github.com/brightnucleus/duct
 
 ### Rehearse Country Codes
 
-Use [Country Codes 563acaa](https://github.com/brightnucleus/country-codes/commit/563acaa02ac1ac253b166f24f2fda2fa20de79c6)
+Use [Country Codes 462fd69](https://github.com/brightnucleus/country-codes/commit/462fd690715284709dfb6f0cef6888a05181babb)
 and the Config candidate on PHP 8.5 with Composer 2. Published
 Country Codes v0.3.2 still requires Composer 1. The [lookup fixture](tests/fixtures/country-lookup.php)
 checks the actual map and injected maps with both Config delimiters.
 Supply the historical CSV to verify every old name and print all changed
-outputs. Keep that input outside the package. The [builder](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/tools/build.php)
-uses only the two CLDR files and the English i18n-iso-countries list.
+outputs. Keep that input outside the package. The [builder](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/tools/build.php)
+reads two CLDR files and the pinned MaxMind CSV. The archive must include
+both the Unicode notice and [MaxMind’s MIT notice](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/data/LICENSE.MaxMind).
 
 ```sh
 inputs=$(mktemp -d)

@@ -20,7 +20,7 @@
         "config":              {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"], "note": "Check mbstring for file loading and gettext for errors on v0.5.1. The proposed 0.5.2 patch works without either extension."},
         "config-52":           {"role": "library", "support": "legacy", "note": "The documented PHP 5.2 runtime is the reason for this variant."},
         "contracts":           {"role": "library", "support": "maintained"},
-        "country-codes":       {"role": "library", "support": "review", "note": "v0.3.2 requires Composer 1 and curl. The proposed 0.4.0 is a PHP 8.0+ offline library. Recheck Config on PHP 8.0 and preserve both data notices. See D8 in docs/decisions.md."},
+        "country-codes":       {"role": "library", "support": "review", "note": "v0.3.2 requires Composer 1 and curl. The proposed 0.4.0 is a PHP 8.0+ offline library. Recheck Config on PHP 8.0 and preserve the Unicode and MaxMind notices. See D8 in docs/decisions.md."},
         "custom-content":      {"role": "library", "support": "maintained", "wordpress": true},
         "dependencies":        {"role": "library", "support": "maintained", "wordpress": true},
         "duct-tape":           {"role": "infrastructure", "support": "maintained"},

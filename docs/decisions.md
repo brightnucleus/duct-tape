@@ -119,13 +119,19 @@ require a breaking minor. Keep earlier working installations and maps
 available for rollback. Review stable CLDR releases twice a year and
 before any package release.
 
-**Source change before push.** The first local build used MaxMind's
-historical CSV. Its redistribution terms were unclear. Use the CSV only
-as an external comparison fixture. The [pushed builder](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/tools/build.php)
-instead selects 49 aliases from [i18n-iso-countries 2.1.0](https://github.com/michaelwittig/node-i18n-iso-countries/blob/d05b3e0a5d5718df82b727794b62272e2b2ab248/langs/en.json),
-adjusts ten spellings and defines the five extra codes explicitly.
-Both lookup tables matched the reviewed candidate exactly. Ship the
-[Unicode notice](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/data/LICENSE)
-and [widdix MIT notice](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/data/LICENSE.i18n-iso-countries)
-with the map. The naming decision leaves support under review.
+**Distribution decision · 19 December 2026.** The maintainer chose to
+use the [MIT declaration in MaxMind’s repository](https://github.com/maxmind/dev-site/blob/5dcc831d9c104701c58a33efd6c2d4661ba43bd8/package.json#L171)
+for the pinned CSV. This supersedes the [first L1 build](https://github.com/brightnucleus/country-codes/commit/563acaa02ac1ac253b166f24f2fda2fa20de79c6)
+that reconstructed the labels from i18n-iso-countries and spelling edits.
+The [new builder](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/tools/build.php)
+takes all 54 compatibility labels directly from the release-day snapshot.
+Both lookup tables stayed identical. Keep the CSV outside the package.
+
+Include the [Unicode notice](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/data/LICENSE)
+and [MaxMind copyright and MIT notice](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/data/LICENSE.MaxMind).
+The [project footer](https://github.com/maxmind/dev-site/blob/5dcc831d9c104701c58a33efd6c2d4661ba43bd8/src/components/Layout/Footer.tsx#L249-L264)
+supplies the 2012–2021 copyright wording and links to [website terms](https://www.maxmind.com/en/terms-of-use)
+that restrict reuse. No CSV-specific notice was found. Relying on the
+repository declaration is the maintainer’s interpretation for this file.
+Country Codes support remains under review.
 GeoLite database licensing remains separate under [L2](https://github.com/brightnucleus/duct-tape/issues/25).

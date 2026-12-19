@@ -5,7 +5,7 @@
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
         "config": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
         "contracts": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
-        "country-codes": "563acaa02ac1ac253b166f24f2fda2fa20de79c6",
+        "country-codes": "462fd690715284709dfb6f0cef6888a05181babb",
         "exceptions": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
         "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
         "injector": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
@@ -152,7 +152,7 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "supersede",
-            "evidence": "The URL proposed here and in PR 17 and the v0.3.2 URL returned HTTP 404 HTML on 19 December 2026. A historical CSV is available for comparison.",
+            "evidence": "The URL proposed here and in PR 17 and the v0.3.2 URL returned HTTP 404 HTML on 19 December 2026. The offline builder reads the historical snapshot from disk.",
             "next": "Reference the offline package in 563acaa and both duplicate URL changes when proposing closure."
         },
         {
@@ -161,8 +161,8 @@
             "updatedAt": "2021-07-07T08:48:30Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "The old CSV parser assumed a second field. The offline L1 importer rejects empty input, redirects, HTML and malformed JSON without replacing good data.",
-            "next": "Repeat the failure controls for all three pinned JSON inputs and both license notices when the builder changes."
+            "evidence": "The old CSV parser assumed a second field. The offline L1 importer rejects empty input, redirects, HTML and malformed CSV or JSON without replacing good data.",
+            "next": "Repeat the failure controls for both CLDR snapshots, the MaxMind CSV and both notices when the builder changes."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/16",
@@ -215,19 +215,20 @@
             "updatedAt": "2026-01-18T07:59:25Z",
             "comments": 1,
             "outcome": "keep",
-            "evidence": "The v0.3.2 parser emitted 254 str_getcsv deprecations on PHP 8.5. The builder and installed library at 563acaa use no CSV parser. Only the independent Duct Tape comparison reads the historical input.",
+            "evidence": "The v0.3.2 parser emitted 254 str_getcsv deprecations on PHP 8.5. The offline builder at 462fd69 and Duct Tape comparison set the escape argument explicitly. The installed library never parses CSV.",
             "next": "Keep the build and runtime checks separate. Track any 0.3.x parser work under PR 21."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/21",
             "work": 24,
-            "updatedAt": "2026-12-18T08:20:46Z",
+            "state": "closed",
+            "updatedAt": "2026-12-19T15:21:48Z",
             "comments": 0,
             "patch": "012d86bcbc516d7b15e54f1fb4889540f75e7283",
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
-            "outcome": "supersede",
-            "evidence": "The patch by trailwww-cell removed three CSV deprecations with byte-identical fixture output on PHP 8.5 and 8.6. L1 replaces the plugin with a library built from pinned JSON inputs.",
+            "outcome": "superseded",
+            "evidence": "Closed unmerged. The patch by trailwww-cell removed three CSV deprecations with byte-identical fixture output on PHP 8.5 and 8.6. L1 removed the plugin. Its offline builder sets an explicit empty escape argument for the pinned CSV.",
             "next": "Credit trailwww-cell if backporting this patch to 0.3.x. It does not repair the URL or lookup failures and was not applied to 0.4.0."
         },
         {
