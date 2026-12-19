@@ -5,7 +5,7 @@
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
         "config": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
         "contracts": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
-        "country-codes": "2b429082ebf94275394357f8e929b14644546fc5",
+        "country-codes": "563acaa02ac1ac253b166f24f2fda2fa20de79c6",
         "exceptions": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
         "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
         "injector": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
@@ -113,8 +113,8 @@
             "updatedAt": "2016-03-04T09:23:23Z",
             "comments": 0,
             "outcome": "combine",
-            "evidence": "Installation writes into vendor. The report describes mkdir failure and #7 also mentions read-only targets.",
-            "next": "Test an unwritable destination on first install and retry alongside #7 and #16."
+            "evidence": "v0.3.2 creates a data directory during installation. The L1 library ships its map. Offline lookup passed with a read-only data directory. An unwritable import left the previous bytes intact.",
+            "next": "Compare the installation and upgrade checks from 563acaa with the first published 0.4 archive before proposing closure."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/7",
@@ -122,8 +122,8 @@
             "updatedAt": "2020-11-16T12:24:00Z",
             "comments": 6,
             "outcome": "combine",
-            "evidence": "The discussion reproduces a US fallback after deleting the database. Lookup can hide a failed install.",
-            "next": "Compare a missing map with an unknown country and an explicit fallback."
+            "evidence": "v0.3.2 returned the same fallback for a missing file and an unknown name. L1 throws CountryDataUnavailable for missing or inconsistent maps and preserves the requested fallback for an unknown name.",
+            "next": "Keep the missing-file and corrupt-map controls with the offline consumer tests in #16."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/8",
@@ -131,8 +131,8 @@
             "updatedAt": "2019-10-23T14:23:12Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "The P2 offline fixture reproduces the fallback for Virgin Islands, U.S. with the default delimiters. A slash-only delimiter returns VI. Reverse lookup works in both Config versions.",
-            "next": "Read country names as literal map keys in the lookup API. Keep the shared Config delimiters and the unknown-country fallback."
+            "evidence": "v0.3.2 failed two reverse lookups because Config splits periods and slashes. All 254 historical names, including Virgin Islands, U.S. and Asia/Pacific Region, passed with released and candidate Config in L1.",
+            "next": "Retain the complete comparison and both delimiter fixtures. Leave Config delimiters unchanged."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/12",
@@ -140,8 +140,8 @@
             "updatedAt": "2024-04-24T17:48:19Z",
             "comments": 3,
             "outcome": "keep",
-            "evidence": "The plugin requires Composer plugin API 1. Its class lacks deactivate and uninstall.",
-            "next": "Exercise clean install, update and removal on Composer 2 with offline data."
+            "evidence": "Composer 2.11.4 rejected the API 1 constraint. A disposable consumer upgraded v0.3.2 to the simulated 0.4.0 library without plugin activation or a data download.",
+            "next": "Keep the 0.3.x migration steps. Recheck a fresh PHP 8.0 install after Config 0.5.2."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/13",
@@ -152,8 +152,8 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "supersede",
-            "evidence": "The proposed URL returned HTTP 404 HTML, as did the current URL and the identical change in PR 17.",
-            "next": "Verify source terms and CSV contents before replacing the downloader."
+            "evidence": "The URL proposed here and in PR 17 and the v0.3.2 URL returned HTTP 404 HTML on 19 December 2026. A historical CSV is available for comparison.",
+            "next": "Reference the offline package in 563acaa and both duplicate URL changes when proposing closure."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/14",
@@ -161,8 +161,8 @@
             "updatedAt": "2021-07-07T08:48:30Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "The parser assumes a second CSV field. The current download returned HTML.",
-            "next": "Reject HTML, empty files and short rows while preserving a known-good map."
+            "evidence": "The old CSV parser assumed a second field. The offline L1 importer rejects empty input, redirects, HTML and malformed JSON without replacing good data.",
+            "next": "Repeat the failure controls for all three pinned JSON inputs and both license notices when the builder changes."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/16",
@@ -170,8 +170,8 @@
             "updatedAt": "2021-07-07T09:09:22Z",
             "comments": 0,
             "outcome": "combine",
-            "evidence": "No executable suite covers the install and lookup failures in #1, #7 and #8.",
-            "next": "Collect offline fixtures for malformed input, missing data and both lookup directions."
+            "evidence": "The L1 suite exercises both lookup directions, literal keys, fallback values and invalid arguments. A Composer 2 consumer tests install, update, offline reinstall and corrupt or missing data.",
+            "next": "Retain the archive comparison covering #1, #7 and #8. All 254 historical names passed with the replacement sources."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/17",
@@ -182,8 +182,8 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "supersede",
-            "evidence": "This matches PR 13 byte for byte. The replacement also returns HTTP 404.",
-            "next": "Evaluate one deterministic source under the same delivery decision as PR 13."
+            "evidence": "The same change as PR 13 points to a second dead URL. The two locations held identical CSV bytes in MaxMind’s repository history.",
+            "next": "Review with PR 13. The replacement in 563acaa has no install-time downloads."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/18",
@@ -194,8 +194,8 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "drop",
-            "evidence": "Removing the plugin API constraint leaves the Composer 1 lifecycle implementation in place.",
-            "next": "Verify the chosen Composer 2 installation path under #12 before retiring the patch."
+            "evidence": "Removing only the API requirement leaves a Composer 1 plugin without deactivate and uninstall. The L1 library needs no plugin lifecycle.",
+            "next": "Refer to the real install and upgrade checks under #12 before proposing closure."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/19",
@@ -205,9 +205,9 @@
             "patch": "596c0f22e50c63c25830a37426e2bb35823113c0",
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
-            "outcome": "refresh",
-            "evidence": "Only the plugin API range changes to ^2. The required lifecycle methods are absent.",
-            "next": "Retain the Composer 2 goal and test the full lifecycle if the plugin stays."
+            "outcome": "supersede",
+            "evidence": "The patch changes only the API requirement to ^2. It lacks the required lifecycle methods. The L1 library meets the Composer 2 goal without a plugin.",
+            "next": "Retain the Composer 2 goal under #12. Link the removal of install hooks and the migration notes in 563acaa."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/20",
@@ -215,8 +215,8 @@
             "updatedAt": "2026-01-18T07:59:25Z",
             "comments": 1,
             "outcome": "keep",
-            "evidence": "Three calls to str_getcsv without an escape argument produced three deprecations on the CSV fixture.",
-            "next": "Run the quoted comma and apostrophe fixture with the change in PR 21."
+            "evidence": "The v0.3.2 parser emitted 254 str_getcsv deprecations on PHP 8.5. The builder and installed library at 563acaa use no CSV parser. Only the independent Duct Tape comparison reads the historical input.",
+            "next": "Keep the build and runtime checks separate. Track any 0.3.x parser work under PR 21."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/21",
@@ -226,9 +226,9 @@
             "patch": "012d86bcbc516d7b15e54f1fb4889540f75e7283",
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
-            "outcome": "reuse",
-            "evidence": "An explicit escape argument removed all three notices with identical generated bytes on PHP 8.5 and 8.6. Lookup #8 still fails.",
-            "next": "Retain attribution and add escaped quote and malformed-row cases before applying."
+            "outcome": "supersede",
+            "evidence": "The patch by trailwww-cell removed three CSV deprecations with byte-identical fixture output on PHP 8.5 and 8.6. L1 replaces the plugin with a library built from pinned JSON inputs.",
+            "next": "Credit trailwww-cell if backporting this patch to 0.3.x. It does not repair the URL or lookup failures and was not applied to 0.4.0."
         },
         {
             "url": "https://github.com/brightnucleus/exceptions/issues/1",

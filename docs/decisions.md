@@ -98,3 +98,34 @@ workers and deploy compatible readers everywhere before resuming writes.
 Old records can be read in place. To roll back after new writes, keep a
 compatible reader or restore compatible data and reconcile later writes.
 Rebuild disposable caches. Reverting code alone is unsafe.
+
+## D8 · Use CLDR names and keep legacy Country Codes inputs
+
+**19 December 2026** · [L1](https://github.com/brightnucleus/duct-tape/issues/24) · [Rehearsal](../README.md#rehearse-country-codes)
+
+For the proposed 0.4.0, use [Unicode CLDR 49](https://github.com/unicode-org/cldr-json/tree/a4b67247b446fd51b475991017a2481911210c60)
+for all 249 ISO outputs. The maintainer chose this policy after comparing
+every row of the [CSV at the v0.3.2 release date](https://github.com/maxmind/dev-site/blob/5dcc831d9c104701c58a33efd6c2d4661ba43bd8/static/csv-files/codes/iso3166.csv).
+Of those 249 labels, 200 match. Keep the 49 other spellings as exact
+input aliases. Preserve the five MaxMind-specific codes `A1`, `A2`, `AP`,
+`EU` and `O1` in both directions. That gives 254 codes and 303 names.
+Use literal keys because Config splits periods and slashes. Consumers
+that store names should check all readers before writing new labels.
+
+Use a bundled map and a maintainer-only offline build. Both public
+download URLs failed, and the published plugin requires Composer 1.
+The new PHP minimum, removal of `CountryPlugin` and changed outputs
+require a breaking minor. Keep earlier working installations and maps
+available for rollback. Review stable CLDR releases twice a year and
+before any package release.
+
+**Source change before push.** The first local build used MaxMind's
+historical CSV. Its redistribution terms were unclear. Use the CSV only
+as an external comparison fixture. The [pushed builder](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/tools/build.php)
+instead selects 49 aliases from [i18n-iso-countries 2.1.0](https://github.com/michaelwittig/node-i18n-iso-countries/blob/d05b3e0a5d5718df82b727794b62272e2b2ab248/langs/en.json),
+adjusts ten spellings and defines the five extra codes explicitly.
+Both lookup tables matched the reviewed candidate exactly. Ship the
+[Unicode notice](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/data/LICENSE)
+and [widdix MIT notice](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/data/LICENSE.i18n-iso-countries)
+with the map. The naming decision leaves support under review.
+GeoLite database licensing remains separate under [L2](https://github.com/brightnucleus/duct-tape/issues/25).

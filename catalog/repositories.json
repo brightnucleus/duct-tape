@@ -207,18 +207,26 @@
         "id": 53122984,
         "branch": "master",
         "archived": false,
-        "head": "2b429082ebf94275394357f8e929b14644546fc5",
+        "head": "563acaa02ac1ac253b166f24f2fda2fa20de79c6",
         "tag": "v0.3.2",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/country-codes",
-        "type": "composer-plugin",
+        "type": "library",
         "require": {
             "brightnucleus/config": ">=0.2",
             "brightnucleus/exceptions": ">=0.3.0",
-            "composer-plugin-api": "^1",
-            "php": ">=5.4"
+            "php": ">=8.0"
         },
-        "testFiles": 0
+        "require-dev": {
+            "phpunit/phpunit": "^9.6"
+        },
+        "scripts": {
+            "test": "phpunit"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpunit.xml": "present"
+        }
     },
     "custom-content": {
         "id": 65473481,

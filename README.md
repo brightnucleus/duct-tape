@@ -391,6 +391,32 @@ lines and the six class paths in each install. See [D7](docs/decisions.md#d7--co
 before updating Keys on a shared store. Real WordPress results and the
 separate Form constraint check are in [P9](https://github.com/brightnucleus/duct-tape/issues/23).
 
+### Rehearse Country Codes
+
+Use [Country Codes 563acaa](https://github.com/brightnucleus/country-codes/commit/563acaa02ac1ac253b166f24f2fda2fa20de79c6)
+and the Config candidate on PHP 8.5 with Composer 2. Published
+Country Codes v0.3.2 still requires Composer 1. The [lookup fixture](tests/fixtures/country-lookup.php)
+checks the actual map and injected maps with both Config delimiters.
+Supply the historical CSV to verify every old name and print all changed
+outputs. Keep that input outside the package. The [builder](https://github.com/brightnucleus/country-codes/blob/563acaa02ac1ac253b166f24f2fda2fa20de79c6/tools/build.php)
+uses only the two CLDR files and the English i18n-iso-countries list.
+
+```sh
+inputs=$(mktemp -d)
+curl -fsS 'https://raw.githubusercontent.com/maxmind/dev-site/5dcc831d9c104701c58a33efd6c2d4661ba43bd8/static/csv-files/codes/iso3166.csv' -o "$inputs/iso3166.csv"
+bin/duct-tape verify country-codes --fresh --local config=0.5.2 \
+  --class 'config=BrightNucleus\Config\Config' \
+  -- php -d error_reporting=-1 "$PWD/tests/fixtures/country-lookup.php" "$inputs/iso3166.csv"
+sh ../country-codes/tests/consumer.sh
+```
+
+Both runs must accept all 254 historical names. Expect 200 unchanged ISO
+labels, 49 renamed outputs and five retained extra codes. The separate
+consumer installs and updates a mirrored 0.4.0 simulation with Composer
+plugins enabled, then reinstalls offline from cache. Check the [D8 data
+terms](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs)
+before distributing any artifact.
+
 ### Recheck and resume
 
 Before each separately authorized publication, rerun `release-plan` for the
