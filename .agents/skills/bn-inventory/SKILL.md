@@ -14,9 +14,12 @@ date, visibility, missing access and any source revisions that differ.
 Run `bin/duct-tape inventory` from the Duct Tape root for the offline list.
 Use `bin/duct-tape inventory view` or a Composer name for JSON containing
 source facts, direct consumers, transitive runtime paths and support policy.
-Read `source.require.php` as the declared constraint. Use `policy.php` for
-maintained package test targets. Review missing minimums individually and
-keep `proposedTargets` separate from agreed policy.
+Read `source.require.php` as the default branch's declaration. A missing
+declaration leaves current support unknown. Compare `policy.nextReleasePhp`
+for packages with stable tags. The next release requires at least PHP 8.0
+and keeps higher minimums. Check the last published version separately.
+Use `policy.php` for maintained package testing and keep `proposedTargets`
+separate from agreed policy.
 
 For a requested refresh, run `bin/duct-tape inventory --refresh` and review
 `git diff -- catalog/repositories.json`. This replaces the local snapshot on

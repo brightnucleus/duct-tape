@@ -25,7 +25,7 @@ tests/wordpress/run.sh --benchmark benchmarks/results/candidate --local view
 The runner checks [both plugin orders](../../../docs/wordpress.md) before
 timing. For PHP, use `php benchmarks/run.php --output benchmarks/results/php`
 and repeat with `--local config` or a reviewed injector version such as
-`--local injector=0.5.1` for the untagged change. Supply the same
+`--local injector=0.6.0` for the untagged change. Supply the same
 `--root DIR` as sync. Confirm the lock, actual revision, loaded files and
 any simulated version in `results.json`. Read `summary.md` alongside the raw
 samples. Keep simulations separate from release evidence. Rehearse the

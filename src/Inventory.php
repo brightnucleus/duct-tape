@@ -9,11 +9,28 @@ function readJson(string $path): array
     return json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
 }
 
+/** Only simple lower bounds can be compared without interpreting Composer ranges. */
+function nextReleasePhp(?string $constraint, string $floor): array
+{
+    if ($constraint === null) {
+        return ['minimum' => $floor, 'action' => 'declare'];
+    }
+    if (!preg_match('/^>=\s*(\d+\.\d+(?:\.\d+)?)$/D', trim($constraint), $match)) {
+        return ['minimum' => null, 'action' => 'review', 'floor' => $floor];
+    }
+    if (version_compare($match[1], $floor, '<')) {
+        return ['minimum' => $floor, 'action' => 'raise'];
+    }
+    return ['minimum' => $match[1], 'action' => 'keep'];
+}
+
 function supportFor(string $name, array $facts, array $policy): array
 {
     $choice = $policy['repositories'][$name] ?? ['role' => 'unclassified', 'support' => 'undecided'];
     if ($facts['archived']) {
         $choice['support'] = 'archived';
+    } elseif (isset($facts['package'], $facts['tag'])) {
+        $choice['nextReleasePhp'] = nextReleasePhp($facts['require']['php'] ?? null, $policy['nextReleasePhpFloor']);
     }
     if ($choice['support'] === 'maintained' && isset($facts['package'])) {
         $php = $policy['maintained']['php'];

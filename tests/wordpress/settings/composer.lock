@@ -1,0 +1,445 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "b2d5df5d49d96458689e0009596efd77",
+    "packages": [
+        {
+            "name": "brightnucleus/config",
+            "version": "v0.5.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brightnucleus/config.git",
+                "reference": "37e5f4d6873c2cb1b50573b9293df98e37a33be5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brightnucleus/config/zipball/37e5f4d6873c2cb1b50573b9293df98e37a33be5",
+                "reference": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
+                "shasum": ""
+            },
+            "require": {
+                "brightnucleus/exceptions": ">=0.4",
+                "php": ">=8.0",
+                "symfony/options-resolver": ">=2.8"
+            },
+            "require-dev": {
+                "malukenho/docheader": "^1",
+                "mikey179/vfsstream": "^1.6",
+                "php-parallel-lint/php-parallel-lint": "^1.4",
+                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+                "squizlabs/php_codesniffer": "^3",
+                "yoast/phpunit-polyfills": "^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "BrightNucleus\\Config\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alain Schlesser",
+                    "email": "alain.schlesser@gmail.com"
+                }
+            ],
+            "description": "Minimal, reusable Config component.",
+            "support": {
+                "issues": "https://github.com/brightnucleus/config/issues",
+                "source": "https://github.com/brightnucleus/config/tree/v0.5.1"
+            },
+            "time": "2025-08-19T16:21:00+00:00",
+            "published-time": "2025-08-19T16:21:45+00:00"
+        },
+        {
+            "name": "brightnucleus/exceptions",
+            "version": "v0.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brightnucleus/exceptions.git",
+                "reference": "2f791ebaf93f6131941b2762c61f5ac0bac89796"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brightnucleus/exceptions/zipball/2f791ebaf93f6131941b2762c61f5ac0bac89796",
+                "reference": "2f791ebaf93f6131941b2762c61f5ac0bac89796",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "malukenho/docheader": "^1",
+                "php-parallel-lint/php-parallel-lint": "^1",
+                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+                "squizlabs/php_codesniffer": "^3",
+                "yoast/phpunit-polyfills": "^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "BrightNucleus\\Exception\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alain Schlesser",
+                    "email": "alain.schlesser@gmail.com"
+                }
+            ],
+            "description": "Exceptions shared across Bright Nucleus components.",
+            "support": {
+                "issues": "https://github.com/brightnucleus/exceptions/issues",
+                "source": "https://github.com/brightnucleus/exceptions/tree/v0.4.0"
+            },
+            "time": "2024-12-12T02:24:44+00:00",
+            "published-time": "2024-12-12T02:27:45+00:00"
+        },
+        {
+            "name": "brightnucleus/invoker",
+            "version": "v0.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brightnucleus/invoker.git",
+                "reference": "c20a8b9d544fcaad78a398d0a2754891595074cc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brightnucleus/invoker/zipball/c20a8b9d544fcaad78a398d0a2754891595074cc",
+                "reference": "c20a8b9d544fcaad78a398d0a2754891595074cc",
+                "shasum": ""
+            },
+            "require": {
+                "brightnucleus/exceptions": ">=0.4",
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "malukenho/docheader": "^1",
+                "php-parallel-lint/php-parallel-lint": "^1",
+                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.5 || ^10",
+                "squizlabs/php_codesniffer": "^3",
+                "yoast/phpunit-polyfills": "^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "BrightNucleus\\Invoker\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alain Schlesser",
+                    "email": "alain.schlesser@gmail.com"
+                }
+            ],
+            "description": "Function and method invoking traits that match named arguments in the right order.",
+            "support": {
+                "issues": "https://github.com/brightnucleus/invoker/issues",
+                "source": "https://github.com/brightnucleus/invoker/tree/v0.3.0"
+            },
+            "time": "2024-12-12T03:58:56+00:00",
+            "published-time": "2024-12-12T04:05:36+00:00"
+        },
+        {
+            "name": "brightnucleus/settings",
+            "version": "v0.1.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brightnucleus/settings.git",
+                "reference": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brightnucleus/settings/zipball/76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+                "reference": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+                "shasum": ""
+            },
+            "require": {
+                "brightnucleus/config": ">=0.2",
+                "brightnucleus/exceptions": ">=0.2",
+                "brightnucleus/invoker": ">=0.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "BrightNucleus\\Settings\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alain Schlesser",
+                    "email": "alain.schlesser@gmail.com"
+                }
+            ],
+            "description": "Config-driven WordPress settings.",
+            "support": {
+                "issues": "https://github.com/brightnucleus/settings/issues",
+                "source": "https://github.com/brightnucleus/settings/tree/v0.1.5"
+            },
+            "time": "2023-02-07T08:33:58+00:00",
+            "published-time": "2023-02-07T08:34:57+00:00"
+        },
+        {
+            "name": "symfony/deprecation-contracts",
+            "version": "v3.8.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/deprecation-contracts.git",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/contracts",
+                    "name": "symfony/contracts"
+                },
+                "branch-alias": {
+                    "dev-main": "3.8-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "function.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "A generic function and convention to trigger deprecation notices",
+            "homepage": "https://symfony.com",
+            "support": {
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:34+00:00"
+        },
+        {
+            "name": "symfony/options-resolver",
+            "version": "v6.4.49",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/options-resolver.git",
+                "reference": "7085b347b306a947a71a198482adfff058c4700a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/options-resolver/zipball/7085b347b306a947a71a198482adfff058c4700a",
+                "reference": "7085b347b306a947a71a198482adfff058c4700a",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1",
+                "symfony/deprecation-contracts": "^2.5|^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\OptionsResolver\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Provides an improved replacement for the array_replace PHP function",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "config",
+                "configuration",
+                "options"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/options-resolver/tree/v6.4.49"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-10-17T20:31:25+00:00",
+            "published-time": "2026-10-28T18:17:04+00:00"
+        }
+    ],
+    "packages-dev": [
+        {
+            "name": "brightnucleus/contracts",
+            "version": "v0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brightnucleus/contracts.git",
+                "reference": "81b4d393fcede28005a57c0c177be604343efcd2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brightnucleus/contracts/zipball/81b4d393fcede28005a57c0c177be604343efcd2",
+                "reference": "81b4d393fcede28005a57c0c177be604343efcd2",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "malukenho/docheader": "^1",
+                "php-parallel-lint/php-parallel-lint": "^1",
+                "squizlabs/php_codesniffer": "^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "BrightNucleus\\Contract\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Alain Schlesser",
+                    "email": "alain.schlesser@gmail.com"
+                }
+            ],
+            "description": "Set of segregated interfaces that are reused across different Bright Nucleus components.",
+            "support": {
+                "issues": "https://github.com/brightnucleus/contracts/issues",
+                "source": "https://github.com/brightnucleus/contracts/tree/v0.2.0"
+            },
+            "time": "2024-12-12T04:11:49+00:00",
+            "published-time": "2024-12-12T04:13:03+00:00"
+        },
+        {
+            "name": "brightnucleus/dependencies",
+            "version": "v0.3.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brightnucleus/dependencies.git",
+                "reference": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brightnucleus/dependencies/zipball/b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
+                "reference": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
+                "shasum": ""
+            },
+            "require": {
+                "brightnucleus/config": ">=0.2",
+                "brightnucleus/contracts": ">=0.1",
+                "brightnucleus/exceptions": ">=0.2",
+                "brightnucleus/invoker": ">=0.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "BrightNucleus\\Dependency\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alain Schlesser",
+                    "email": "alain.schlesser@gmail.com"
+                }
+            ],
+            "description": "Config-driven WordPress dependencies.",
+            "support": {
+                "issues": "https://github.com/brightnucleus/dependencies/issues",
+                "source": "https://github.com/brightnucleus/dependencies/tree/v0.3.5"
+            },
+            "time": "2020-01-11T14:48:26+00:00",
+            "published-time": "2020-01-11T14:48:43+00:00"
+        }
+    ],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": true,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

@@ -10,9 +10,16 @@ define('WP_TESTS_CONFIG_FILE_PATH', __DIR__ . '/wp-tests-config.php');
 define('WP_TESTS_PHPUNIT_POLYFILLS_PATH', '/suite/vendor/yoast/phpunit-polyfills');
 require "$library/includes/functions.php";
 
-define('BN_LOCAL_PACKAGE', getenv('BN_MODE') === 'local' ? explode('=', getenv('BN_LOCAL'))[0] : '');
-define('BN_RENDER_PLUGIN', BN_LOCAL_PACKAGE === 'custom-content' ? 'published' : getenv('BN_MODE'));
-define('BN_CONTENT_PLUGIN', BN_LOCAL_PACKAGE === 'custom-content' ? 'local' : 'content');
-$plugins = [BN_RENDER_PLUGIN . '/plugin.php', BN_CONTENT_PLUGIN . '/plugin.php'];
-$GLOBALS['wp_tests_options']['active_plugins'] = getenv('BN_FIRST') === 'content' ? array_reverse($plugins) : $plugins;
+$package = explode('=', (string) getenv('BN_LOCAL'))[0];
+define('BN_LOCAL_PACKAGE', getenv('BN_MODE') === 'local' ? $package : '');
+if ($package === 'settings') {
+    // Neither of the other plugins may supply the optional dependency manager.
+    define('BN_SETTINGS_PLUGIN', BN_LOCAL_PACKAGE ? 'local' : 'settings');
+    require '/suite/plugins/' . BN_SETTINGS_PLUGIN . '/vendor/autoload.php';
+} else {
+    define('BN_RENDER_PLUGIN', BN_LOCAL_PACKAGE === 'custom-content' ? 'published' : getenv('BN_MODE'));
+    define('BN_CONTENT_PLUGIN', BN_LOCAL_PACKAGE === 'custom-content' ? 'local' : 'content');
+    $plugins = [BN_RENDER_PLUGIN . '/plugin.php', BN_CONTENT_PLUGIN . '/plugin.php'];
+    $GLOBALS['wp_tests_options']['active_plugins'] = getenv('BN_FIRST') === 'content' ? array_reverse($plugins) : $plugins;
+}
 require "$library/includes/bootstrap.php";

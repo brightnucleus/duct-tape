@@ -144,6 +144,20 @@ foreach ($result['packages'] as $name => $report) {
     check($report['changes']['direct'] === [$report['head'] => $ranges[$name]['subject']]
         && $report['packagistReference'] === $report['base'], "$name has one direct commit above its published tag");
 }
+$ready = $proposals;
+$ready['injector']['remaining'] = [];
+$report = $plan($repos, $ready, $index)['packages']['injector'];
+check($report['status'] === 'blocked' && $report['phpConstraint'] === null
+    && $report['nextReleasePhp'] === ['minimum' => '8.0', 'action' => 'declare'],
+    'An empty checklist cannot clear an undeclared PHP minimum');
+foreach (['>=5.4' => 'raise', '^8.1' => 'review', '>=8.0' => 'keep', '>=8.1' => 'keep'] as $constraint => $action) {
+    $live = $repos;
+    $live['injector']['manifest']['text'] = json_encode(['name' => 'brightnucleus/injector', 'require' => ['php' => $constraint]]);
+    $report = $plan($live, $ready, $index)['packages']['injector'];
+    check($report['phpConstraint'] === $constraint && $report['nextReleasePhp']['action'] === $action
+        && $report['status'] === ($action === 'keep' ? 'proposed' : 'blocked'),
+        "Check the live PHP requirement $constraint before proposing a release");
+}
 $drift = $repos;
 $drift['dependencies']['defaultBranchRef']['target']['oid'] = $ranges['dependencies']['base'];
 $changed = $plan($drift, $proposals, $index);

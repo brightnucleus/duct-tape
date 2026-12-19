@@ -5,6 +5,6 @@
     "license": "MIT",
     "require": {
         "brightnucleus/config": "^0.5",
-        "brightnucleus/injector": "^0.5"
+        "brightnucleus/injector": "^0.5 || ^0.6"
     }
 }

@@ -1,0 +1,12 @@
+{
+    "name": "duct-tape/settings",
+    "description": "WordPress settings and optional assets fixture",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "brightnucleus/settings": "^0.1.5 || ^0.2.0"
+    },
+    "require-dev": {
+        "brightnucleus/dependencies": "^0.3.5"
+    }
+}

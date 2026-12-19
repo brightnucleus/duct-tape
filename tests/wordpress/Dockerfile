@@ -35,3 +35,10 @@ RUN git config --global --add safe.directory /workspace/view \
     && git config --global --add safe.directory /workspace/custom-content \
     && git config --global --add safe.directory /workspace/shortcodes \
     && git config --global --add safe.directory /workspace/collection
+
+ARG WITH_SETTINGS
+COPY settings/composer.* plugins/settings/
+RUN if [ "$WITH_SETTINGS" = 1 ]; then \
+        git config --global --add safe.directory /workspace/settings && \
+        composer --working-dir=plugins/settings --no-plugins --no-scripts --no-interaction install --prefer-dist --no-progress; \
+    fi

@@ -11,7 +11,7 @@ benchmark=
 printf -v invocation '%q ' "$0" "$@"
 usage() {
     echo 'Usage: tests/wordpress/run.sh [--minimum|--current] [--root DIR] [--local PACKAGE[=VERSION]] [--collection]'
-    echo '       PACKAGE is view, dependencies, custom-content or shortcodes'
+    echo '       PACKAGE is view, dependencies, custom-content, shortcodes or settings (without --collection)'
     echo '       tests/wordpress/run.sh --benchmark NEW_DIR [--root DIR] [--local view[=VERSION]]'
 }
 while (($#)); do
@@ -21,7 +21,7 @@ while (($#)); do
             targets=("${1#--}") ;;
         --root) root=${2:?Missing workspace root}; shift ;;
         --local)
-            [[ -z "$local_package" && ${2:-} =~ ^(view|dependencies|custom-content|shortcodes)(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
+            [[ -z "$local_package" && ${2:-} =~ ^(view|dependencies|custom-content|shortcodes|settings)(=v?[0-9]+\.[0-9]+\.[0-9]+)?$ ]] || { usage >&2; exit 2; }
             local_package=$2; shift ;;
         --collection) collection=1 ;;
         --benchmark)
@@ -33,6 +33,11 @@ while (($#)); do
     shift
 done
 
+build_args=()
+if [[ ${local_package%%=*} == settings ]]; then
+    [[ -z "$collection" ]] || { usage >&2; exit 2; }
+    build_args+=(--build-arg WITH_SETTINGS=1)
+fi
 mounts=()
 for dir in src catalog tests/wordpress; do
     mounts+=(--mount "type=bind,src=$repo/$dir,dst=/duct/$dir,readonly")
@@ -69,7 +74,7 @@ run_pair() (
     esac
     echo "Preparing $1 WordPress $wp"
     started=$SECONDS
-    image=$(docker build --quiet --build-arg "PHP_IMAGE=$php" --build-arg "WP_VERSION=$wp" "$repo/tests/wordpress")
+    image=$(docker build --quiet --build-arg "PHP_IMAGE=$php" --build-arg "WP_VERSION=$wp" "${build_args[@]}" "$repo/tests/wordpress")
     if [[ -n "$benchmark" ]] && ! docker image inspect "$mysql" >/dev/null 2>&1; then
         docker pull --quiet "$mysql"
     fi

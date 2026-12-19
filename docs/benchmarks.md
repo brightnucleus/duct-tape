@@ -39,7 +39,7 @@ source files while a comparison is running.
 ```sh
 bin/duct-tape sync config injector view
 php benchmarks/run.php --output benchmarks/results/config --local config
-php benchmarks/run.php --output benchmarks/results/injector --local injector=0.5.1
+php benchmarks/run.php --output benchmarks/results/injector --local injector=0.6.0
 tests/wordpress/run.sh --benchmark benchmarks/results/view --local view
 ```
 

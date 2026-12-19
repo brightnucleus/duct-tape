@@ -24,6 +24,12 @@ clones. Compare `bin/duct-tape verify config` with
 `bin/duct-tape verify config --fresh`. Append the package's actual test
 command after `--` when available. Check the same PHP versions, dependency
 sets and executable test counts as [T1](https://github.com/brightnucleus/duct-tape/issues/11).
+For a package with a stable tag, check `policy.nextReleasePhp`. Require
+at least PHP 8.0 for the next release and retain stricter requirements.
+Compare the last release's manifest, documentation and effective dependency
+floor. Test older consumers on their existing line. Plan any loss of PHP
+support as a breaking change in the [release proposal](../bn-release-plan/SKILL.md).
+
 For [T2 quality checks](../../../docs/quality.md), use the package's
 `bash tools/quality` after installing its dependencies in a disposable copy.
 For a first adoption, compare the proposed profile there. Confirm the
@@ -74,8 +80,8 @@ set. Verify runtime behavior separately using a clean consumer.
 If implementing, reproduce the defect in a failing test, reuse reviewed
 upstream work with attribution, fix the failure, then run that test and the
 affected consumer checks. Keep minimum-version changes, optional redesigns and
-style migrations explicit. For legacy lines such as `config-52`, establish
-whether the old runtime is the point of the package before proposing a new floor.
+style migrations explicit. For legacy lines such as `config-52`, decide whether
+to freeze, replace or maintain the project before planning another release.
 
 Report the tested combinations, dependency versions, changes or proposed fixes,
 downstream impact and unrun checks. Distinguish an experimental constraint

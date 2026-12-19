@@ -157,7 +157,7 @@ php benchmarks/run.php --output benchmarks/results/php
 tests/wordpress/run.sh --benchmark benchmarks/results/wordpress
 ```
 
-Use `--local config` or `--local injector=0.5.1` with the PHP command and
+Use `--local config` or `--local injector=0.6.0` with the PHP command and
 `--local view` with WordPress to compare a checkout against the release.
 The injector example simulates the proposed version of its untagged commit.
 Review the source paths and correctness checks before interpreting timings.
@@ -193,10 +193,10 @@ bin/duct-tape inventory view
 bin/duct-tape inventory brightnucleus/config
 ```
 
-The list shows the declared PHP constraint, highest stable version tag
-reachable from the default branch and commits since that tag. The last column
-counts files named `*Test.php` under `test/` or `tests/`. Check the suite
-before drawing conclusions about coverage.
+The list shows the default branch's PHP constraint, the minimum for a possible
+next release, the highest stable tag reachable from that branch and commits
+since that tag. The last column counts files named `*Test.php` under
+`test/` or `tests/`. Check the suite before drawing conclusions about coverage.
 
 A single-package lookup returns JSON. `source` includes the revision,
 manifest requirements, test entry points and GitHub workflow states.
@@ -230,16 +230,32 @@ The [W1](https://github.com/brightnucleus/duct-tape/issues/6)
 [support catalog](catalog/support.json) records planning decisions separately
 from the source snapshot. A test target does not establish compatibility.
 
+For a package with a previous stable tag, require **PHP 8.0 or later** in
+the next release. Keep higher minimums. Check the last published manifest,
+documentation and dependency constraints before changing support. Treat
+dropping older PHP as a breaking change. Use a new minor before 1.0 or a
+new major from 1.0 onward. Leave published versions intact and document
+the last compatible line. For example, Settings 0.2.0 would require PHP 8.0.
+Sites on older PHP can stay on `^0.1`.
+
+The floor applies if a package ships again. It leaves maintenance decisions
+and first releases open. Boilerplate itself requires PHP 8.1. New libraries
+still default to PHP 8.3 with an author override.
+
 | Status | Treatment |
 | --- | --- |
-| Maintained | Keep each package's declared PHP minimum and test through PHP 8.6. Review missing minimums individually. |
+| Maintained | Test from the package minimum through PHP 8.6, including the lowest supported dependencies at the minimum. |
 | Experimental | Check a real consumer before committing to support or release an unfinished package. |
 | Legacy | Assess the PHP 5.2 use case for `config-52`, `php-releases` and `phpfeature` together. |
 | Review | Verify the external service or data source and the Composer installation path for `country-codes`, `geolite2-country`, `mime-types` and `jasper-client`. |
 
-For a package lookup, compare `source.require.php` with `policy.php`.
-For example, `view` declares `>=8.0` while `localization` has no declared
-minimum. Both target PHP 8.6. Infrastructure has no package test targets.
+Compare `source.require.php` with `policy.nextReleasePhp`. The latter
+identifies whether to `declare`, `raise` or `keep` the minimum. For example,
+`localization` has no declared minimum and `view` already declares `>=8.0`.
+Both target 8.0 for their next release. Review complex constraints with
+Composer before choosing a minimum. Untagged projects, archived repositories
+and infrastructure have no next-release target. `policy.php` describes
+current support and testing for maintained packages.
 
 Composer 2 and WordPress 7.2 for WordPress integrations are proposed test
 targets. WordPress minimums remain open. Select compatible PHPUnit and coding
@@ -248,9 +264,7 @@ standard versions using each project's development requirements.
 optional and error paths. Explicit requirements remain in the manifest data.
 
 Recheck the [PHP support calendar](https://www.php.net/supported-versions.php)
-on refresh. Raising an existing PHP or WordPress minimum can exclude
-consumers. Check their constraints first, plan a breaking release where
-required and document the last compatible version and migration path.
+on refresh. Assess WordPress minimums and migration paths separately.
 
 ## Review upstream work
 
@@ -293,6 +307,10 @@ constraints, changes since the highest reachable stable tag and open PRs.
 Review the actual API diff and consumer behavior before recording a version
 in [the proposals](catalog/releases.json). Each proposal pins its base tag,
 base commit and candidate commit. The planner never assigns a first version.
+Compare the live `phpConstraint` with `nextReleasePhp`. A proposal stays
+blocked if the manifest omits the floor, sets a lower one or needs review.
+Confirm the version against the previous release even when the current
+branch already declares the new minimum.
 
 | Result | Next check |
 | --- | --- |
@@ -308,15 +326,17 @@ read needs a complete retry. A successful preview can still report blockers.
 ### Rehearse the proposals
 
 The candidates are independent. The proposed `dependencies` 0.4.0 raises
-runtime requirements. The proposed `injector` 0.5.1 makes nullable types
-explicit. Both still have open checks. Use clean clones at the reported SHAs.
+runtime requirements. The `injector` 0.6.0 proposal would replace the
+documented PHP 7.0 minimum with 8.0. Its current commit makes nullable
+types explicit and still lacks the PHP constraint. Both proposals have
+open checks. Use clean clones at the reported SHAs.
 
 ```sh
 bin/duct-tape sync dependencies shortcodes injector service-locator
 bin/duct-tape verify shortcodes --fresh --with 'doctrine/collections:^2' \
   --local dependencies=0.4.0 --class 'dependencies=BrightNucleus\Dependency\DependencyManager' \
   -- php "$PWD/tests/fixtures/shortcodes.php"
-bin/duct-tape verify service-locator --fresh --local injector=0.5.1 \
+bin/duct-tape verify service-locator --fresh --local injector=0.6.0 \
   --class 'injector=BrightNucleus\Injector\Injector' -- php "$PWD/tests/fixtures/service-locator.php"
 ```
 

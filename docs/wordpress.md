@@ -37,7 +37,7 @@ and registration alone.
 bin/duct-tape sync view dependencies custom-content shortcodes collection
 tests/wordpress/run.sh --local view=0.5.2 --collection
 tests/wordpress/run.sh --local dependencies=0.4.0 --collection
-tests/wordpress/run.sh --local custom-content=0.2.1 --collection
+tests/wordpress/run.sh --local custom-content=0.3.0 --collection
 tests/wordpress/run.sh --local shortcodes=0.5.1 --collection
 ```
 
@@ -51,6 +51,8 @@ directory and the checkout from `/workspace/PACKAGE`. The commands simulate
 the [P3](https://github.com/brightnucleus/duct-tape/issues/17),
 [P4](https://github.com/brightnucleus/duct-tape/issues/18) and
 [P5](https://github.com/brightnucleus/duct-tape/issues/19) proposals.
+Custom Content 0.3.0 would require PHP 8.0. The P4 commit still lacks that
+constraint. A version override leaves the checkout's requirements unchanged.
 Use `--local view` for a clean checkout matching the locked tag. Keep
 simulations out of release evidence. A change that needs new downloads
 will fail in the offline test container. The shortcode benchmark accepts
@@ -60,6 +62,27 @@ only View as a local comparison.
 `/workspace/collection/src` in every case. It uses the plugins' locked
 dependencies. This checks database behavior separately from the package's
 own Composer install and test suite.
+
+## Check the Settings example
+
+Use the [P6](https://github.com/brightnucleus/duct-tape/issues/20) Settings
+checkout containing `examples/settings.php`. The comparison simulates the
+proposed 0.2.0 release for PHP 8.0+ and keeps v0.1.5 as the locked control.
+
+```sh
+tests/wordpress/run.sh --local settings=0.2.0
+```
+
+The [Settings test](../tests/wordpress/SettingsTest.php) runs the same example
+with v0.1.5 and the checkout on both WordPress versions. Each install runs
+first with Dependencies v0.3.5, then in a new process after Composer removes
+the development packages. Neither of the other fixture plugins is active.
+Omit `--collection` and `--benchmark` for this comparison.
+
+The eight cases check both admin callbacks, a sanitized and escaped greeting,
+the option group, section and field, missing views and a page-specific script.
+On PHP 8.6 the control must report the four known deprecations. The checkout
+must produce no Settings diagnostics on either PHP version.
 
 ## Read the results
 

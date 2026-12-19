@@ -53,8 +53,9 @@ test tools and advisory policy. Check a tracked lock separately. The original
 Localization lock failed on PHP 8.5.4 with Patchwork 2.2.2 even when a fresh
 install passed. [P4](https://github.com/brightnucleus/duct-tape/issues/18)
 updates the lock to Patchwork 2.2.6 and tests it on PHP 8.0 and 8.6 separately
-from the fresh matrix. PHP 8.0 remains a CI baseline for this package.
-Its runtime minimum remains undecided.
+from the fresh matrix. PHP 8.0 is the CI baseline and the
+[next-release minimum](../README.md#support-policy) for Localization.
+The v0.2.0 manifest has no declared PHP minimum.
 
 The [runner](https://github.com/brightnucleus/.github/tree/07004c2e46d0e7a633d82a5c3b582e5399b0dc34/ci)
 reports the configuration, paths and PHPUnit results. It requires a fresh

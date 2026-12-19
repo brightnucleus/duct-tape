@@ -179,6 +179,7 @@ function releasePlan(array $proposals, array $catalog, array $selection, callabl
     if (!$selection) {
         throw new RuntimeException('Select one or more Composer projects.');
     }
+    $phpFloor = readJson(__DIR__ . '/../catalog/support.json')['nextReleasePhpFloor'];
     $repos = discover($catalog, $api);
     $graph = [];
     foreach ($repos as $name => $repo) {
@@ -206,9 +207,16 @@ function releasePlan(array $proposals, array $catalog, array $selection, callabl
             $published = $registry($package);
             $proposal = $proposals[$name] ?? null;
             $status = releaseStatus($proposal, $tag, $head, $tags, $published);
+            $phpConstraint = $graph[$name]['require']['php'] ?? null;
+            $nextReleasePhp = $tag === null ? null : nextReleasePhp($phpConstraint, $phpFloor);
+            if ($status === 'proposed' && $nextReleasePhp['action'] !== 'keep') {
+                $status = 'blocked';
+            }
             $changes = releaseChanges($name, $branch, $base, $head, $ahead, $api);
             $index = versionRefs($published ?? []);
             $packages[$name] = compact('status', 'package', 'branch', 'head', 'tag', 'base', 'ahead', 'proposal', 'changes') + [
+                'phpConstraint' => $phpConstraint,
+                'nextReleasePhp' => $nextReleasePhp,
                 'packagistReference' => $index[ltrim((string) $tag, 'v')] ?? null,
                 'candidateReferences' => $proposal === null ? null : [
                     'tag' => versionRefs($tags)[$proposal['version']] ?? null,

@@ -25,8 +25,8 @@ function listRepositories(array $catalog, array $policy): void
         count(packageIndex($catalog)),
         $policy['maintained']['php']['testThrough']
     );
-    $format = "%-21s %-16s %-13s %-8s %-10s %-13s %s\n";
-    printf($format, 'Repository', 'Role', 'Support', 'Branch', 'PHP', 'Tag + commits', '*Test.php');
+    $format = "%-21s %-16s %-13s %-8s %-10s %-8s %-13s %s\n";
+    printf($format, 'Repository', 'Role', 'Support', 'Branch', 'PHP', 'Next PHP', 'Tag + commits', '*Test.php');
     foreach ($catalog as $repo => $facts) {
         $choice = supportFor($repo, $facts, $policy);
         $tag = $facts['tag'] ?? '-';
@@ -40,6 +40,7 @@ function listRepositories(array $catalog, array $policy): void
             $choice['support'],
             $facts['branch'] ?? '-',
             $facts['require']['php'] ?? (isset($facts['package']) ? 'unknown' : '-'),
+            isset($choice['nextReleasePhp']) ? ($choice['nextReleasePhp']['minimum'] ?? 'review') : '-',
             $tag,
             $facts['testFiles'] ?? '-'
         );

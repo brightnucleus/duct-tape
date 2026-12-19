@@ -12,7 +12,9 @@ foreach (['GitHub', 'Inventory', 'Environment', 'Checkout', 'Composer', 'Verify'
 function preparePlugins(array $env): array
 {
     $catalog = readJson(__DIR__ . '/../../catalog/repositories.json');
-    foreach (['published', 'content'] as $plugin) {
+    [$name, $version] = array_pad(explode('=', (string) getenv('BN_LOCAL'), 2), 2, null);
+    $plugins = $name === 'settings' ? ['settings'] : ['published', 'content'];
+    foreach ($plugins as $plugin) {
         $directory = "/suite/plugins/$plugin";
         $locks[$plugin] = installPublished($directory, [], $env);
         reportInstall($directory, $locks[$plugin], []);
@@ -21,20 +23,25 @@ function preparePlugins(array $env): array
         $collection = projectSource('/workspace', 'collection', $catalog);
         echo "Experimental collection {$collection['head']}", $collection['dirty'] ? ' + working changes' : '', "\n";
     }
-    if (!getenv('BN_LOCAL')) {
+    if ($name === '') {
         return ['published' => null];
     }
 
-    [$name, $version] = array_pad(explode('=', getenv('BN_LOCAL'), 2), 2, null);
     $source = projectSource('/workspace', $name, $catalog);
     $locals = [$source['package'] => $source + ['version' => $version]];
-    $plugin = $name === 'custom-content' ? 'content' : 'published';
+    $plugin = match ($name) {
+        'custom-content' => 'content',
+        'settings' => 'settings',
+        default => 'published',
+    };
     $published = "/suite/plugins/$plugin";
     $locked = $locks[$plugin];
     $local = '/suite/plugins/local';
     mkdir($local);
     copy("$published/composer.json", "$local/composer.json");
-    copy("$published/plugin.php", "$local/plugin.php");
+    if ($plugin !== 'settings') {
+        copy("$published/plugin.php", "$local/plugin.php");
+    }
     if ($plugin === 'published') {
         symlink("$published/views", "$local/views");
     }
@@ -44,16 +51,17 @@ function preparePlugins(array $env): array
     return ['published' => null, 'local' => $locals[$source['package']]];
 }
 
-/** Each order needs a new process. PHP cannot unload the first plugin's classes. */
-function testOrder(string $mode, string $first): bool
+/** Each load order or optional dependency set needs a fresh process. */
+function testConsumer(string $mode, string $variant, string $suite): bool
 {
-    $report = "/suite/$mode-$first.xml";
-    $env = ['BN_MODE' => $mode, 'BN_FIRST' => $first] + getenv();
-    echo "Running $mode, $first first\n";
+    $report = "/suite/$mode-$variant.xml";
+    $env = ['BN_MODE' => $mode, 'BN_FIRST' => $variant] + getenv();
+    $label = $suite === 'SettingsTest' ? $variant : "$variant first";
+    echo "Running $mode, $label\n";
     [$exit, $output] = runTool([
         PHP_BINARY, 'vendor/bin/phpunit', '--no-configuration', '--no-coverage', '--do-not-cache-result',
         '--bootstrap', __DIR__ . '/bootstrap.php', '--fail-on-risky', '--fail-on-incomplete', '--fail-on-skipped',
-        '--log-junit', $report, __DIR__ . '/ConsumerTest.php',
+        '--log-junit', $report, __DIR__ . "/$suite.php",
     ], '/suite', $env, true);
     echo "$output\n";
     $xml = is_file($report) ? simplexml_load_file($report, options: LIBXML_NONET) : false;
@@ -61,7 +69,7 @@ function testOrder(string $mode, string $first): bool
     $tests = $xml === false ? [] : $xml->xpath('//testcase');
     if ($exit !== 0 || count($tests) !== 1 || (string) $tests[0]['name'] !== 'testWordPressConsumer'
         || (int) $tests[0]['assertions'] < 1 || $xml->xpath('//failure|//error|//skipped')) {
-        fwrite(STDERR, "Failed $mode, $first first (exit $exit). Expected one passing consumer test.\n");
+        fwrite(STDERR, "Failed $mode, $label (exit $exit). Expected one passing consumer test.\n");
         return false;
     }
     return true;
@@ -69,11 +77,19 @@ function testOrder(string $mode, string $first): bool
 
 try {
     $start = hrtime(true);
-    $plugins = preparePlugins(composerEnvironment('/suite'));
+    $env = composerEnvironment('/suite');
+    $plugins = preparePlugins($env);
     $ok = true;
     foreach (array_keys($plugins) as $mode) {
-        foreach (['render', 'content'] as $first) {
-            $ok = testOrder($mode, $first) && $ok;
+        if (($plugins['local']['package'] ?? '') === 'brightnucleus/settings') {
+            $ok = testConsumer($mode, 'with_assets', 'SettingsTest') && $ok;
+            $directory = $mode === 'local' ? '/suite/plugins/local' : '/suite/plugins/settings';
+            runComposer($directory, ['install', '--no-dev'], $env);
+            $ok = testConsumer($mode, 'without_assets', 'SettingsTest') && $ok;
+        } else {
+            foreach (['render', 'content'] as $first) {
+                $ok = testConsumer($mode, $first, 'ConsumerTest') && $ok;
+            }
         }
     }
     if ($ok && getenv('BN_BENCHMARK')) {

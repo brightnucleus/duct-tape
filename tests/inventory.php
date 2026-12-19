@@ -99,14 +99,35 @@ try {
     check(array_keys($snapshot) === array_keys($policy['repositories']), 'Support entries match the catalog in repository order');
     $policy['repositories']['library'] = ['role' => 'library', 'support' => 'maintained'];
     $unknown = supportFor('library', $row, $policy);
-    check($unknown['php']['minimum'] === 'review individually' && !isset($unknown['proposedTargets']['wordpress']), 'Unknown minimums need review without assuming WordPress');
+    check($unknown['php']['minimum'] === 'unknown' && !isset($unknown['proposedTargets']['wordpress'])
+        && $unknown['nextReleasePhp'] === ['minimum' => '8.0', 'action' => 'declare'],
+        'An undeclared minimum stays unknown until the next release declares the floor');
+    check(!isset(supportFor('library', $catalog['b'], $policy)['nextReleasePhp'])
+        && !isset(supportFor('docs', ['archived' => false, 'tag' => 'v1.0.0'], $policy)['nextReleasePhp']),
+        'First releases and repositories without packages have no next-release target');
+    check(!isset(supportFor('library', ['archived' => true] + $row, $policy)['nextReleasePhp']),
+        'Archived packages have no release target');
+    $row['require']['php'] = '>=5.4';
+    foreach (['legacy', 'experimental', 'review'] as $status) {
+        $policy['repositories']['library']['support'] = $status;
+        $choice = supportFor('library', $row, $policy);
+        check($choice['support'] === $status && !isset($choice['php']) && !isset($choice['proposedTargets'])
+            && $choice['nextReleasePhp'] === ['minimum' => '8.0', 'action' => 'raise'],
+            "The floor applies to a future $status release without changing support");
+    }
+    $policy['repositories']['library'] = ['role' => 'library', 'support' => 'maintained', 'wordpress' => true];
     $row['require']['php'] = '>=8.0';
-    $policy['repositories']['library']['wordpress'] = true;
     $declared = supportFor('library', $row, $policy);
     check($declared['php'] === ['minimum' => 'keep declared minimum', 'testThrough' => '8.6']
-        && isset($declared['proposedTargets']['wordpress']), 'Keep declared minimums and separate PHP policy from WordPress proposals');
-    $policy['repositories']['library']['support'] = 'legacy';
-    check(!isset(supportFor('library', $row, $policy)['php']), 'Legacy packages do not inherit maintained targets');
+        && $declared['nextReleasePhp'] === ['minimum' => '8.0', 'action' => 'keep']
+        && $declared['proposedTargets'] === $policy['maintained']['proposedTargets'],
+        'Keep the agreed floor and separate PHP policy from WordPress and Composer proposals');
+    $row['require']['php'] = '>=8.1';
+    check(supportFor('library', $row, $policy)['nextReleasePhp'] === ['minimum' => '8.1', 'action' => 'keep'],
+        'Never lower a stricter minimum');
+    $row['require']['php'] = '^7.4 || ^8.1';
+    check(supportFor('library', $row, $policy)['nextReleasePhp'] === ['minimum' => null, 'action' => 'review', 'floor' => '8.0'],
+        'Review complex Composer constraints without guessing a minimum');
     check(supportFor('renamed', $row, $policy)['support'] === 'undecided', 'New names require a support decision');
 
     $catalog['dev'] = ['package' => 'brightnucleus/dev', 'require-dev' => ['brightnucleus/different-name' => '*']];

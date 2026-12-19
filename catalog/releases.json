@@ -13,11 +13,14 @@
         "tag": "v0.2.0",
         "base": "1ca7c118217e5d79699524fb29d7a1f19b8f394c",
         "head": "7499157f273bfde71084f9a08ca3f4c3d99689ba",
-        "version": "0.2.1",
-        "rationale": "Propose a patch. Rebuild the German catalog from its existing translations and exclude Config 0.4.3 and 0.4.4, which lack the required createSubConfig() method. Keep the existing registration schema and PHP requirements.",
-        "consumers": "Testbed requires ^0.1.1 and already excludes v0.2.0. Update Config alongside Custom Content in older locks. Plan Config 0.5.2 first for fresh PHP 8.0 installs.",
-        "evidence": "P4 (#18) passed ten tests on PHP 8.0–8.6, including Config v0.4.5 at the low end. Eight WordPress cases confirmed translated defaults, explicit labels, templates, REST visibility, capabilities and taxonomy associations. The original Alpine missing-key failure did not recur in a clean install.",
-        "remaining": []
+        "version": "0.3.0",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. The current commit rebuilds the German catalog and excludes Config 0.4.3 and 0.4.4, which lack createSubConfig(). It preserves the registration schema and still omits the PHP requirement.",
+        "consumers": "Use ^0.2 on older PHP. Testbed requires ^0.1.1 and already excludes v0.2.0. Update Config alongside Custom Content in older locks.",
+        "evidence": "P4 (#18) passed ten tests on PHP 8.0–8.6, including Config v0.4.5 at the low end. The original Alpine missing-key failure did not recur. A disposable copy declaring PHP >=8.0 as simulated 0.3.0 passed eight WordPress cases covering labels, templates, REST visibility, capabilities and taxonomy associations. Composer selected v0.2.0 for a PHP 7.4 platform.",
+        "remaining": [
+            "Declare PHP >=8.0, document the last compatible line and update the candidate commit. Recheck the suite and both WordPress plugin orders.",
+            "Recheck fresh PHP 8.0 installs after Config 0.5.2 (#16)."
+        ]
     },
     "dependencies": {
         "tag": "v0.3.5",
@@ -36,12 +39,12 @@
         "tag": "v0.5.0",
         "base": "ae144744b04ad2ccff6355bf5364e4b848c68df5",
         "head": "2bc329ab2b2f361da59a3fb532588271e30a4009",
-        "version": "0.5.1",
-        "rationale": "Propose a patch. Explicit nullable types preserve existing null defaults and argument names. The interpolation change preserves the argument key. Even v0.5.0 requires exceptions >=0.4, whose first matching release requires PHP >=8.0.",
-        "consumers": "service-locator >=0.3 admits 0.5.1. Its full solve is blocked by PHPUnit 4 and a Composer 1 plugin.",
-        "evidence": "The injector suite ran 120 tests with 200 assertions. PHP 8.5.4 passed and 8.6.1 flagged one risky result. On both runtimes a disposable service-locator copy without require-dev constructed and reused one service with v0.5.0 and simulated 0.5.1. On PHP 8.6.1 only v0.5.0 emitted deprecations in this control.",
+        "version": "0.6.0",
+        "rationale": "Use a new pre-1.0 minor to replace the documented PHP 7.0+ promise with PHP >=8.0. The current commit preserves null defaults, argument names and interpolation keys but still omits a PHP constraint.",
+        "consumers": "Service Locator >=0.3 admits 0.6.0. A ^0.5 constraint excludes it. Even v0.5.0 fails a fresh PHP 7.4 solve because Exceptions >=0.4 requires PHP >=8.0.",
+        "evidence": "The injector suite ran 120 tests with 200 assertions. PHP 8.5.4 passed and 8.6.1 flagged one risky result. A disposable copy declaring PHP >=8.0 as simulated 0.6.0 passed the cold and warm Injector workloads and the runtime-only Service Locator check on PHP 8.5.4. The full install is blocked on PHPUnit 4 and PHPCS 2 advisories (#21).",
         "remaining": [
-            "Reconcile the README's PHP 7.0+ claim with the dependency floor and the missing PHP constraint. Verify the minimum and reconsider the version if support narrows.",
+            "Declare PHP >=8.0, update the README and candidate commit, and verify the minimum and migration path.",
             "Resolve the risky static dispatch test on PHP 8.6.1 and verify the full service-locator consumer under Duct Tape #21."
         ]
     },
@@ -54,6 +57,18 @@
         "consumers": "admin-page >=0.2.0, dependencies >=0.2, settings >=0.1 and shortcodes >=0.2 accept 0.3.1. No new release of exceptions or contracts is required.",
         "evidence": "P1 (#15) passed 54 Invoker tests on PHP 8.0–8.6. Both dependencies and shortcodes passed with the candidate and released packages with gettext. Without gettext only the candidate preserved the expected errors in both consumers. The WordPress checks passed on 6.0.19 and 7.2 with Doctrine Collections 2.6.0.",
         "remaining": []
+    },
+    "settings": {
+        "tag": "v0.1.5",
+        "base": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+        "head": "31dfee81e468b537dc12477035ef5909069dedd0",
+        "version": "0.2.0",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Preserve the optional dependency manager, callback selection and caller-supplied views. Apply the interpolation fix from Settings PR #6 and preserve missing-view exceptions without gettext.",
+        "consumers": "No direct consumers in the catalog. Older sites can keep ^0.1. With both lines available, Composer selected v0.1.5 on PHP 5.6 and 7.4 and simulated 0.2.0 on PHP 8.0 and 8.6.",
+        "evidence": "P6 (#20) passed seven tests in 20 configurations on PHP 8.0–8.6. All 22 public and protected members matched v0.1.5. Eight WordPress cases and four additional PHP 8.0 cases verified registration, rendering and saves with and without Dependencies.",
+        "remaining": [
+            "Refresh the development lock and recheck fresh and locked PHP 8.0 installs after Config 0.5.2 (#16). Config v0.5.1 fails to load there."
+        ]
     },
     "shortcodes": {
         "tag": "v0.5.0",

@@ -29,6 +29,14 @@ SHA and latest applicable published tag. Compare the tag's commit with
 Packagist's source reference. Check for maintained release lines, untagged
 projects and tags missing from the package index. Do not invent a first version.
 
+For a previously tagged package, compare the live `phpConstraint` and
+`nextReleasePhp` with the last release's manifest and documented support.
+The [next-release minimum](../../../README.md#support-policy) is PHP 8.0
+or the package's higher minimum. Review complex ranges with Composer.
+Dropping support requires a new minor before 1.0 or a major thereafter.
+Record the last compatible line and verify that older consumers can retain
+it. Update the candidate SHA and repeat checks after manifest changes.
+
 In a clone with the relevant history and tags, set `TAG` and `TIP` to the
 verified references. Check ancestry before treating this as a release range.
 

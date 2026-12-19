@@ -1,8 +1,9 @@
 {
+    "nextReleasePhpFloor": "8.0",
     "maintained": {
         "php": {
             "whenDeclared": "keep declared minimum",
-            "whenMissing": "review individually",
+            "whenMissing": "unknown",
             "testThrough": "8.6"
         },
         "proposedTargets": {
@@ -37,7 +38,7 @@
         "php-releases":        {"role": "composer plugin", "support": "legacy", "checkExtensions": ["curl", "dom"]},
         "phpfeature":          {"role": "library", "support": "legacy", "note": "The README targets PHP 5.2 at runtime and 5.3.2 for development."},
         "service-locator":     {"role": "library", "support": "maintained", "checkExtensions": ["gettext"]},
-        "settings":            {"role": "library", "support": "maintained", "wordpress": true, "checkExtensions": ["gettext"]},
+        "settings":            {"role": "library", "support": "maintained", "wordpress": true, "checkExtensions": ["gettext"], "note": "Propose Settings 0.2.0 for the new PHP minimum. Keep sites running PHP below 8.0 on Settings 0.1.x."},
         "shortcodes":          {"role": "library", "support": "maintained", "wordpress": true},
         "static-facade":       {"role": "library", "support": "maintained"},
         "testbed":             {"role": "test consumer", "support": "experimental", "wordpress": true},

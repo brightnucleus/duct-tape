@@ -652,17 +652,24 @@
         "id": 55394108,
         "branch": "master",
         "archived": false,
-        "head": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
+        "head": "31dfee81e468b537dc12477035ef5909069dedd0",
         "tag": "v0.1.5",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/settings",
         "type": "library",
         "require": {
             "brightnucleus/config": ">=0.2",
             "brightnucleus/exceptions": ">=0.2",
-            "brightnucleus/invoker": ">=0.1"
+            "brightnucleus/invoker": ">=0.1",
+            "php": ">=8.0"
         },
-        "testFiles": 0,
+        "require-dev": {
+            "phpunit/phpunit": "^9.6"
+        },
+        "scripts": {
+            "test": "phpunit"
+        },
+        "testFiles": 1,
         "configs": {
             "phpcs.xml": "present",
             "phpunit.xml": "present"
