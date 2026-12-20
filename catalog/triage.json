@@ -3,18 +3,18 @@
     "reviewedHeads": {
         "boilerplate": "485219d0e00b237a32ed1b4e0c3a03400626bd66",
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
-        "config": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
-        "contracts": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
+        "config": "d873a898937c04599adae2f219636f2e5033b882",
+        "contracts": "1a385d192f3cee2f3c40ea5ebe7c85f36d083b36",
         "country-codes": "462fd690715284709dfb6f0cef6888a05181babb",
-        "exceptions": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
+        "exceptions": "3361cb009a2d0607a0f51951014a1875a4fbe88b",
         "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
-        "injector": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
+        "injector": "982caf56b7a8d2e8d6967a8d0cd91d1719954351",
         "jasper-client": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
-        "namespace-backtracer": "f60d7508243da485747be6d87a157a622b6c68f7",
+        "namespace-backtracer": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
-        "settings": "31dfee81e468b537dc12477035ef5909069dedd0",
-        "shortcodes": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
-        "view": "256de1d6de69c3863ba65ea87bf0e84679f67f3e"
+        "settings": "bf32207f263da76103889563cbc682f1746bbf45",
+        "shortcodes": "0706deb27ae20a42f12ead32b968164a645e6186",
+        "view": "98b3280a91aba26e28e3a469ae2af855d2bf7df1"
     },
     "original": [
         {
@@ -439,5 +439,19 @@
             "next": "Evaluate dependency isolation across plugins while preserving the boolean add result and existing types. Require a separate reproduction before replacing Finder."
         }
     ],
-    "later": []
+    "later": [
+        {
+            "url": "https://github.com/brightnucleus/exceptions/pull/3",
+            "work": 30,
+            "state": "merged",
+            "updatedAt": "2026-12-20T22:08:19Z",
+            "comments": 0,
+            "patch": "0d636b3562a315bc18c832ec66844696b4203acb",
+            "base": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
+            "reviewComments": 0,
+            "outcome": "merged",
+            "evidence": "Exceptions PR #3 passed all 12 checks. Each of nine jobs ran 14 tests and 119 assertions. Quality checked 17 files with no findings. Both workflows passed on push and manual dispatch at the merge commit 3361cb0.",
+            "next": "No upstream action remains. Keep the pilot results and workflow pins in docs/ci-rollout.md."
+        }
+    ]
 }

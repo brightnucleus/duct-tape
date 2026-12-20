@@ -3,7 +3,7 @@
         "id": 730124922,
         "branch": "main",
         "archived": false,
-        "head": "87fff0aa6dac3be4d91b55ca2d10bfeb5edddeb6",
+        "head": "d499873243c9a18e4f7ce91eb5694a033e19e03f",
         "tag": null,
         "ahead": null,
         "testFiles": 0,
@@ -119,9 +119,9 @@
         "id": 50661216,
         "branch": "main",
         "archived": false,
-        "head": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
+        "head": "d873a898937c04599adae2f219636f2e5033b882",
         "tag": "v0.5.1",
-        "ahead": 1,
+        "ahead": 4,
         "package": "brightnucleus/config",
         "type": "library",
         "require": {
@@ -148,7 +148,7 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "config-52": {
@@ -175,9 +175,9 @@
         "id": 51918142,
         "branch": "master",
         "archived": false,
-        "head": "ecf313a1fb757a425e09ec9792661dcdfb6b19d4",
+        "head": "1a385d192f3cee2f3c40ea5ebe7c85f36d083b36",
         "tag": "v0.2.0",
-        "ahead": 1,
+        "ahead": 4,
         "package": "brightnucleus/contracts",
         "type": "library",
         "require": {
@@ -200,7 +200,7 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "country-codes": {
@@ -232,9 +232,9 @@
         "id": 65473481,
         "branch": "master",
         "archived": false,
-        "head": "7499157f273bfde71084f9a08ca3f4c3d99689ba",
+        "head": "a44cafe822b21280e03ccfa1b92bd213dea89147",
         "tag": "v0.2.0",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/custom-content",
         "type": "library",
         "require": {
@@ -259,20 +259,21 @@
         },
         "testFiles": 3,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "dependencies": {
         "id": 51924198,
         "branch": "master",
         "archived": false,
-        "head": "3776b7d0066a5c5428e4e4296a48b122c64cc1a2",
+        "head": "8be33e0778b2c6e9c173440d25e6fc0aaba92e61",
         "tag": "v0.3.5",
-        "ahead": 2,
+        "ahead": 6,
         "package": "brightnucleus/dependencies",
         "type": "library",
         "require": {
@@ -302,7 +303,7 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "duct-tape": {
@@ -314,9 +315,9 @@
         "id": 51855162,
         "branch": "master",
         "archived": false,
-        "head": "8cb6f4a8e3a0de3f1474d35d64a1f02d49f75dd5",
+        "head": "3361cb009a2d0607a0f51951014a1875a4fbe88b",
         "tag": "v0.4.0",
-        "ahead": 2,
+        "ahead": 5,
         "package": "brightnucleus/exceptions",
         "type": "library",
         "require": {
@@ -380,9 +381,9 @@
         "id": 57315926,
         "branch": "master",
         "archived": false,
-        "head": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
+        "head": "982caf56b7a8d2e8d6967a8d0cd91d1719954351",
         "tag": "v0.5.0",
-        "ahead": 2,
+        "ahead": 4,
         "package": "brightnucleus/injector",
         "type": "library",
         "require": {
@@ -409,16 +410,16 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "invoker": {
         "id": 51913787,
         "branch": "master",
         "archived": false,
-        "head": "397b9d11dbcc71fb6e38a9c4a5c761ad4aa0712d",
+        "head": "d110ac5cca88e0305f43d6df1cfc509b91fd57af",
         "tag": "v0.3.0",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/invoker",
         "type": "library",
         "require": {
@@ -443,7 +444,7 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "jasper-client": {
@@ -479,9 +480,9 @@
         "id": 96251442,
         "branch": "master",
         "archived": false,
-        "head": "255663fcd385e97a58d8ac82c703ab6b45787818",
+        "head": "378f8877ad7daf2edd54ef689d365fcf06578393",
         "tag": "v0.1.2",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/keys",
         "type": "library",
         "require": {
@@ -498,16 +499,21 @@
         },
         "testFiles": 2,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "localization": {
         "id": 65717015,
         "branch": "master",
         "archived": false,
-        "head": "c36236cc3aa0a7a916dc5e9d4da15ed74415d7bc",
+        "head": "f548ead1d4512f4845913778b8701af92c914fc0",
         "tag": "v0.2.0",
-        "ahead": 2,
+        "ahead": 3,
         "package": "brightnucleus/localization",
         "type": "library",
         "require-dev": {
@@ -525,6 +531,7 @@
         },
         "testFiles": 2,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
         },
         "workflows": {
@@ -560,9 +567,9 @@
         "id": 61421583,
         "branch": "master",
         "archived": false,
-        "head": "f60d7508243da485747be6d87a157a622b6c68f7",
+        "head": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
         "tag": "v0.1.1",
-        "ahead": 2,
+        "ahead": 5,
         "package": "brightnucleus/namespace-backtracer",
         "type": "library",
         "require": {
@@ -576,7 +583,12 @@
         },
         "testFiles": 1,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "options-store": {
@@ -656,9 +668,9 @@
         "id": 64695383,
         "branch": "master",
         "archived": false,
-        "head": "38ee3567a343f429c71b8e98c536d5ce1db917c0",
+        "head": "add7d6a34a351a22b556f343eb8cbc324987edfd",
         "tag": "v0.3.1",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/service-locator",
         "type": "library",
         "require": {
@@ -681,15 +693,19 @@
         "configs": {
             "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "settings": {
         "id": 55394108,
         "branch": "master",
         "archived": false,
-        "head": "31dfee81e468b537dc12477035ef5909069dedd0",
+        "head": "bf32207f263da76103889563cbc682f1746bbf45",
         "tag": "v0.1.5",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/settings",
         "type": "library",
         "require": {
@@ -706,17 +722,21 @@
         },
         "testFiles": 1,
         "configs": {
-            "phpcs.xml": "present",
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "shortcodes": {
         "id": 51926570,
         "branch": "master",
         "archived": false,
-        "head": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
+        "head": "0706deb27ae20a42f12ead32b968164a645e6186",
         "tag": "v0.5.0",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/shortcodes",
         "type": "library",
         "require": {
@@ -759,16 +779,16 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     },
     "static-facade": {
         "id": 71889104,
         "branch": "master",
         "archived": false,
-        "head": "ab5813db34d097e19bbc68134b997ae6de56b27a",
+        "head": "33ee1af3d34003acd6f8e3e0291ed0daca76f20a",
         "tag": "v0.1.1",
-        "ahead": 2,
+        "ahead": 4,
         "package": "brightnucleus/static-facade",
         "type": "library",
         "require": {
@@ -783,7 +803,12 @@
         },
         "testFiles": 3,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "testbed": {
@@ -815,9 +840,9 @@
         "id": 96251077,
         "branch": "master",
         "archived": false,
-        "head": "fd1431a35ea9cf7e4ca2c0c5729c3c7b88c81875",
+        "head": "b58a2bd7155d4bd5d2c708cbd2bd627eea2faf36",
         "tag": "v0.1.0",
-        "ahead": 1,
+        "ahead": 3,
         "package": "brightnucleus/validation",
         "type": "library",
         "require": {
@@ -832,7 +857,12 @@
         },
         "testFiles": 1,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "values": {
@@ -865,9 +895,9 @@
         "id": 59908312,
         "branch": "master",
         "archived": false,
-        "head": "256de1d6de69c3863ba65ea87bf0e84679f67f3e",
+        "head": "98b3280a91aba26e28e3a469ae2af855d2bf7df1",
         "tag": "v0.5.1",
-        "ahead": 1,
+        "ahead": 4,
         "package": "brightnucleus/view",
         "type": "library",
         "require": {
@@ -895,7 +925,7 @@
         },
         "workflows": {
             "code-quality.yml": "active",
-            "testing.yml": "disabled_inactivity"
+            "testing.yml": "active"
         }
     }
 }

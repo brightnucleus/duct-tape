@@ -2,7 +2,7 @@
     "config": {
         "tag": "v0.5.1",
         "base": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
-        "head": "0710ca0e6ec4a2304bad46621a024b50e744a22e",
+        "head": "d873a898937c04599adae2f219636f2e5033b882",
         "version": "0.5.2",
         "rationale": "Propose a patch restoring PHP 8.0 class loading, documented missing-key errors and loader cleanup. Preserve native serialization, interfaces, runtime requirements, file precedence and default delimiters.",
         "consumers": "Thirteen direct consumers admit 0.5.2. Jasper Client requires ^0.4.3 and already excludes v0.5.1. No dependent release is required.",
@@ -25,7 +25,7 @@
     "custom-content": {
         "tag": "v0.2.0",
         "base": "1ca7c118217e5d79699524fb29d7a1f19b8f394c",
-        "head": "7499157f273bfde71084f9a08ca3f4c3d99689ba",
+        "head": "a44cafe822b21280e03ccfa1b92bd213dea89147",
         "version": "0.3.0",
         "rationale": "Use a new pre-1.0 minor for PHP >=8.0. The current commit rebuilds the German catalog and excludes Config 0.4.3 and 0.4.4, which lack createSubConfig(). It preserves the registration schema and still omits the PHP requirement.",
         "consumers": "Use ^0.2 on older PHP. Testbed requires ^0.1.1 and already excludes v0.2.0. Update Config alongside Custom Content in older locks.",
@@ -38,7 +38,7 @@
     "dependencies": {
         "tag": "v0.3.5",
         "base": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
-        "head": "3776b7d0066a5c5428e4e4296a48b122c64cc1a2",
+        "head": "8be33e0778b2c6e9c173440d25e6fc0aaba92e61",
         "version": "0.4.0",
         "rationale": "Use a new pre-1.0 minor. The manifest requires PHP >=8.0 and raises the Config, Contracts, Exceptions and Invoker floors. Preserve script footer placement on WordPress 6.3+ and route omitted or null enqueue arguments through the same invocation error as an empty array.",
         "consumers": "admin-page >=0.3.1, shortcodes >=0.3 and testbed >=0.2 all admit 0.4.0. Older PHP deployments need the 0.3 line. A ^0.3 constraint would exclude 0.4.0.",
@@ -51,7 +51,7 @@
     "injector": {
         "tag": "v0.5.0",
         "base": "ae144744b04ad2ccff6355bf5364e4b848c68df5",
-        "head": "1d9cacc57253fe6674f7daf78c75d5085d845e8b",
+        "head": "982caf56b7a8d2e8d6967a8d0cd91d1719954351",
         "version": "0.6.0",
         "rationale": "Use a new pre-1.0 minor for PHP >=8.0 and exclude Laminas Code below 4.0, which can generate invalid mixed types in PHP 8 proxies. Preserve static receiver inspection, shared objects and cache behavior while fixing dispatch, type resolution and retries after failed construction.",
         "consumers": "Service Locator requires Injector >=0.3 and admits 0.6.0. A ^0.5 constraint excludes it. Exceptions >=0.4 prevents a fresh v0.5.0 install on PHP 7.4. Injector v0.4.3 and Service Locator v0.3.1 passed the provider check on PHP 7.4.33 with gettext.",
@@ -63,7 +63,7 @@
     "invoker": {
         "tag": "v0.3.0",
         "base": "c20a8b9d544fcaad78a398d0a2754891595074cc",
-        "head": "397b9d11dbcc71fb6e38a9c4a5c761ad4aa0712d",
+        "head": "d110ac5cca88e0305f43d6df1cfc509b91fd57af",
         "version": "0.3.1",
         "rationale": "Propose a patch. When gettext is absent, invalid calls now throw the documented exceptions with the original English messages. Keep existing translators, argument matching, signatures and runtime requirements.",
         "consumers": "admin-page >=0.2.0, dependencies >=0.2, settings >=0.1 and shortcodes >=0.2 accept 0.3.1. No new release of exceptions or contracts is required.",
@@ -73,7 +73,7 @@
     "keys": {
         "tag": "v0.1.2",
         "base": "1eb8043fea7a61b7ef17a8a2496e3fba79723762",
-        "head": "255663fcd385e97a58d8ac82c703ab6b45787818",
+        "head": "378f8877ad7daf2edd54ef689d365fcf06578393",
         "version": "0.2.0",
         "rationale": "Require PHP >=8.0 and coordinate native serialization (D7). Read legacy C records and write modern O records. Preserve direct payloads, JSON, string casts and subclass hooks. Reject invalid UUID inputs.",
         "consumers": "Options Store >=0.1 allows this Keys version even in older Form installs. Keep Keys ^0.1 on PHP 7.4 and until every reader of shared records can upgrade.",
@@ -99,7 +99,7 @@
     "namespace-backtracer": {
         "tag": "v0.1.1",
         "base": "d4bca86c1d0e5055a5c1ad16cc2f2c6e1819c34a",
-        "head": "f60d7508243da485747be6d87a157a622b6c68f7",
+        "head": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
         "version": "0.2.0",
         "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Runtime code is unchanged. The new suite follows real callers through ignored functions and interfaces.",
         "consumers": "No direct consumers in the catalog. Keep ^0.1 for older PHP. The nested caller, global fallback and README example passed on PHP 7.4.33 with v0.1.1.",
@@ -125,7 +125,7 @@
     "service-locator": {
         "tag": "v0.3.1",
         "base": "6adc14e3a0fa9d71cef4c9fdab10ec0c1bba69ae",
-        "head": "38ee3567a343f429c71b8e98c536d5ce1db917c0",
+        "head": "add7d6a34a351a22b556f343eb8cbc324987edfd",
         "version": "0.4.0",
         "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Preserve provider registration, lazy creation, Pimple 3, Container Interop 1.x and exception contracts. Error handling now works without gettext.",
         "consumers": "No direct consumers in the catalog. Keep ^0.3 with Injector ^0.4 on PHP 7.4. Use Pimple 3.6.2 on PHP 8.5 and 8.6. Interop 1.2 requires psr/container 1.x. A contract migration needs separate review.",
@@ -138,7 +138,7 @@
     "settings": {
         "tag": "v0.1.5",
         "base": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
-        "head": "31dfee81e468b537dc12477035ef5909069dedd0",
+        "head": "bf32207f263da76103889563cbc682f1746bbf45",
         "version": "0.2.0",
         "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Preserve the optional dependency manager, callback selection and caller-supplied views. Apply the interpolation fix from Settings PR #6 and preserve missing-view exceptions without gettext.",
         "consumers": "No direct consumers in the catalog. Older sites can keep ^0.1. With both lines available, Composer selected v0.1.5 on PHP 5.6 and 7.4 and simulated 0.2.0 on PHP 8.0 and 8.6.",
@@ -150,7 +150,7 @@
     "shortcodes": {
         "tag": "v0.5.0",
         "base": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
-        "head": "d222adcb672ef66982d31e5469a6a0d5d3096d9e",
+        "head": "0706deb27ae20a42f12ead32b968164a645e6186",
         "version": "0.5.1",
         "rationale": "Propose a patch for PHP 8 factories with different parameter names. Preserve working named, variadic and dynamic calls, class and injector mappings, public signatures and the PHP 8.0 minimum.",
         "consumers": "Testbed >=0.2 admits 0.5.1. Composer blocks its Installers 1.x and PHPUnit 4.8 requirements. The two WordPress fixture plugins exercise the integration independently.",
@@ -162,7 +162,7 @@
     "static-facade": {
         "tag": "v0.1.1",
         "base": "391e9bd9b11c5eed4c2691bbbfa1bf99bdfc7bb3",
-        "head": "ab5813db34d097e19bbc68134b997ae6de56b27a",
+        "head": "33ee1af3d34003acd6f8e3e0291ed0daca76f20a",
         "version": "0.2.0",
         "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Forward named and mixed arguments and keep the original missing-method exception and message without the get_class() deprecation.",
         "consumers": "No direct consumers in the catalog. Keep ^0.1 for older PHP. PHP 7.4.33 selected v0.1.1 with Exceptions v0.3.0. The runtime Exceptions constraint remains >=0.2.",
@@ -174,7 +174,7 @@
     "validation": {
         "tag": "v0.1.0",
         "base": "5c9be02c942da6c88bbbe30ab314441e535677f2",
-        "head": "fd1431a35ea9cf7e4ca2c0c5729c3c7b88c81875",
+        "head": "b58a2bd7155d4bd5d2c708cbd2bd627eea2faf36",
         "version": "0.2.0",
         "rationale": "Use a new minor for PHP >=8.0. The validation and exception interfaces are unchanged. PHPUnit 9.6 now exercises a concrete identifier.",
         "consumers": "Keys and Values admit 0.2.0. Form requires ^0.1.0 and excludes this minor. Use ^0.1 on PHP 7.4.",
@@ -199,7 +199,7 @@
     "view": {
         "tag": "v0.5.1",
         "base": "3e5746a4c1b1550971be60747eae42ca675eb4b3",
-        "head": "256de1d6de69c3863ba65ea87bf0e84679f67f3e",
+        "head": "98b3280a91aba26e28e3a469ae2af855d2bf7df1",
         "version": "0.5.2",
         "rationale": "Propose a patch excluding Doctrine Collections 3, which aborts class loading. Preserve PHP >=8.0, the duplicate-location boolean, rendering behavior and all public signatures.",
         "consumers": "Admin Page, Chainmail and Shortcodes accept 0.5.2. Testbed consumes View through Shortcodes. Update View and Doctrine Collections together in locks with 3.x. Plan Config 0.5.2 first for PHP 8.0, where Config v0.5.1 cannot load.",
