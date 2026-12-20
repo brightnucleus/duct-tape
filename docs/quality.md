@@ -2,7 +2,8 @@
 
 [T2](https://github.com/brightnucleus/duct-tape/issues/12) records the
 isolated pilots and the exact package revisions. See the [A3 rollout record](ci-rollout.md)
-for the pinned callers and per-package findings.
+for the pinned callers and per-package findings. All 16 maintained
+libraries run the checks on source and tests.
 
 ## Run in a package
 
@@ -25,8 +26,9 @@ copies for an exact comparison.
 
 The runner fails on missing tools, configuration or inputs. It lints every
 selected PHP file on the tool PHP, then reports all three sets of findings
-even when style fails. A warning also fails the check. Compare paths, lines
-and rule identifiers before deciding which changes to make.
+even when style fails. Errors and warnings outside a
+[reviewed baseline](#review-existing-findings) fail the check. Compare
+paths, lines and rule identifiers before deciding which changes to make.
 
 | Check | Policy |
 | --- | --- |
@@ -131,10 +133,10 @@ jobs:
 ```
 
 **A5** Compare a clean fixture and a deliberate violation before rollout.
-Review missing symbols and possible behavior defects individually. The pilot
-uses no PHPStan baseline and leaves existing findings visible. If a package
-needs a baseline, review and scope it locally before enabling it. Keep
-formatting-only commits separate from behavior fixes and contributor patches.
+Review missing symbols and possible behavior defects individually. Compare
+any proposed baseline with a scan of the previous revision using the same
+tools and profile. Keep formatting-only commits separate from behavior
+fixes and contributor patches.
 
 ## Review existing findings
 

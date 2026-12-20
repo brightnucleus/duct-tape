@@ -3,48 +3,40 @@
 Last checked **20 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
 **[A3 · Shared tests and quality checks](https://github.com/brightnucleus/duct-tape/issues/30)
-in progress.** [L6 landed on main](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df).
-[Exceptions #3](https://github.com/brightnucleus/exceptions/pull/3)
-passed all 12 checks and merged as `3361cb0`. Both default-branch and
-manual runs passed. The maintainer approved staged adoption, activation
-of inactive Testing callers and [D14](docs/decisions.md#d14--block-new-quality-findings-per-package).
-No runtime requirements, tags or releases changed.
+is complete.** All 16 maintained libraries now run both workflows on
+their default branches. Duct Tape checks the generator separately.
+[Package revisions and GitHub runs](docs/ci-rollout.md) cover Config on
+`main` and the other 15 libraries on `master`. Shared Testing landed on
+`.github/main` at `d499873`. Duct Tape `main` contains the quality bundle
+`77a7890`, generator workflow `415e975` and [catalog refresh 3ff1d4f](https://github.com/brightnucleus/duct-tape/commit/3ff1d4fbf59510524f534ce4d9c6d88c1f86d5e7).
+All package edits are pushed. Runtime requirements, tags and releases
+are unchanged.
 
-## Resume A3
+## Resume after A3
 
-**A3.1** Shared Testing `d499873` is on `.github/main`. This Duct Tape
-change adds the quality bundle `77a7890` and generator checks `415e975`
-to `main`. Contracts `1a385d1` and Namespace Backtracer `7af337d` reached
-`master`. Check their hosted results and the generator. Verify the public
-bundle download before landing the other 13 libraries from
-`ci/shared-checks`. See the [package revisions and commands](docs/ci-rollout.md).
-
-**A3.2** All 142 local matrix jobs passed on the committed candidates
-with 4,044 test executions and 10,738 assertions. Seven PHP 8.0 jobs use
-Config v0.5.0 and Shortcodes limits Doctrine Collections to versions below
-3. Separate lock checks failed for Settings and Service Locator on PHP 8.0.
-Recheck without workarounds before relying on published dependencies.
-
-**A3.3** Three libraries are clean. The [reviewed baselines](docs/quality.md#review-existing-findings) match
-1,983 findings in 13 libraries and 62 in the generator. All 2,045 entries matched scans of the original revisions. Keep [D6](docs/decisions.md#d6--keep-wordpress-support-independent-of-php)
-and the release blockers below in force.
-
-**A3.4** The generator passed 20 checks on each PHP minor from 8.1 through
-8.6. All 190 Duct Tape checks passed and actionlint accepted 35 workflows.
-Record hosted results and refresh the catalog when the default branches
-change. Inspect candidate branches directly because workspace status
-skips non-default branches.
-
-```sh
-for repo in $(jq -r '.repositories | to_entries[] | select(.value.support == "maintained") | .key' catalog/support.json)
-do
-  git -C "../$repo" log -1 --format="$repo %h %D"
-  git -C "../$repo" status --short --branch
-done
-php tests/workflows.php
-bash quality/install.sh
-php tests/quality.php
-```
+- **A3.1 · Pilot.** [Exceptions #3](https://github.com/brightnucleus/exceptions/pull/3)
+  passed all 12 checks before merging as `3361cb0`.
+- **A3.2 · Tests.** All 142 library matrix jobs passed
+  locally, on push and on manual dispatch. Each set ran 4,044 tests with
+  10,738 assertions and no skips. All 20 generator checks passed on each
+  PHP minor from 8.1 through 8.6. All 190 Duct Tape checks passed and
+  actionlint accepted 35 workflows.
+- **A3.3 · Quality.** [D14](docs/decisions.md#d14--block-new-quality-findings-per-package)
+  keeps 1,983 findings in 13 libraries and 62 in the generator visible.
+  All matched the original revisions and the hosted results. Three
+  libraries are clean. [Review baseline changes](docs/quality.md#review-existing-findings)
+  alongside the source. New or stale entries fail the check.
+- **A3.4 · Triggers.** Eight inactive Testing workflows were re-enabled.
+  Dependencies needed two empty verification commits. GitHub still showed
+  [five superseded dispatches](docs/ci-rollout.md#trigger-recovery) as queued
+  without jobs and rejected cancellation. All replacements passed.
+- **E3 · Release review.** Start with Config under [#4](https://github.com/brightnucleus/duct-tape/issues/4).
+  Of 17 [proposals](catalog/releases.json), Config 0.5.2, Invoker 0.3.1 and
+  View 0.5.2 have no listed blockers. Fourteen remain blocked. Contracts,
+  Exceptions and Localization have no runtime proposals. Seven current
+  PHP 8.0 jobs pin Config v0.5.0. Shortcodes also limits Doctrine Collections
+  to versions below 3. Two of 15 separate local lock checks failed on PHP
+  8.0 in Settings and Service Locator. Keep B1–B8 in force.
 
 ## Planned work
 
@@ -52,7 +44,6 @@ php tests/quality.php
 | --- | --- |
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Recheck clean installs after the shared fixes and address the missing Custom Content PHP requirement. Keep publication separate from verification. |
 | [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | A3 checks the [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) itself. Add the shared profile, EditorConfig, launcher and pinned callers to generated libraries under W5. Confirm live discovery with the first published project. |
-| [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Track adoption under [A3](https://github.com/brightnucleus/duct-tape/issues/30) in E3. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
@@ -75,8 +66,10 @@ releases require explicit approval.
 The original [18 December 2026 audit](https://github.com/brightnucleus/duct-tape/issues/1)
 covered [33 repositories and 31 Composer projects](catalog/repositories.json).
 The [triage record](catalog/triage.json)
-maps 36 issues and eight PRs to Duct Tape work. Proposed outcomes still
-need separate upstream action.
+maps the original 36 issues and eight PRs to Duct Tape work. The merged
+A3 pilot is recorded separately. The live refresh found no changes left
+to review across 32 upstream repositories. There are 36 open issues and
+seven open PRs. Proposed outcomes still need separate upstream action.
 
 | Milestone | What reached the default branches |
 | --- | --- |
@@ -97,6 +90,7 @@ need separate upstream action.
 | [L4 · #27](https://github.com/brightnucleus/duct-tape/issues/27) | [Duct Tape b9ef47a](https://github.com/brightnucleus/duct-tape/commit/b9ef47a4d62908ff3eb0fef5ad1c63c07fa545cb) records [D11](docs/decisions.md#d11--php-52-family) and the [migration guide](docs/php-52.md). Freeze Config-52 and PHP Releases at v0.1.0 and PHPFeature at v0.2.7. PHP 5.2.17 rejected runtime files in all 11 tags. The offline replay passed on PHP 8.0–8.6 and all 180 Duct Tape checks passed. Package repositories and registry listings are unchanged. Keep six upstream issue actions separate. |
 | [L5 · #28](https://github.com/brightnucleus/duct-tape/issues/28) | [Duct Tape 9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b) records [D12](docs/decisions.md#d12--freeze-jasper-client). Freeze Jasper Client at v0.1.3 and [migrate callers](docs/jasper-client.md) to operator-approved APIs. None of ten HTTPS WSDLs binds `GetLineInformation`. Four operations and one fault replayed offline on PHP 7.4.33. All 180 Duct Tape checks passed. The package and registry are unchanged. |
 | [L6 · #29](https://github.com/brightnucleus/duct-tape/issues/29) | [Duct Tape 2e8336c](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df) records [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental), which keeps Admin Page, Form and Chainmail experimental. The [assessment](docs/unfinished-packages.md) records dependency combinations, WordPress plugin order, offline rendering, optional migrations and repairs conditional on a confirmed caller. |
+| [A3 · #30](https://github.com/brightnucleus/duct-tape/issues/30) | [E2](https://github.com/brightnucleus/duct-tape/issues/3) workflows are active in all 16 maintained libraries. The [rollout record](docs/ci-rollout.md) links the 64 verified library runs and both generator runs at the updated catalog revision. |
 
 ## Keeping this page current
 

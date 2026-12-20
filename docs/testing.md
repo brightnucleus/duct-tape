@@ -3,15 +3,14 @@
 [T1](https://github.com/brightnucleus/duct-tape/issues/11) records the pilot
 runs, including the deliberate failures. The
 [versioned caller target](https://github.com/brightnucleus/.github/blob/0619e55e10e7c547b85cbec0c8e7366996242ea2/.github/workflows/reusable-testing-v2.yml)
-lives alongside the old workflow. Both
-[exceptions](https://github.com/brightnucleus/exceptions/blob/35ea957931ee62e56e1b8185de28362e866de6a2/.github/workflows/testing.yml)
-and [localization](https://github.com/brightnucleus/localization/blob/c36236cc3aa0a7a916dc5e9d4da15ed74415d7bc/.github/workflows/testing.yml)
-use the pinned workflow on `master`. See the [A3 rollout record](ci-rollout.md)
-for the other callers, test counts and known dependency failures.
+lives alongside the old workflow. All 16 maintained libraries use Testing
+v2. See the [A3 rollout record](ci-rollout.md) for the two pinned
+revisions, verified runs, test counts and known dependency failures.
 
 ## Caller
 
-The `.github/workflows/testing.yml` for `exceptions` is below.
+The [Exceptions caller](https://github.com/brightnucleus/exceptions/blob/3361cb009a2d0607a0f51951014a1875a4fbe88b/.github/workflows/testing.yml)
+is below.
 Keep pull requests read-only. Manual dispatch replaces the daily schedule
 that GitHub disabled after inactivity.
 
@@ -59,7 +58,8 @@ The lowest job prefers the lowest stable versions compatible with the
 test tools and advisory policy. Check a tracked lock separately. The original
 Localization lock failed on PHP 8.5.4 with Patchwork 2.2.2 even when a fresh
 install passed. [P4](https://github.com/brightnucleus/duct-tape/issues/18)
-updates the lock to Patchwork 2.2.6 and tests it on PHP 8.0 and 8.6 separately
+updates the lock to Patchwork 2.2.6. The [Localization caller](https://github.com/brightnucleus/localization/blob/f548ead1d4512f4845913778b8701af92c914fc0/.github/workflows/testing.yml)
+tests it on PHP 8.0 and 8.6 separately
 from the fresh matrix. PHP 8.0 is the CI baseline and the
 [next-release minimum](../README.md#support-policy) for Localization.
 The v0.2.0 manifest has no declared PHP minimum.
