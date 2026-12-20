@@ -8,5 +8,5 @@ bundle=$(mktemp -d)
 trap 'rm -rf "$bundle"' EXIT
 curl -fsSL --retry 3 "https://codeload.github.com/brightnucleus/duct-tape/tar.gz/$revision" |
     tar -xz -C "$bundle" --strip-components=1 "duct-tape-$revision/quality"
-bash "$bundle/quality/install.sh"
-php "$bundle/quality/check.php"
+bash "$bundle/quality/install.sh" >&2
+php "$bundle/quality/check.php" "$@"

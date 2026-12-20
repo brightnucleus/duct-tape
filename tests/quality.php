@@ -44,6 +44,39 @@ try {
     quality($work, 'BrightNucleus · PHP files 1', true);
     file_put_contents($path, str_replace('    return', "\treturn", $php));
     quality($work, 'Generic.WhiteSpace.DisallowTabIndent');
+    $checker = __DIR__ . '/../quality/check.php';
+    [$exit, $snapshot] = runTool([PHP_BINARY, $checker, '--snapshot'], $work);
+    if ($exit || !str_contains($snapshot, 'Generic.WhiteSpace.DisallowTabIndent')) {
+        throw new RuntimeException("Expected a style snapshot. Got $snapshot");
+    }
+    foreach (explode("\n", $snapshot) as $entry) {
+        json_decode($entry, true, flags: JSON_THROW_ON_ERROR);
+    }
+    mkdir("$work/tools");
+    $baseline = "$work/tools/quality-baseline.jsonl";
+    $count = count(explode("\n", $snapshot));
+    file_put_contents($baseline, "$snapshot\n");
+    quality($work, '0 new, 0 stale', true);
+    file_put_contents($path, str_replace('Hi ', 'Hey ', file_get_contents($path)));
+    quality($work, 'New finding');
+    file_put_contents($path, $php);
+    quality($work, "0 matched, 0 new, $count stale");
+    file_put_contents($path, str_replace('    return', "\treturn", $php));
+    file_put_contents($baseline, "$snapshot\n$snapshot\n");
+    quality($work, "$count matched, 0 new, $count stale");
+    file_put_contents($baseline, "$snapshot\n");
+    file_put_contents("$work/src/Copy.php", str_replace('greeting(', 'copyGreeting(', file_get_contents($path)));
+    quality($work, 'New finding');
+    unlink("$work/src/Copy.php");
+    unlink($baseline);
+    [$exit] = runTool([PHP_BINARY, $checker, '--fix'], $work);
+    if ($exit > 1 || file_get_contents($path) !== $php) {
+        throw new RuntimeException('The local fixer did not restore the clean fixture');
+    }
+    quality($work, 'PHPCS 0 findings', true);
+    file_put_contents($xml, str_replace('<file>src</file>', '<file>src/Greeting.php</file>', $library));
+    quality($work, 'PHP files 1', true);
+    file_put_contents($xml, $library);
     $greeting = "return 'Hi ' . \$name;";
     file_put_contents($path, str_replace($greeting, 'return 42;', $php));
     quality($work, '[return.type]');
@@ -80,7 +113,15 @@ try {
     file_put_contents($xml, $library);
     file_put_contents("$work/composer.json", '{}');
     quality($work, 'Review the package PHP minimum');
+    file_put_contents($path, $php);
+    $target = '<config name="analysis_php" value="8.0"/>';
+    file_put_contents($xml, str_replace('</ruleset>', $target . '</ruleset>', $library));
+    quality($work, 'No declared PHP minimum', true);
+    file_put_contents("$work/composer.json", '{"require":{"php":"^8.1"}}');
+    quality($work, 'only when the package has no PHP constraint');
     file_put_contents("$work/composer.json", $manifest);
+    quality($work, 'only when the package has no PHP constraint');
+    file_put_contents($xml, $library);
     mkdir("$work/incomplete");
     copy(__DIR__ . '/../quality/check.php', "$work/incomplete/check.php");
     quality($work, '/incomplete/vendor/bin/phpcs', false, "$work/incomplete/check.php");
