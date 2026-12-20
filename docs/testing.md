@@ -6,9 +6,8 @@ runs, including the deliberate failures. The
 lives alongside the old workflow. Both
 [exceptions](https://github.com/brightnucleus/exceptions/blob/35ea957931ee62e56e1b8185de28362e866de6a2/.github/workflows/testing.yml)
 and [localization](https://github.com/brightnucleus/localization/blob/c36236cc3aa0a7a916dc5e9d4da15ed74415d7bc/.github/workflows/testing.yml)
-use the pinned workflow on `master`. The other eight callers on `@main`
-still use the old path. See the [A3 rollout record](ci-rollout.md) for
-the local candidates, test counts and known dependency failures.
+use the pinned workflow on `master`. See the [A3 rollout record](ci-rollout.md)
+for the other callers, test counts and known dependency failures.
 
 ## Caller
 
@@ -48,7 +47,7 @@ jobs:
 | `extensions` | Additional required PHP extensions, comma separated. The base set includes DOM, mbstring, SimpleXML, tokenizer, XML and XMLWriter. |
 | `coverage-php` | Optional additional Xdebug job on a selected minor. Only pushes and manual runs save the verified Clover file as a seven-day GitHub artifact. Fork pull requests need no secrets. |
 
-The [A3 candidate](ci-rollout.md#reproduce) adds
+The [A3 workflow](https://github.com/brightnucleus/.github/blob/d499873243c9a18e4f7ce91eb5694a033e19e03f/.github/workflows/reusable-testing-v2.yml) adds
 `minimum-current-constraints` with the same line format as `test-tools`.
 Only the current job at `minimum-php` receives those extra constraints.
 Lowest, coverage and higher minors keep the original inputs. The published

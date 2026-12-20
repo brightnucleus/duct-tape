@@ -4,21 +4,20 @@ Last checked **20 December 2026** · [Roadmap #1](https://github.com/brightnucle
 
 **[A3 · Shared tests and quality checks](https://github.com/brightnucleus/duct-tape/issues/30)
 in progress.** [L6 landed on main](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df).
-A3 is committed locally on Duct Tape `ci/package-rollout` (quality bundle
-`77a7890`, generator checks `415e975` and this handoff), `.github`
-`ci/minimum-current-constraints` at `d499873`, Exceptions `ci/shared-quality`
-at `0d636b3` and 15 library branches named `ci/shared-checks`. See the
-[per-package commits, commands and results](docs/ci-rollout.md).
-No A3 code has been pushed. No Actions settings, runtime requirements,
-release proposals, tags or releases changed.
+[Exceptions #3](https://github.com/brightnucleus/exceptions/pull/3)
+passed all 12 checks and merged as `3361cb0`. Both default-branch and
+manual runs passed. The maintainer approved staged adoption, activation
+of inactive Testing callers and [D14](docs/decisions.md#d14--block-new-quality-findings-per-package).
+No runtime requirements, tags or releases changed.
 
 ## Resume A3
 
-**A3.1** Confirm approval for the real Exceptions PR, subsequent rollout
-and inactive workflow activation. Start with Exceptions using published
-pins. Verify the plan, nine jobs, 14 tests and 119 assertions per job,
-final required check and quality check on the PR before expanding.
-Confirm the push and manual runs on GitHub.
+**A3.1** Shared Testing `d499873` is on `.github/main`. This Duct Tape
+change adds the quality bundle `77a7890` and generator checks `415e975`
+to `main`. Contracts `1a385d1` and Namespace Backtracer `7af337d` reached
+`master`. Check their hosted results and the generator. Verify the public
+bundle download before landing the other 13 libraries from
+`ci/shared-checks`. See the [package revisions and commands](docs/ci-rollout.md).
 
 **A3.2** All 142 local matrix jobs passed on the committed candidates
 with 4,044 test executions and 10,738 assertions. Seven PHP 8.0 jobs use
@@ -26,10 +25,8 @@ Config v0.5.0 and Shortcodes limits Doctrine Collections to versions below
 3. Separate lock checks failed for Settings and Service Locator on PHP 8.0.
 Recheck without workarounds before relying on published dependencies.
 
-**A3.3** Decide how to handle existing findings. Three libraries are clean.
-The [proposed baselines](docs/quality.md#review-existing-findings) match
-1,983 findings in 13 libraries and 62 in the generator. Roll out the shared
-pins before their callers. Keep [D6](docs/decisions.md#d6--keep-wordpress-support-independent-of-php)
+**A3.3** Three libraries are clean. The [reviewed baselines](docs/quality.md#review-existing-findings) match
+1,983 findings in 13 libraries and 62 in the generator. All 2,045 entries matched scans of the original revisions. Keep [D6](docs/decisions.md#d6--keep-wordpress-support-independent-of-php)
 and the release blockers below in force.
 
 **A3.4** The generator passed 20 checks on each PHP minor from 8.1 through

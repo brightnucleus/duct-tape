@@ -249,3 +249,23 @@ No package moves to maintained or legacy status. No release is scheduled.
 Preserve working installations and their locks. The versioning rules in
 [D2](#d2--separate-current-php-support-from-the-next-release) and
 [D3](#d3--preserve-compatibility-and-release-deliberately) still apply.
+
+## D14 · Block new quality findings per package
+
+**20 December 2026 · Confirmed by the maintainer** · [A3](https://github.com/brightnucleus/duct-tape/issues/30) · [Review procedure](quality.md#review-existing-findings)
+
+The first [rollout](ci-rollout.md) found 1,983 diagnostics in 13 libraries
+and 62 in the generator. Require a reviewed baseline in each affected
+package. Keep the generator’s baseline beside its Duct Tape fixture so
+it cannot appear in generated libraries. Clean packages need no baseline.
+
+Compare the proposed entries with the same profile on the preceding
+revision. Print every finding. Fail on new findings and remove resolved
+entries in the change that fixes them. Missing tools, lint failures and
+incomplete scans always block the check. Never regenerate allowances in
+CI. Review any change to the files, rules or tool versions being checked.
+
+This lets CI catch regressions while maintainers assess old findings in
+context. A match does not establish that the code is correct or authorize
+runtime changes. Keep compatibility checks and release decisions under
+[D3](#d3--preserve-compatibility-and-release-deliberately).
