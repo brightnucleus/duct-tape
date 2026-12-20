@@ -250,7 +250,7 @@ still default to PHP 8.3 with an author override.
 | --- | --- |
 | Maintained | Test from the package minimum through PHP 8.6, including the lowest supported dependencies at the minimum. |
 | Experimental | Check a real consumer before committing to support or release an unfinished package. |
-| Legacy | Assess the PHP 5.2 use case for `config-52`, `php-releases` and `phpfeature` together. |
+| Legacy | [D11](docs/decisions.md#d11--php-52-family) freezes `config-52`, `php-releases` and `phpfeature` at the versions in `policy.frozenTag`. No further releases are planned. See the [migration guide and offline replay](docs/php-52.md). |
 | Review | Verify external services, data sources and installation paths for `country-codes`, `mime-types` and `jasper-client`. For `geolite2-country`, [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer) recommends retiring the plugin. Its published status is unchanged. |
 
 Compare `source.require.php` with `policy.nextReleasePhp`. The latter

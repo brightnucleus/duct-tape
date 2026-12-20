@@ -303,26 +303,26 @@
             "updatedAt": "2016-01-14T07:44:43Z",
             "comments": 0,
             "outcome": "combine",
-            "evidence": "The code still uses version_compare. A difference affecting real PHP releases needs an example.",
-            "next": "Specify strict bounds and prerelease cases with #3 before choosing a comparator."
+            "evidence": "v0.2.7 rejects 5.4.3RC1 but accepts 5.4.3-RC1. Build metadata affects version_compare. An ordered stable release list fixes the original strict-bound case without a comparator swap.",
+            "next": "Combine with #3. Keep PHP release ordering separate from SemVer build metadata when migrating. See L4."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/2",
             "work": 27,
             "updatedAt": "2016-01-14T07:45:52Z",
             "comments": 0,
-            "outcome": "keep if maintained",
-            "evidence": "The known feature list stops at PHP 7.3. The PHP 5.2 family is legacy.",
-            "next": "Confirm a current consumer and authoritative version data before expanding the list."
+            "outcome": "defer",
+            "evidence": "v0.2.7 has 110 names through PHP 7.3. The two untagged names are call-static and invoke. A build without PDO still reported pdo support.",
+            "next": "D11 freezes the list at v0.2.7. Move required features to Composer and test optional capabilities at runtime."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/3",
             "work": 27,
             "updatedAt": "2016-03-31T16:46:20Z",
             "comments": 1,
-            "outcome": "reassess",
-            "evidence": "The maintainer noted progress in 0.2.5 after the original minimum-version report.",
-            "next": "Check >5.4.2 and prereleases against actual release data with #1."
+            "outcome": "partially resolved",
+            "evidence": "For >5.4.2, v0.2.4 returns 5.4.2 and v0.2.5 through master return 5.4.3 with ordered data. Mixed unknowns and contradictory bounds still yield a minimum. Exclusion throws.",
+            "next": "Record the fixed case and the ^0.2 fallback to v0.2.4. Keep the remaining cases with #1 in the L4 replay before any upstream disposition."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/5",
@@ -330,8 +330,8 @@
             "updatedAt": "2016-01-14T10:21:49Z",
             "comments": 1,
             "outcome": "defer",
-            "evidence": "The discussion allows alternative feature data through ConfigInterface. Constants could introduce a second list.",
-            "next": "Decide the source of truth and maintenance status before exposing names."
+            "evidence": "The constructor still accepts BrightNucleus_ConfigInterface. The L4 fixture supplies custom feature names outside the built-in list.",
+            "next": "Avoid duplicating injected data as constants. Preserve application-specific rule names when migrating callers."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/7",
@@ -339,8 +339,8 @@
             "updatedAt": "2016-02-10T10:17:57Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "The historical Codacy threshold on validate has no current failing behavior attached.",
-            "next": "Revisit only if a current measurement and a validation example justify it."
+            "evidence": "PDepend 2.16.2 measured validate at CCN 8 and CCN2 10 on both 188a847 and e45f517. The threshold alone does not explain the prerelease grammar in #1.",
+            "next": "Propose closing the standalone metric report. Keep the concrete input cases with #1 and #3."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/8",
@@ -348,8 +348,8 @@
             "updatedAt": "2016-02-10T10:18:22Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "The old NPath score for checkRequirement predates the current minimum-version review.",
-            "next": "Measure the current implementation and check the boundary cases in #3 first."
+            "evidence": "PDepend 2.16.2 measured checkRequirement at NPath 48 on both 188a847 and e45f517. This tool did not reproduce the historical Codacy score of 300.",
+            "next": "Propose closing the metric report separately from the demonstrated minimum-version errors in #3."
         },
         {
             "url": "https://github.com/brightnucleus/settings/issues/3",

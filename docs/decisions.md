@@ -182,3 +182,30 @@ before each package release and when a mapping change is reported.
 Recheck the file terms, diff both directions including list order and
 document changes to existing answers. Support stays under review until a
 maintainer accepts that commitment.
+
+## D11 · PHP 5.2 family
+
+**20 December 2026 · Confirmed by the maintainer** · [L4](https://github.com/brightnucleus/duct-tape/issues/27) · [Migration and checks](php-52.md)
+
+Freeze all three packages at their last published tags and keep the
+[D5](#d5--review-maintenance-status-before-scheduling-releases) legacy
+classification. No further maintenance or releases are planned.
+PHP 5.2.17 rejected runtime files in all 11 tags. The catalog, Packagist
+dependents and public code search identified no consumer outside this
+family that needs the old runtime. Private installations may exist.
+
+- **M1 · Config-52 v0.1.0.** Plain arrays preserve literal keys. The
+  namespaced Config library can handle nested settings after a caller
+  migration. The old autoloader cannot make the source parse on PHP 5.2.
+- **M2 · PHP Releases v0.1.0.** Use a reviewed PHP.net snapshot when
+  historical data is needed. The Composer 1 plugin reads HTTP redirects
+  as empty changelogs and has no PHP 8 source.
+- **M3 · PHPFeature v0.2.7.** Replace feature names with Composer platform
+  requirements and runtime checks. The list ends at PHP 7.3. Composer 2
+  can resolve `^0.2` to v0.2.4, which predates the strict-boundary fix.
+
+Keep existing tags, branches and Packagist listings unchanged. Preserve
+working deployments and their generated data. The PHP floor in
+[D2](#d2--separate-current-php-support-from-the-next-release) applies only
+if maintenance resumes under a new decision. Archival, Packagist changes
+and upstream issue actions remain separate.
