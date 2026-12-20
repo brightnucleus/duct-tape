@@ -45,7 +45,7 @@
         "evidence": "P4 (#18) passed nine tests on PHP 8.0–8.6. Shortcodes enqueued once in both installs. Eight WordPress cases on 6.0.19 and 7.2 checked registration, metadata, localization, footer placement and manual and automatic enqueue. The WordPress minimum remains unconfirmed.",
         "remaining": [
             "Plan Config 0.5.2 for fresh PHP 8.0 installs and Invoker 0.3.1 for missing-handle errors without gettext. Both candidates passed locally.",
-            "Check Admin Page and Testbed separately before rollout."
+            "L6 verified that the direct Admin Page callback enqueued once with both dependency sets. Its normal menu hook fails with both. Check Testbed separately before rollout."
         ]
     },
     "injector": {
@@ -117,7 +117,7 @@
         "consumers": "Admin Page >=0.1.6 permits this version. Form requires ^0.1.0 and excludes it. Keep ^0.1 on PHP 7.4. Coordinate Keys readers even for a transitive update.",
         "evidence": "P9 (#23). All 34 tests and 110 assertions passed with the local dependency set on PHP 8.0–8.6. All 108 public and protected members matched v0.1.12. WordPress 6.0.19 and 7.2 restored the integer after flushing the cache. Released Options Store rejected the saved value.",
         "remaining": [
-            "Confirm retention and review Form and Admin Page callback and validation gaps under L6 (#29).",
+            "Confirm whether to maintain Options Store. D13 keeps Admin Page and Form experimental. Their callback and validation failures persisted with both dependency sets. See docs/unfinished-packages.md.",
             "Recheck without pins or paths after Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 raises strict deprecations on newer PHP.",
             "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
         ]

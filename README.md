@@ -249,7 +249,7 @@ still default to PHP 8.3 with an author override.
 | Status | Treatment |
 | --- | --- |
 | Maintained | Test from the package minimum through PHP 8.6, including the lowest supported dependencies at the minimum. |
-| Experimental | Check a real consumer before committing to support or release an unfinished package. |
+| Experimental | Check a real consumer before committing to support or release. [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental) keeps Admin Page, Form and Chainmail experimental. See the [caller requirements and repair plans](docs/unfinished-packages.md). |
 | Legacy | [D11](docs/decisions.md#d11--php-52-family) freezes [`config-52`, `php-releases` and `phpfeature`](docs/php-52.md). [D12](docs/decisions.md#d12--freeze-jasper-client) freezes [`jasper-client`](docs/jasper-client.md) at v0.1.3. See `policy.frozenTag` for each package. No further releases are planned. |
 | Review | Verify data sources and installation paths for `country-codes` and `mime-types`. For `geolite2-country`, [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer) recommends retiring the plugin. Its published status is unchanged. |
 

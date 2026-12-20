@@ -2,38 +2,43 @@
 
 Last checked **20 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[L5 · Jasper SOAP](https://github.com/brightnucleus/duct-tape/issues/28)
-is complete in Duct Tape.** [D12](docs/decisions.md#d12--freeze-jasper-client)
-confirms the maintainer's decision to freeze Jasper Client at v0.1.3 and
-migrate callers to operator-approved APIs. No package branch, upstream
-issue, tag or registry listing changed.
+**[L6 · Admin Page, Form and Chainmail](https://github.com/brightnucleus/duct-tape/issues/29)
+assessment complete.** The L6 commit on Duct Tape `main` follows
+[9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b).
+[D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental)
+keeps all three packages experimental. No package branch, upstream issue,
+tag or registry listing changed.
 
-## Resume with L6
+## Resume after L6
 
-**A1** The L5 commit on Duct Tape `main` follows [b9ef47a](https://github.com/brightnucleus/duct-tape/commit/b9ef47a4d62908ff3eb0fef5ad1c63c07fa545cb).
-It includes the [contract review and migration guide](docs/jasper-client.md),
-decision log, README, support and triage catalogs and this handoff.
-[Jasper Client master](https://github.com/brightnucleus/jasper-client/tree/d7abb92fdc8d67a35069aa4c80167fbe43260a2f)
-is clean at v0.1.3. The Packagist reference matches.
+**A1** Review [E4's exit test](https://github.com/brightnucleus/duct-tape/issues/5)
+against B7 and B8. Country Codes and MIME Types have working offline
+replacements. The CLDR and Apache review commitments remain open.
+Keep the two proposed Chainmail issue actions separate.
+
+**A2** No active L6 caller was confirmed. Wait for one before deciding on
+Admin Page repairs or starting the [Form and Chainmail plans](docs/unfinished-packages.md#when-a-caller-is-confirmed).
+Chainmail work is limited to rendering. Delivery is out of scope.
+The three `master` branches match their remotes and are clean.
+[Admin Page d044cba](https://github.com/brightnucleus/admin-page/tree/d044cba20a0e246fdd9301edf095df9c6e0cba88)
+and [Form 001957f](https://github.com/brightnucleus/form/tree/001957f31cccdba1f4c50552fa92a5b6223fe314)
+failed the WordPress hook checks on 6.0.19 and 7.2. The native Settings
+API control passed 12 assertions on each. [Chainmail 8bed858](https://github.com/brightnucleus/chainmail/tree/8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf)
+rendered blank messages with View 0.5.1 and the 0.5.2 proposal. Only the
+disposable fixes passed all 29 adapted tests. No mail was sent. All 180
+Duct Tape checks passed. Live triage and release planning returned no
+errors. Dependencies and Options Store proposals remain blocked.
 
 ```sh
 git status --short --branch
-bin/duct-tape status jasper-client --consumers
-bin/duct-tape triage --refresh jasper-client
-bin/duct-tape release-plan jasper-client
+bin/duct-tape status admin-page form chainmail --consumers
+bin/duct-tape triage --refresh admin-page form chainmail
+bin/duct-tape release-plan admin-page form chainmail dependencies options-store
 ```
 
-**A2** None of the 60 operations across ten HTTPS WSDLs binds
-`GetLineInformation`. Keep [upstream #1](https://github.com/brightnucleus/jasper-client/issues/1)
-unverified. The [offline binding check](docs/jasper-client.md#recheck-the-binding-names-offline)
-matched on PHP 8.0–8.6. Four operations and one fault replayed on PHP 7.4.33
-with the tracked lock. Four Terminal methods failed before transport.
-Fresh solves failed on 7.4, 8.0 and 8.6. The original suite stopped during
-VCR setup. All 180 Duct Tape checks passed. No live service calls were made.
-
-**A3** Start [L6 · unfinished packages](https://github.com/brightnucleus/duct-tape/issues/29)
-by checking consumers of Admin Page, Form and Chainmail. Revisit P3 and
-P9 compatibility. Keep Jasper data and service access out of shared CI.
+**A3** Review the open work below alongside the [release proposals](catalog/releases.json).
+Distinguish changes on the default branches from versions that consumers
+can install. No release is scheduled.
 
 ## Planned work
 
@@ -42,7 +47,7 @@ P9 compatibility. Keep Jasper data and service access out of shared CI.
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Recheck clean installs after the shared fixes and address the missing Custom Content PHP requirement. Keep publication separate from verification. |
 | [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | The [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) passed creation and simulated discovery. Add the shared quality profile and pinned workflow callers. Confirm live discovery when the first generated project is published. |
 | [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Confirm the next real pilot PR before expanding the testing workflow beyond Exceptions and Localization. |
-| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | Review [Admin Page, Form and Chainmail (L6)](https://github.com/brightnucleus/duct-tape/issues/29). |
+| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
 
@@ -52,10 +57,10 @@ releases require explicit approval.
 
 - **B1 · PHP 8.0.** Config v0.5.1 fails to load because of its serialization signature. Recheck affected consumers without temporary pins after the proposed 0.5.2 fix. Refresh the Settings lock then. Recheck the Service Locator lock after its dependencies ship.
 - **B2 · WordPress consumers.** View v0.5.1 allows incompatible Doctrine Collections 3. Shortcodes needs the View 0.5.2 and Config fixes. Check both plugin orders because another plugin can load Doctrine first.
-- **B3 · Package requirements.** Dependencies needs the Config fix, Invoker 0.3.1 for errors without gettext, and Admin Page and Testbed checks. Testbed still has obsolete installers and PHPUnit. Custom Content needs its PHP requirement and migration notes before 0.3.0.
+- **B3 · Package requirements.** Dependencies needs the Config fix, Invoker 0.3.1 for errors without gettext, and a Testbed check. The Admin Page callback enqueued once when called directly, but the menu hook fails with both versions. Testbed still has obsolete installers and PHPUnit. Custom Content needs its PHP requirement and migration notes before 0.3.0.
 - **B4 · Service Locator.** Reconcile the GitHub dependency alerts reported at push with the updated lock. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8.** GitHub reported five dependency alerts for Namespace Backtracer and six for Static Facade at push. Reconcile them with the updated locks before either 0.2.0 proposal advances. Composer audit reported no advisories for those locks.
-- **B6 · P9.** GitHub reported one high-severity dependency alert per package at push. Reconcile all four before release. Temporary lock audits reported no advisories. Coordinate Keys readers before new writes. Ramsey UUID 3 still emits deprecations. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. Form also needs Invoker and compatible constraints. Both consumers have WordPress callback and validation gaps under [L6](https://github.com/brightnucleus/duct-tape/issues/29).
+- **B6 · P9.** GitHub reported one high-severity dependency alert per package at push. Reconcile all four before release. Temporary lock audits reported no advisories. Coordinate Keys readers before new writes. Ramsey UUID 3 still emits deprecations. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. See [L6](docs/unfinished-packages.md) for missing Invoker, incompatible Form requirements and the callback and validation failures with both dependency sets.
 - **B7 · L1.** Confirm the CLDR review schedule and keep the Unicode and MaxMind notices in the archive. D8 records the distribution decision for the historical CSV. The published Config v0.5.1 fails on PHP 8.0. Recheck a fresh install after Config 0.5.2. The extra PHP 8.6 lowest-dependency run exposed four Config v0.3.1 deprecations. Review that path separately. Keep Country Codes under review.
 - **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
 
@@ -84,6 +89,8 @@ need separate upstream action.
 | [L2 · #25](https://github.com/brightnucleus/duct-tape/issues/25) | [Duct Tape 4022268](https://github.com/brightnucleus/duct-tape/commit/4022268a7fc562a4641a00014d4b063f0b897bbf) records [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer), which recommends retiring the Composer plugin. The [migration guide](docs/geolite2-country.md) uses MaxMind’s `geoipupdate` and an external MMDB path. All seven offline cases passed on PHP 8.0–8.6 plus two lowest-dependency runs. The seeded v0.2.3 lock migrations passed on 8.0 and 8.6. All 180 Duct Tape checks passed. [GeoLite2 Country v0.2.3](https://github.com/brightnucleus/geolite2-country/tree/b1a0283f724de01fcf9a68a358a1be59ba03c9b8) is unchanged. No licensed database or real account was used. Keep retirement and registry actions separate. |
 | [L3 · #26](https://github.com/brightnucleus/duct-tape/issues/26) | [MIME Types f4ff94c](https://github.com/brightnucleus/mime-types/commit/f4ff94cdf025125271688b58fb65971e964cbaab) replaces the Composer 1 plugin with an offline PHP 8.0+ library. [Duct Tape 214e762](https://github.com/brightnucleus/duct-tape/commit/214e76299f9e0be55a1243299064ed4c86991ac4) pins the proposed 0.3.0. All 1,000 current pairs matched v0.2.0 in both directions. The 15 tests passed with 3,803 assertions in all 16 PHP 8.0–8.6 configurations. Offline installs, updates, failed rebuild controls, both ZIP installs and seeded v0.2.0 migrations passed. PHP 7.4 kept the old lock and map. See B8. |
 | [L4 · #27](https://github.com/brightnucleus/duct-tape/issues/27) | [Duct Tape b9ef47a](https://github.com/brightnucleus/duct-tape/commit/b9ef47a4d62908ff3eb0fef5ad1c63c07fa545cb) records [D11](docs/decisions.md#d11--php-52-family) and the [migration guide](docs/php-52.md). Freeze Config-52 and PHP Releases at v0.1.0 and PHPFeature at v0.2.7. PHP 5.2.17 rejected runtime files in all 11 tags. The offline replay passed on PHP 8.0–8.6 and all 180 Duct Tape checks passed. Package repositories and registry listings are unchanged. Keep six upstream issue actions separate. |
+| [L5 · #28](https://github.com/brightnucleus/duct-tape/issues/28) | [Duct Tape 9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b) records [D12](docs/decisions.md#d12--freeze-jasper-client). Freeze Jasper Client at v0.1.3 and [migrate callers](docs/jasper-client.md) to operator-approved APIs. None of ten HTTPS WSDLs binds `GetLineInformation`. Four operations and one fault replayed offline on PHP 7.4.33. All 180 Duct Tape checks passed. The package and registry are unchanged. |
+| [L6 · #29](https://github.com/brightnucleus/duct-tape/issues/29) | [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental) keeps Admin Page, Form and Chainmail experimental. The [assessment](docs/unfinished-packages.md) records dependency combinations, WordPress plugin order, offline rendering, optional migrations and repairs conditional on a confirmed caller. |
 
 ## Keeping this page current
 

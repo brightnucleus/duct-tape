@@ -225,3 +225,27 @@ Migrate callers to APIs approved by their operator. Verify access, inputs,
 results and error handling for each operation before switching. Preserve
 the working deployment and lock for rollback. Keep the service out of
 shared tests. Existing tags and Packagist listings remain unchanged.
+
+## D13 · Keep Admin Page, Form and Chainmail experimental
+
+**20 December 2026 · Confirmed by the maintainer** · [L6](https://github.com/brightnucleus/duct-tape/issues/29) · [Repair plans and evidence](unfinished-packages.md)
+
+Keep all three packages experimental under
+[D5](#d5--review-maintenance-status-before-scheduling-releases). No
+active caller was confirmed. A caller's actual dependency versions and
+expected behavior will determine the scope of any repair. This replaces
+the initial L6 recommendation to freeze Admin Page and migrate callers.
+
+- **M1 · Admin Page.** Leave v0.1.6 available. Wait for a confirmed caller
+  before deciding what to repair. Both the menu and submission hooks fail.
+- **M2 · Form.** Plan a repair for a confirmed caller. Address the missing
+  Invoker dependency, incompatible constraints and WordPress submission,
+  validation and persistence failures. Admin Page has its own form classes.
+- **M3 · Chainmail.** Plan a render-only repair for a confirmed caller.
+  The offline tests isolated view lookup and exception autoloading defects.
+  Delivery remains out of scope.
+
+No package moves to maintained or legacy status. No release is scheduled.
+Preserve working installations and their locks. The versioning rules in
+[D2](#d2--separate-current-php-support-from-the-next-release) and
+[D3](#d3--preserve-compatibility-and-release-deliberately) still apply.

@@ -32,8 +32,8 @@
             "updatedAt": "2016-02-10T10:34:00Z",
             "comments": 0,
             "outcome": "defer",
-            "evidence": "The old duplication report proposes a shared base class without a behavior failure.",
-            "next": "Find a repeated defect in sections and templates before extracting an abstraction."
+            "evidence": "The eight blank renders came from view lookup. Specifying the php extension at the shared location fixed them in a disposable copy without changing the section or template hierarchy.",
+            "next": "Defer AbstractElement. Reconsider only if a caller demonstrates a behavior problem that requires the abstraction. See docs/unfinished-packages.md."
         },
         {
             "url": "https://github.com/brightnucleus/chainmail/issues/10",
@@ -41,8 +41,8 @@
             "updatedAt": "2016-02-10T10:34:45Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "ChainMail already uses ConfigFactory and ConfigInterface on the untagged branch.",
-            "next": "Render a local template with supplied configuration and no mail transport."
+            "evidence": "7e519a8 adopted ConfigFactory and ConfigInterface. At 8bed858 the defaults and a nested section override matched. On the PHP 7.4 lock, both HTML and text followed the supplied order with warnings. Explicit php lookup restored that output in PHP 8.1 and 8.6 experiments.",
+            "next": "Propose closing the Config request as implemented. Keep the separate template lookup and exception filename failures visible in docs/unfinished-packages.md. No email was sent."
         },
         {
             "url": "https://github.com/brightnucleus/config/issues/15",
