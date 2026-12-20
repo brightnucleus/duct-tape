@@ -2,51 +2,60 @@
 
 Last checked **20 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[L6 · Admin Page, Form and Chainmail](https://github.com/brightnucleus/duct-tape/issues/29)
-assessment complete.** The L6 commit on Duct Tape `main` follows
-[9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b).
-[D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental)
-keeps all three packages experimental. No package branch, upstream issue,
-tag or registry listing changed.
+**[A3 · Shared tests and quality checks](https://github.com/brightnucleus/duct-tape/issues/30)
+in progress.** [L6 landed on main](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df).
+A3 is committed locally on Duct Tape `ci/package-rollout` (quality bundle
+`77a7890`, generator checks `415e975` and this handoff), `.github`
+`ci/minimum-current-constraints` at `d499873`, Exceptions `ci/shared-quality`
+at `0d636b3` and 15 library branches named `ci/shared-checks`. See the
+[per-package commits, commands and results](docs/ci-rollout.md).
+No A3 code has been pushed. No Actions settings, runtime requirements,
+release proposals, tags or releases changed.
 
-## Resume after L6
+## Resume A3
 
-**A1** Review [E4's exit test](https://github.com/brightnucleus/duct-tape/issues/5)
-against B7 and B8. Country Codes and MIME Types have working offline
-replacements. The CLDR and Apache review commitments remain open.
-Keep the two proposed Chainmail issue actions separate.
+**A3.1** Confirm approval for the real Exceptions PR, subsequent rollout
+and inactive workflow activation. Start with Exceptions using published
+pins. Verify the plan, nine jobs, 14 tests and 119 assertions per job,
+final required check and quality check on the PR before expanding.
+Confirm the push and manual runs on GitHub.
 
-**A2** No active L6 caller was confirmed. Wait for one before deciding on
-Admin Page repairs or starting the [Form and Chainmail plans](docs/unfinished-packages.md#when-a-caller-is-confirmed).
-Chainmail work is limited to rendering. Delivery is out of scope.
-The three `master` branches match their remotes and are clean.
-[Admin Page d044cba](https://github.com/brightnucleus/admin-page/tree/d044cba20a0e246fdd9301edf095df9c6e0cba88)
-and [Form 001957f](https://github.com/brightnucleus/form/tree/001957f31cccdba1f4c50552fa92a5b6223fe314)
-failed the WordPress hook checks on 6.0.19 and 7.2. The native Settings
-API control passed 12 assertions on each. [Chainmail 8bed858](https://github.com/brightnucleus/chainmail/tree/8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf)
-rendered blank messages with View 0.5.1 and the 0.5.2 proposal. Only the
-disposable fixes passed all 29 adapted tests. No mail was sent. All 180
-Duct Tape checks passed. Live triage and release planning returned no
-errors. Dependencies and Options Store proposals remain blocked.
+**A3.2** All 142 local matrix jobs passed on the committed candidates
+with 4,044 test executions and 10,738 assertions. Seven PHP 8.0 jobs use
+Config v0.5.0 and Shortcodes limits Doctrine Collections to versions below
+3. Separate lock checks failed for Settings and Service Locator on PHP 8.0.
+Recheck without workarounds before relying on published dependencies.
+
+**A3.3** Decide how to handle existing findings. Three libraries are clean.
+The [proposed baselines](docs/quality.md#review-existing-findings) match
+1,983 findings in 13 libraries and 62 in the generator. Roll out the shared
+pins before their callers. Keep [D6](docs/decisions.md#d6--keep-wordpress-support-independent-of-php)
+and the release blockers below in force.
+
+**A3.4** The generator passed 20 checks on each PHP minor from 8.1 through
+8.6. All 190 Duct Tape checks passed and actionlint accepted 35 workflows.
+Record hosted results and refresh the catalog when the default branches
+change. Inspect candidate branches directly because workspace status
+skips non-default branches.
 
 ```sh
-git status --short --branch
-bin/duct-tape status admin-page form chainmail --consumers
-bin/duct-tape triage --refresh admin-page form chainmail
-bin/duct-tape release-plan admin-page form chainmail dependencies options-store
+for repo in $(jq -r '.repositories | to_entries[] | select(.value.support == "maintained") | .key' catalog/support.json)
+do
+  git -C "../$repo" log -1 --format="$repo %h %D"
+  git -C "../$repo" status --short --branch
+done
+php tests/workflows.php
+bash quality/install.sh
+php tests/quality.php
 ```
-
-**A3** Review the open work below alongside the [release proposals](catalog/releases.json).
-Distinguish changes on the default branches from versions that consumers
-can install. No release is scheduled.
 
 ## Planned work
 
 | Work | Next step |
 | --- | --- |
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Recheck clean installs after the shared fixes and address the missing Custom Content PHP requirement. Keep publication separate from verification. |
-| [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | The [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) passed creation and simulated discovery. Add the shared quality profile and pinned workflow callers. Confirm live discovery when the first generated project is published. |
-| [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Confirm the next real pilot PR before expanding the testing workflow beyond Exceptions and Localization. |
+| [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | A3 checks the [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) itself. Add the shared profile, EditorConfig, launcher and pinned callers to generated libraries under W5. Confirm live discovery with the first published project. |
+| [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Track adoption under [A3](https://github.com/brightnucleus/duct-tape/issues/30) in E3. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
@@ -90,7 +99,7 @@ need separate upstream action.
 | [L3 · #26](https://github.com/brightnucleus/duct-tape/issues/26) | [MIME Types f4ff94c](https://github.com/brightnucleus/mime-types/commit/f4ff94cdf025125271688b58fb65971e964cbaab) replaces the Composer 1 plugin with an offline PHP 8.0+ library. [Duct Tape 214e762](https://github.com/brightnucleus/duct-tape/commit/214e76299f9e0be55a1243299064ed4c86991ac4) pins the proposed 0.3.0. All 1,000 current pairs matched v0.2.0 in both directions. The 15 tests passed with 3,803 assertions in all 16 PHP 8.0–8.6 configurations. Offline installs, updates, failed rebuild controls, both ZIP installs and seeded v0.2.0 migrations passed. PHP 7.4 kept the old lock and map. See B8. |
 | [L4 · #27](https://github.com/brightnucleus/duct-tape/issues/27) | [Duct Tape b9ef47a](https://github.com/brightnucleus/duct-tape/commit/b9ef47a4d62908ff3eb0fef5ad1c63c07fa545cb) records [D11](docs/decisions.md#d11--php-52-family) and the [migration guide](docs/php-52.md). Freeze Config-52 and PHP Releases at v0.1.0 and PHPFeature at v0.2.7. PHP 5.2.17 rejected runtime files in all 11 tags. The offline replay passed on PHP 8.0–8.6 and all 180 Duct Tape checks passed. Package repositories and registry listings are unchanged. Keep six upstream issue actions separate. |
 | [L5 · #28](https://github.com/brightnucleus/duct-tape/issues/28) | [Duct Tape 9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b) records [D12](docs/decisions.md#d12--freeze-jasper-client). Freeze Jasper Client at v0.1.3 and [migrate callers](docs/jasper-client.md) to operator-approved APIs. None of ten HTTPS WSDLs binds `GetLineInformation`. Four operations and one fault replayed offline on PHP 7.4.33. All 180 Duct Tape checks passed. The package and registry are unchanged. |
-| [L6 · #29](https://github.com/brightnucleus/duct-tape/issues/29) | [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental) keeps Admin Page, Form and Chainmail experimental. The [assessment](docs/unfinished-packages.md) records dependency combinations, WordPress plugin order, offline rendering, optional migrations and repairs conditional on a confirmed caller. |
+| [L6 · #29](https://github.com/brightnucleus/duct-tape/issues/29) | [Duct Tape 2e8336c](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df) records [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental), which keeps Admin Page, Form and Chainmail experimental. The [assessment](docs/unfinished-packages.md) records dependency combinations, WordPress plugin order, offline rendering, optional migrations and repairs conditional on a confirmed caller. |
 
 ## Keeping this page current
 

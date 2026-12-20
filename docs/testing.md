@@ -7,7 +7,8 @@ lives alongside the old workflow. Both
 [exceptions](https://github.com/brightnucleus/exceptions/blob/35ea957931ee62e56e1b8185de28362e866de6a2/.github/workflows/testing.yml)
 and [localization](https://github.com/brightnucleus/localization/blob/c36236cc3aa0a7a916dc5e9d4da15ed74415d7bc/.github/workflows/testing.yml)
 use the pinned workflow on `master`. The other eight callers on `@main`
-still use the old path.
+still use the old path. See the [A3 rollout record](ci-rollout.md) for
+the local candidates, test counts and known dependency failures.
 
 ## Caller
 
@@ -42,10 +43,17 @@ jobs:
 | --- | --- |
 | `minimum-php` | Required. Run current dependencies on every listed PHP minor from this version through 8.6, plus lowest dependencies at the minimum. The list starts at 8.0. Unknown versions fail planning. |
 | `minimum-tests` | Set a positive floor from an observed run. Defaults to 1. Review any reduction. |
-| `test-tools` | Optional Composer constraints, one per line. Both dependency jobs honor them. Localization adds `brain/monkey:^2.8` and expects 9 tests with the P4 fallback case. |
+| `test-tools` | Optional Composer constraints, one per line. Every matrix job honors them. Localization adds `brain/monkey:^2.8` and expects 9 tests with the P4 fallback case. |
 | `configuration` | Optional package-relative PHPUnit XML file. Otherwise supply exactly one of `phpunit.xml` or `phpunit.xml.dist`. A missing or empty selection fails. |
 | `extensions` | Additional required PHP extensions, comma separated. The base set includes DOM, mbstring, SimpleXML, tokenizer, XML and XMLWriter. |
 | `coverage-php` | Optional additional Xdebug job on a selected minor. Only pushes and manual runs save the verified Clover file as a seven-day GitHub artifact. Fork pull requests need no secrets. |
+
+The [A3 candidate](ci-rollout.md#reproduce) adds
+`minimum-current-constraints` with the same line format as `test-tools`.
+Only the current job at `minimum-php` receives those extra constraints.
+Lowest, coverage and higher minors keep the original inputs. The published
+T1 pin above does not accept this option. Document the failing control and
+removal condition in any caller using it.
 
 Composer 2.11.4 runs a fresh update with scripts and plugins disabled.
 The lowest job prefers the lowest stable versions compatible with the
@@ -124,7 +132,8 @@ This example runs in a subshell and removes only its own export.
   and verify the actual matrix and final job on GitHub.
 - **A3** On approved rollout, check the installed caller on the default
   branch. Re-enable `testing.yml` in Actions if inactive, dispatch it and
-  record the run URL, SHA, job results and test counts in T1. Confirm a
+  record the run URL, SHA, job results and test counts in
+  [#30](https://github.com/brightnucleus/duct-tape/issues/30). Confirm a
   pull request and the default-branch push before expanding adoption.
 - **A4** To roll back, restore the previous proven caller SHA and inputs,
   rerun the same checks and record the result. For a first migration with

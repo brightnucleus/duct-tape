@@ -2,8 +2,9 @@
 
 [T2](https://github.com/brightnucleus/duct-tape/issues/12) records the
 isolated pilots and the exact package revisions. The commands below use the
-tested pilot commits. Existing callers of `reusable-code-quality.yml` keep
-their current behavior until each package opts in.
+tested pilot commits. The [A3 rollout record](ci-rollout.md) lists the
+local candidates separately. Existing callers of `reusable-code-quality.yml`
+keep their current behavior until each package opts in.
 
 ## Run in a package
 
@@ -136,6 +137,44 @@ Review missing symbols and possible behavior defects individually. The pilot
 uses no PHPStan baseline and leaves existing findings visible. If a package
 needs a baseline, review and scope it locally before enabling it. Keep
 formatting-only commits separate from behavior fixes and contributor patches.
+
+## Review existing findings
+
+**A3 proposal.** The [candidate bundle](ci-rollout.md#reproduce) accepts
+individual PHP files in addition to directories. When a manifest has no
+PHP requirement, a single `<config name="analysis_php" value="8.0"/>`
+selects a target for analysis only. Remove it once the manifest declares
+a minimum. Custom Content and Localization use this exception. WordPress
+6.0 is a tool target where support is unconfirmed, including Dependencies
+under [D6](decisions.md#d6--keep-wordpress-support-independent-of-php).
+
+Without a baseline every finding fails the normal check. With a reviewed
+`tools/quality-baseline.jsonl`, the checker still prints every diagnostic.
+Each line records the tool, relative path, rule, severity, source-line
+digest and message. Duplicate entries count separately. A new or stale
+entry fails the check. Missing tools, lint errors and incomplete reports
+always fail. The published pilot bundle has no baseline support.
+
+To review a candidate, first install the package and tool dependencies
+in disposable copies as above. From the package directory, use the local
+A3 checker or, once its pin is available, `bash tools/quality --snapshot`.
+The snapshot sends diagnostics to stderr and JSON lines to stdout.
+
+```sh
+(
+  set -eu
+  snapshot=$(mktemp)
+  trap 'rm -f "$snapshot"' EXIT
+  php ../duct-tape/quality/check.php --snapshot > "$snapshot"
+  diff -u tools/quality-baseline.jsonl "$snapshot"
+)
+```
+
+Inspect changed entries alongside the source diff. Remove resolved
+entries and fix new violations. Never refresh the baseline automatically.
+Delete the file once the last finding is fixed. The candidate launcher's
+`--fix` mode runs the pinned style fixer and modifies the selected files.
+Review its changes separately and rerun the normal check.
 
 ## Verify and update the shared checks
 
