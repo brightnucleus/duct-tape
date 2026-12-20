@@ -135,3 +135,22 @@ that restrict reuse. No CSV-specific notice was found. Relying on the
 repository declaration is the maintainer’s interpretation for this file.
 Country Codes support remains under review.
 GeoLite database licensing remains separate under [L2](https://github.com/brightnucleus/duct-tape/issues/25).
+
+## D9 · Separate GeoLite updates from Composer
+
+**19 December 2026** · [L2](https://github.com/brightnucleus/duct-tape/issues/25) · [Migration and tests](geolite2-country.md)
+
+The maintainer chose O1. Recommend retiring the Composer plugin and
+migrating callers to MaxMind’s `geoipupdate` with an external MMDB path
+outside `vendor`. Composer installs cannot guarantee timely updates and
+deletion of old copies. The published plugin requires API 1.
+The open patch leaves that constraint and risks exposing the license key.
+Neither the catalog nor Packagist identified a consumer needing a path
+helper. Keep credentials and licensed data out of builds and fixtures.
+
+Validate a staged database with the application reader before replacing
+the live file. The updater accepted a checksum-matching unreadable file
+in the offline test. Preserve the previous file only while its use remains
+permitted. Keep the existing tags available. This decision records the
+migration recommendation only. Publication, archival, Packagist changes
+and upstream issue or PR actions require separate authorization.

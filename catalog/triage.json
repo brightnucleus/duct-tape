@@ -246,8 +246,8 @@
             "updatedAt": "2018-02-02T14:16:05Z",
             "comments": 0,
             "outcome": "combine",
-            "evidence": "Switching the historical HTTP endpoints to HTTPS alone does not address the licensed download in #4.",
-            "next": "Check the official updater and current terms with #4."
+            "evidence": "MaxMind requires HTTPS, account authentication and redirects for current downloads. A scheme change alone leaves the legacy endpoints and Composer 1 dependency in place.",
+            "next": "Combine with #4 when presenting the L2 migration. Avoid a separate URL patch."
         },
         {
             "url": "https://github.com/brightnucleus/geolite2-country/issues/4",
@@ -255,8 +255,8 @@
             "updatedAt": "2020-03-04T10:39:51Z",
             "comments": 4,
             "outcome": "keep",
-            "evidence": "The installed updater expects a legacy compressed database and MD5. The discussion identifies changed access requirements.",
-            "next": "Choose an updater or migration target before testing synthetic archives."
+            "evidence": "v0.2.3 requires Composer API 1. The maintainer wants credentials outside composer.json. The official updater and an external MMDB passed seven offline cases on PHP 8.0–8.6. A matching checksum still needs a reader check before promotion.",
+            "next": "Keep as the canonical migration report. D9 selects geoipupdate and an external MMDB path. Use docs/geolite2-country.md for separately authorized migration guidance."
         },
         {
             "url": "https://github.com/brightnucleus/geolite2-country/pull/5",
@@ -266,9 +266,9 @@
             "patch": "7782e64a3c860fe9812475ae2b4f22d22417d175",
             "base": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
             "reviewComments": 0,
-            "outcome": "refresh",
-            "evidence": "The archive and SHA-256 ideas are useful. The patch takes a key from the root manifest, can log the expanded URL and leaves plugin API 1.",
-            "next": "Review delivery under #4 and test missing configuration and corrupt archives without real credentials."
+            "outcome": "supersede",
+            "evidence": "kozie added tar.gz and SHA-256 handling. The patch retains plugin API 1, reads a key from the root manifest, can log it and removes the live file before rename. A valid digest with a missing database can report success.",
+            "next": "Recommend superseding with the #4 migration. Preserve credit for any reused work. No patch was applied."
         },
         {
             "url": "https://github.com/brightnucleus/injector/issues/2",

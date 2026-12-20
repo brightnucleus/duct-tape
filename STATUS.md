@@ -1,29 +1,31 @@
 # Bright Nucleus project status
 
-Last checked **19 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
+Last checked **20 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[L1 · Country Codes](https://github.com/brightnucleus/duct-tape/issues/24)
-is pushed.** Next is [L2 · GeoLite2 Country](https://github.com/brightnucleus/duct-tape/issues/25)
-under [E4](https://github.com/brightnucleus/duct-tape/issues/5). Country Codes
-0.4.0 remains a blocked proposal. No tags or releases were created.
+**[L2 · GeoLite2 Country](https://github.com/brightnucleus/duct-tape/issues/25)
+is pushed.** Next is [L3 · MIME Types](https://github.com/brightnucleus/duct-tape/issues/26)
+under [E4](https://github.com/brightnucleus/duct-tape/issues/5).
+No package was retired, tagged or released.
 
-## Resume L2
+## Resume L3
 
-**A1** Inspect Duct Tape `main` and GeoLite2 Country `master`. At handoff
-GitHub and Packagist agree on [v0.2.3 · b1a0283](https://github.com/brightnucleus/geolite2-country/tree/b1a0283f724de01fcf9a68a358a1be59ba03c9b8).
-There are two open issues and one PR. No package in the catalog requires it.
+**A1** Inspect Duct Tape `main` and MIME Types `master`. The catalog records
+[v0.2.0 · 2c34540](https://github.com/brightnucleus/mime-types/tree/2c345401ef3697af19adfcab7c0ac168ce911866)
+with Composer plugin API 1.1 and PHP 5.3+. Check the current tree and
+consumers before relying on that snapshot.
 
 ```sh
 git status --short --branch
-bin/duct-tape status geolite2-country --consumers
-bin/duct-tape inventory geolite2-country
-bin/duct-tape triage --refresh geolite2-country
-bin/duct-tape release-plan geolite2-country
+bin/duct-tape status mime-types --consumers
+bin/duct-tape inventory mime-types
+bin/duct-tape triage --refresh mime-types
+bin/duct-tape release-plan mime-types
 ```
 
-**A2** Check the current GeoLite terms and updater, review the discussion
-and compare migration paths. Use synthetic data for verification. Keep
-credentials and licensed databases out of Composer, tests and Git.
+**A2** Check Apache’s source, license and update cadence. Compare both
+lookup directions against v0.2.0, including ambiguous extensions. Verify
+the replacement in an isolated Composer 2 consumer and preserve the last
+working map on refresh failure.
 
 ## Planned work
 
@@ -32,7 +34,7 @@ credentials and licensed databases out of Composer, tests and Git.
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Recheck clean installs after the shared fixes and address the missing Custom Content PHP requirement. Keep publication separate from verification. |
 | [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | The [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) passed creation and simulated discovery. Add the shared quality profile and pinned workflow callers. Confirm live discovery when the first generated project is published. |
 | [E2 · #3](https://github.com/brightnucleus/duct-tape/issues/3) | Shared infrastructure is complete. Confirm the next real pilot PR before expanding the testing workflow beyond Exceptions and Localization. |
-| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | Assess [L2 GeoLite licensing](https://github.com/brightnucleus/duct-tape/issues/25) and [L3 MIME data](https://github.com/brightnucleus/duct-tape/issues/26) separately. |
+| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | For [L3](https://github.com/brightnucleus/duct-tape/issues/26) verify Apache terms, parser behavior and clean Composer 2 installs. |
 | E4 support decisions | Decide whether to retain the [PHP 5.2 family (L4)](https://github.com/brightnucleus/duct-tape/issues/27), [Jasper SOAP (L5)](https://github.com/brightnucleus/duct-tape/issues/28) and [Admin Page, Form and Chainmail (L6)](https://github.com/brightnucleus/duct-tape/issues/29). |
 
 ## Release blockers
@@ -70,7 +72,8 @@ need separate upstream action.
 | [P7 · #21](https://github.com/brightnucleus/duct-tape/issues/21) | Repaired dispatch and resolution in [Injector 1d9cacc](https://github.com/brightnucleus/injector/commit/1d9cacc57253fe6674f7daf78c75d5085d845e8b) and restored provider coverage in [Service Locator 38ee356](https://github.com/brightnucleus/service-locator/commit/38ee3567a343f429c71b8e98c536d5ce1db917c0). All 207 public and protected members matched their tags. Only the two fresh PHP 8.0 installs failed in 38 configurations. Both passed with the Config fix. |
 | [P8 · #22](https://github.com/brightnucleus/duct-tape/issues/22) | Tested real nested calls in [Namespace Backtracer f60d750](https://github.com/brightnucleus/namespace-backtracer/commit/f60d7508243da485747be6d87a157a622b6c68f7) and fixed named arguments and missing-method diagnostics in [Static Facade ab5813d](https://github.com/brightnucleus/static-facade/commit/ab5813db34d097e19bbc68134b997ae6de56b27a). [Duct Tape f8e70a7](https://github.com/brightnucleus/duct-tape/commit/f8e70a74a8f888dbfac7edc37f924d0920f90eb8) records all 32 configurations, nine consumer installs and 17 matching public and protected members. Both propose 0.2.0 for PHP 8.0+. |
 | [P9 · #23](https://github.com/brightnucleus/duct-tape/issues/23) | Tested [Validation fd1431a](https://github.com/brightnucleus/validation/commit/fd1431a35ea9cf7e4ca2c0c5729c3c7b88c81875), modernized native serialization in [Keys 255663f](https://github.com/brightnucleus/keys/commit/255663fcd385e97a58d8ac82c703ab6b45787818), preserved stored strings in [Values bcd983e](https://github.com/brightnucleus/values/commit/bcd983e0629e3b92bd60484c39fbbadadda22a7d) and restored integer reads in [Options Store 0840b0d](https://github.com/brightnucleus/options-store/commit/0840b0dfba04980a479031bd52ebc25aa0a5a96e). [Duct Tape fb0e6c8](https://github.com/brightnucleus/duct-tape/commit/fb0e6c8ea5337dd1525130f384f19f2e1a87275c) records all 212 matching public and protected members. 46 of 49 configurations passed, including every full local run. See [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization) and B6 before any release. |
-| [L1 · #24](https://github.com/brightnucleus/duct-tape/issues/24) | [Country Codes 563acaa](https://github.com/brightnucleus/country-codes/commit/563acaa02ac1ac253b166f24f2fda2fa20de79c6) replaced the Composer 1 plugin with an offline PHP 8.0+ library. [462fd69](https://github.com/brightnucleus/country-codes/commit/462fd690715284709dfb6f0cef6888a05181babb) uses the pinned MaxMind CSV and includes its MIT notice under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). All 254 codes and 303 names stayed identical. Both ZIP installs passed. The 13 tests passed with 1,694 assertions in 15 of 17 configurations, including all seven local PHP 8.0–8.6 runs. See B7 for remaining checks. |
+| [L1 · #24](https://github.com/brightnucleus/duct-tape/issues/24) | [Country Codes 563acaa](https://github.com/brightnucleus/country-codes/commit/563acaa02ac1ac253b166f24f2fda2fa20de79c6) replaced the Composer 1 plugin with an offline PHP 8.0+ library. [462fd69](https://github.com/brightnucleus/country-codes/commit/462fd690715284709dfb6f0cef6888a05181babb) uses the pinned MaxMind CSV and includes its MIT notice under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). [Duct Tape 14c1d63](https://github.com/brightnucleus/duct-tape/commit/14c1d63d7056c520e1522af54c74151cde059a5d) pins the follow-up. All 254 codes and 303 names stayed identical. Both ZIP installs passed. The 13 tests passed with 1,694 assertions in 15 of 17 configurations, including all seven local PHP 8.0–8.6 runs. See B7 for remaining checks. |
+| [L2 · #25](https://github.com/brightnucleus/duct-tape/issues/25) | [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer) recommends retiring the Composer plugin. The [migration guide](docs/geolite2-country.md) uses MaxMind’s `geoipupdate` and an external MMDB path. All seven offline cases passed on PHP 8.0–8.6 plus two lowest-dependency runs. The seeded v0.2.3 lock migrations passed on 8.0 and 8.6. All 180 Duct Tape checks passed. [GeoLite2 Country v0.2.3](https://github.com/brightnucleus/geolite2-country/tree/b1a0283f724de01fcf9a68a358a1be59ba03c9b8) is unchanged. No licensed database or real account was used. Keep retirement and registry actions separate. |
 
 ## Keeping this page current
 

@@ -26,7 +26,7 @@
         "duct-tape":           {"role": "infrastructure", "support": "maintained"},
         "exceptions":          {"role": "library", "support": "maintained"},
         "form":                {"role": "library", "support": "experimental", "wordpress": true},
-        "geolite2-country":    {"role": "composer plugin", "support": "review", "checkExtensions": ["curl", "zlib"]},
+        "geolite2-country":    {"role": "composer plugin", "support": "review", "checkExtensions": ["curl", "zlib"], "note": "D9 recommends retiring the Composer 1 plugin. Migrate to MaxMind’s geoipupdate and an external MMDB path. No retirement or publication action has been taken. See docs/geolite2-country.md."},
         "injector":            {"role": "library", "support": "maintained", "checkExtensions": ["gettext"], "note": "Propose Injector 0.6.0 for PHP 8.0+. On PHP 7.4 use 0.4.x because v0.5.0 requires Exceptions 0.4. Check the optional APC cache separately."},
         "invoker":             {"role": "library", "support": "maintained", "checkExtensions": ["gettext"]},
         "jasper-client":       {"role": "library", "support": "review", "checkExtensions": ["soap"], "note": "The unfinished client depends on the external Jasper service."},

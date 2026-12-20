@@ -251,7 +251,7 @@ still default to PHP 8.3 with an author override.
 | Maintained | Test from the package minimum through PHP 8.6, including the lowest supported dependencies at the minimum. |
 | Experimental | Check a real consumer before committing to support or release an unfinished package. |
 | Legacy | Assess the PHP 5.2 use case for `config-52`, `php-releases` and `phpfeature` together. |
-| Review | Verify the external service or data source and the Composer installation path for `country-codes`, `geolite2-country`, `mime-types` and `jasper-client`. |
+| Review | Verify external services, data sources and installation paths for `country-codes`, `mime-types` and `jasper-client`. For `geolite2-country`, [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer) recommends retiring the plugin. Its published status is unchanged. |
 
 Compare `source.require.php` with `policy.nextReleasePhp`. The latter
 identifies whether to `declare`, `raise` or `keep` the minimum. For example,
@@ -417,6 +417,14 @@ consumer installs and updates a mirrored 0.4.0 simulation with Composer
 plugins enabled, then reinstalls offline from cache. Check the [D8 data
 terms](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs)
 before distributing any artifact.
+
+### Rehearse GeoLite2 Country
+
+The [L2 migration guide](docs/geolite2-country.md) compares updater choices
+and shows how to replace `Database::getLocation()` with an external path.
+The [offline rehearsal](docs/geolite2-country.md#rehearse-the-migration)
+uses the official updater and PHP reader with synthetic archives. Keep
+licensed data and account credentials outside Composer and the checkout.
 
 ### Recheck and resume
 
