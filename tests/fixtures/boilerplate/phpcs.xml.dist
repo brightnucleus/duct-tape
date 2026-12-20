@@ -1,0 +1,5 @@
+<ruleset name="Bright Nucleus Boilerplate">
+    <file>_config</file>
+    <file>_scripts</file>
+    <rule ref="BrightNucleus"/>
+</ruleset>
