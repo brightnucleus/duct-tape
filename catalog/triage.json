@@ -285,8 +285,8 @@
             "updatedAt": "2018-09-04T11:02:40Z",
             "comments": 0,
             "outcome": "unverified",
-            "evidence": "GetLineInformation types exist under Other. The configured WSDL list does not identify an authoritative endpoint.",
-            "next": "Obtain an approved WSDL or service contract and verify the operation binding."
+            "evidence": "On 20 December 2026 JasperAPI.xsd defined GetLineInformationRequest and GetLineInformationResponse. None of the 60 operations in the ten configured HTTPS WSDLs bound them. Other is merged into every client map. The v0.1.3 request rejects setIMSI().",
+            "next": "D12 freezes v0.1.3. Keep the endpoint unverified. For migration, obtain an operator-approved WSDL covering the operation, messages, SOAP action and port. Confirm account access. See docs/jasper-client.md."
         },
         {
             "url": "https://github.com/brightnucleus/namespace-backtracer/issues/1",

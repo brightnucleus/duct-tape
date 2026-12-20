@@ -250,8 +250,8 @@ still default to PHP 8.3 with an author override.
 | --- | --- |
 | Maintained | Test from the package minimum through PHP 8.6, including the lowest supported dependencies at the minimum. |
 | Experimental | Check a real consumer before committing to support or release an unfinished package. |
-| Legacy | [D11](docs/decisions.md#d11--php-52-family) freezes `config-52`, `php-releases` and `phpfeature` at the versions in `policy.frozenTag`. No further releases are planned. See the [migration guide and offline replay](docs/php-52.md). |
-| Review | Verify external services, data sources and installation paths for `country-codes`, `mime-types` and `jasper-client`. For `geolite2-country`, [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer) recommends retiring the plugin. Its published status is unchanged. |
+| Legacy | [D11](docs/decisions.md#d11--php-52-family) freezes [`config-52`, `php-releases` and `phpfeature`](docs/php-52.md). [D12](docs/decisions.md#d12--freeze-jasper-client) freezes [`jasper-client`](docs/jasper-client.md) at v0.1.3. See `policy.frozenTag` for each package. No further releases are planned. |
+| Review | Verify data sources and installation paths for `country-codes` and `mime-types`. For `geolite2-country`, [D9](docs/decisions.md#d9--separate-geolite-updates-from-composer) recommends retiring the plugin. Its published status is unchanged. |
 
 Compare `source.require.php` with `policy.nextReleasePhp`. The latter
 identifies whether to `declare`, `raise` or `keep` the minimum. For example,

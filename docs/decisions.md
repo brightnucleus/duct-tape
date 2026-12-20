@@ -209,3 +209,19 @@ working deployments and their generated data. The PHP floor in
 [D2](#d2--separate-current-php-support-from-the-next-release) applies only
 if maintenance resumes under a new decision. Archival, Packagist changes
 and upstream issue actions remain separate.
+
+## D12 · Freeze Jasper Client
+
+**20 December 2026 · Confirmed by the maintainer** · [L5](https://github.com/brightnucleus/duct-tape/issues/28) · [Contract review and migration guide](jasper-client.md)
+
+Freeze [Jasper Client v0.1.3](https://github.com/brightnucleus/jasper-client/tree/d7abb92fdc8d67a35069aa4c80167fbe43260a2f)
+and move the package from review to legacy. No further maintenance or
+releases are planned. The SOAP dependency requires PHP 7. Composer blocked
+fresh installs on PHP 7.4.33 because of dependency advisories.
+Four client methods lack bindings on the selected service.
+None of the ten configured HTTPS WSDLs binds `GetLineInformation`.
+
+Migrate callers to APIs approved by their operator. Verify access, inputs,
+results and error handling for each operation before switching. Preserve
+the working deployment and lock for rollback. Keep the service out of
+shared tests. Existing tags and Packagist listings remain unchanged.
