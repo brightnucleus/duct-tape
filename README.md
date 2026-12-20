@@ -426,6 +426,24 @@ The [offline rehearsal](docs/geolite2-country.md#rehearse-the-migration)
 uses the official updater and PHP reader with synthetic archives. Keep
 licensed data and account credentials outside Composer and the checkout.
 
+### Rehearse MIME Types
+
+Use [MIME Types f4ff94c](https://github.com/brightnucleus/mime-types/commit/f4ff94cdf025125271688b58fb65971e964cbaab)
+in the sibling checkout with PHP 8.0+ and Composer 2. Published v0.2.0
+requires Composer 1. See [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
+for the source and compatibility policy.
+
+```sh
+bin/duct-tape verify mime-types -- php vendor/bin/phpunit --no-coverage
+bin/duct-tape verify mime-types --fresh -- php vendor/bin/phpunit --no-coverage
+sh ../mime-types/tests/consumer.sh
+```
+
+Expect 15 tests, including all 1,000 pairs in both directions. The offline
+consumer installs two simulated versions in succession, reinstalls from the
+lock and tests read-only lookups. A rejected build must report failure and
+preserve the map. Compare an older site's saved map before upgrading.
+
 ### Recheck and resume
 
 Before each separately authorized publication, rerun `release-plan` for the

@@ -32,7 +32,7 @@
         "jasper-client":       {"role": "library", "support": "review", "checkExtensions": ["soap"], "note": "The unfinished client depends on the external Jasper service."},
         "keys":                {"role": "library", "support": "maintained", "note": "Propose 0.2.0 for PHP 8.0+. Keep ^0.1 until all readers of shared PHP records can upgrade together. See D7 in docs/decisions.md."},
         "localization":        {"role": "library", "support": "maintained", "wordpress": true},
-        "mime-types":          {"role": "composer plugin", "support": "review", "checkExtensions": ["curl"]},
+        "mime-types":          {"role": "library", "support": "review", "note": "Published v0.2.0 requires Composer 1 and curl. The proposed 0.3.0 is a PHP 8.0+ offline library. Confirm ongoing Apache map reviews and check older installations before upgrading. See D10 in docs/decisions.md."},
         "namespace-backtracer":{"role": "library", "support": "maintained", "note": "Propose 0.2.0 for PHP 8.0+. The nested caller and global fallback checks passed with v0.1.1 on PHP 7.4."},
         "options-store":       {"role": "library", "support": "experimental", "wordpress": true, "note": "WordPress applies to the WordPress option repository. Recheck the experimental 0.2.0 proposal after Config and Values. Keep ^0.1 on PHP 7.4."},
         "php-releases":        {"role": "composer plugin", "support": "legacy", "checkExtensions": ["curl", "dom"]},

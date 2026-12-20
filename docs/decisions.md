@@ -154,3 +154,31 @@ in the offline test. Preserve the previous file only while its use remains
 permitted. Keep the existing tags available. This decision records the
 migration recommendation only. Publication, archival, Packagist changes
 and upstream issue or PR actions require separate authorization.
+
+## D10 · Bundle a versioned Apache MIME map
+
+**20 December 2026** · [L3](https://github.com/brightnucleus/duct-tape/issues/26) · [Rehearsal](../README.md#rehearse-mime-types)
+
+For the proposed MIME Types 0.3.0, generate both indexes from the
+[Apache HTTP Server 2.4.72 mime.types](https://github.com/apache/httpd/blob/bb4b9b7cce0e544989b97bb497025cfeecedd2a2/docs/conf/mime.types#L1-L9).
+The file header explicitly places it in the public domain for unlimited
+redistribution. Retain the attribution and the MIT license for the PHP code.
+The [v0.2.0 plugin](https://github.com/brightnucleus/mime-types/blob/2c345401ef3697af19adfcab7c0ac168ce911866/src/MimeTypesPlugin.php)
+requires Composer 1 and fetches mutable data over HTTP. Even reinstalling
+the same lock could change the answers. Use an offline library and a
+maintainer build that verifies the source and staged map before replacement.
+Removing the plugin and requiring PHP 8.0+ warrant a breaking minor.
+
+Preserve the order and exact keys produced by the old generator on the
+current source. It matches the stable snapshot. Compare older installations
+separately. Since the [v0.2.0 release date](https://github.com/apache/httpd/blob/6950b4ada7a8d2438582f536d8b83adf290b8b62/docs/conf/mime.types),
+`js` moved from `application/javascript` to `text/javascript` and `mts`
+from `model/vnd.mts` to `video/mp2t`. Both former type keys now return the
+fallback. `audio/ogg` gained `opus`. Keep the old installed package, lock
+and known-good map together for older PHP and rollback.
+
+Review [stable Apache releases](https://httpd.apache.org/download.cgi)
+before each package release and when a mapping change is reported.
+Recheck the file terms, diff both directions including list order and
+document changes to existing answers. Support stays under review until a
+maintainer accepts that commitment.

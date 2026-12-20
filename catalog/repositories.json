@@ -537,16 +537,24 @@
         "id": 104864018,
         "branch": "master",
         "archived": false,
-        "head": "2c345401ef3697af19adfcab7c0ac168ce911866",
+        "head": "f4ff94cdf025125271688b58fb65971e964cbaab",
         "tag": "v0.2.0",
-        "ahead": 0,
+        "ahead": 1,
         "package": "brightnucleus/mime-types",
-        "type": "composer-plugin",
+        "type": "library",
         "require": {
-            "composer-plugin-api": "^1.1",
-            "php": ">=5.3"
+            "php": ">=8.0"
         },
-        "testFiles": 0
+        "require-dev": {
+            "phpunit/phpunit": "^9.6"
+        },
+        "scripts": {
+            "test": "phpunit"
+        },
+        "testFiles": 2,
+        "configs": {
+            "phpunit.xml": "present"
+        }
     },
     "namespace-backtracer": {
         "id": 61421583,
