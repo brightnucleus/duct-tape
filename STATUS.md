@@ -2,26 +2,35 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E3 · Static Facade](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
-The [0.2.0 proposal](docs/static-facade-release.md) forwards named and
-mixed arguments while preserving v0.1.1's scalar conversions for five
-or more arguments. Keep `^0.1` on older PHP. Neither P8 package has
-remaining verification blockers.
-[Static Facade b137153](https://github.com/brightnucleus/static-facade/commit/b1371536c726ba54ec51d0f883e15b5b6d411e33)
-is on `master` and [Duct Tape 7ffa25a](https://github.com/brightnucleus/duct-tape/commit/7ffa25afbfb6659af910ab16e1b7e61b8bc6ff00)
+**[E3 · Validation](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
+The [0.2.0 proposal](docs/validation-release.md) retains both native
+interfaces and requires PHP 8.0+. Keep `^0.1` on older PHP and with
+Form. Validation has no remaining verification blockers. Update it
+independently of Keys to preserve the existing serialization format.
+[Validation 13a5097](https://github.com/brightnucleus/validation/commit/13a5097b6d62999ca0fbd6b98d5a4ebb7578a008)
+is on `master` and [Duct Tape ed69f5a](https://github.com/brightnucleus/duct-tape/commit/ed69f5a4caa48af61d22f5ba908ea4e83a4541ef)
 is on `main`. Both checkouts are clean. No tags or releases were created.
 
 ## Resume work
 
 - **E3 · Next review.** Run `bin/duct-tape release-plan validation keys values options-store`
-  for [P9 · Validation 0.2.0](https://github.com/brightnucleus/duct-tape/issues/23).
-  Start from [master at b58a2bd](https://github.com/brightnucleus/validation/commit/b58a2bd7155d4bd5d2c708cbd2bd627eea2faf36).
-  Check both interfaces, Exceptions versions, PHP 7.4 retention and B6.
-  Exercise Keys and Values. Form's `^0.1.0` excludes this proposal.
-  Config, Invoker, Namespace Backtracer, Static Facade and View have no
-  listed blockers among the 17 [proposals](catalog/releases.json).
-  Twelve remain blocked.
+  for [P9 · Keys 0.2.0](https://github.com/brightnucleus/duct-tape/issues/23).
+  Start from [master at 378f887](https://github.com/brightnucleus/keys/commit/378f8877ad7daf2edd54ef689d365fcf06578393).
+  Recheck old and new native records in both directions under
+  [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization).
+  Check subclass hooks, UUID validation, Ramsey 3 deprecations, PHP 7.4
+  retention, transitive upgrades through Options Store and B6.
+  Config, Invoker, Namespace Backtracer, Static Facade, Validation and View
+  have no listed blockers among the 17 [proposals](catalog/releases.json).
+  Eleven remain blocked.
   Contracts, Exceptions and Localization have no runtime proposals.
+- **E3 · Validation verification.** All eight local and eight hosted jobs
+  passed three tests and seven assertions each. Both interfaces matched
+  v0.1.0. The [review](docs/validation-release.md) covers 32 Keys and
+  Values suite runs, seven Exceptions versions, six application upgrades
+  and the PHP 7.4 fallback. Duct Tape passed 199 checks, four refresh
+  checks and all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50788048766).
+  Actionlint passed the Duct Tape, Validation and shared v2 workflows.
 - **E3 · Static Facade verification.** All 16 local and nine hosted jobs
   passed 20 tests and 27 assertions each. All five public and protected
   methods matched v0.1.1. The [review](docs/static-facade-release.md)
@@ -103,7 +112,7 @@ is on `main`. Both checkouts are clean. No tags or releases were created.
 
 | Work | Next step |
 | --- | --- |
-| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Review P9 starting with Validation 0.2.0. Recheck clean installs after the shared fixes. Keep publication separate from verification. |
+| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Continue P9 with Keys 0.2.0, then Values and Options Store. Recheck clean installs after the shared fixes. Keep publication separate from verification. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
@@ -117,7 +126,7 @@ releases require explicit approval.
 - **B3 · Package requirements.** Recheck Dependencies with published Config 0.5.2 and Invoker 0.3.1. Without `_()`, Invoker v0.3.0 failed all six enqueue error tests. Keep the WordPress minimum unconfirmed. The Admin Page callback enqueued once when called directly, but the menu hook still fails. Testbed's runtime code passed with compatible Config and View. Composer still blocks its installer 1.x and PHPUnit 4.8. Its `^0.1.1` excludes both Custom Content versions. For 0.3.0, update Custom Content and Config together.
 - **B4 · Injector and Service Locator.** Updating either package alone retained broken Config v0.5.1 on PHP 8.0. [Update all three together](docs/service-locator-release.md#application-upgrades) and keep [Laminas Code at 4.x](docs/injector-release.md#consumers-and-locks). GitHub marked all eight [development lock alerts](docs/service-locator-release.md#development-lock-and-alerts) fixed. Recheck fresh and migrated installs with published Config 0.5.2 and Injector 0.6.0, then refresh Service Locator's lock on PHP 8.4.1+. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8 resolved.** GitHub marked all five Namespace Backtracer and six Static Facade development lock alerts fixed. Both lock audits passed. [Avoid pinning Exceptions v0.2.2](docs/static-facade-release.md#consumer-upgrades) because its Assert branch is unavailable. The [nested-call request](https://github.com/brightnucleus/namespace-backtracer/issues/1) remains open for separate action.
-- **B6 · P9.** GitHub reported one high-severity dependency alert per package at push. Reconcile all four before release. Temporary lock audits reported no advisories. Coordinate Keys readers before new writes. Ramsey UUID 3 still emits deprecations. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. See [L6](docs/unfinished-packages.md) for missing Invoker, incompatible Form requirements and the callback and validation failures with both dependency sets.
+- **B6 · P9.** GitHub marked Validation's PHPUnit alert fixed. Reconcile the reports for Keys, Values and Options Store before release. Temporary lock audits reported no advisories. Coordinate Keys readers before new writes. Ramsey UUID 3 still emits deprecations. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. See [L6](docs/unfinished-packages.md) for missing Invoker, incompatible Form requirements and the callback and validation failures with both dependency sets.
 - **B7 · L1.** Confirm the CLDR review schedule and keep the Unicode and MaxMind notices in the archive. D8 records the distribution decision for the historical CSV. The published Config v0.5.1 fails on PHP 8.0. Recheck a fresh install after Config 0.5.2. The extra PHP 8.6 lowest-dependency run exposed four Config v0.3.1 deprecations. Review that path separately. Keep Country Codes under review.
 - **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
 
