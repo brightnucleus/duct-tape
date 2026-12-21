@@ -2,20 +2,25 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[W5](https://github.com/brightnucleus/duct-tape/issues/10) completes the
-[workspace epic](https://github.com/brightnucleus/duct-tape/issues/2).**
-All 24 original work items and [A3](https://github.com/brightnucleus/duct-tape/issues/30)
-are complete. No tags or releases were created.
+**[E3 · Config](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
+The [0.5.2 proposal](docs/config-release.md) includes a fix for existing
+subclasses on PHP 8.1+. [Config 4b1e44f](https://github.com/brightnucleus/config/commit/4b1e44fa24c3f19d226217826f3e814fdbccd0a9)
+and [Duct Tape d292c3f](https://github.com/brightnucleus/duct-tape/commit/d292c3ff9e1f234b7ec762dd968837f1f40484f0)
+are on `main`. Both checkouts are clean. No tags or releases were created.
 
 ## Resume work
 
-- **E3 · Release review.** Start with Config under [#4](https://github.com/brightnucleus/duct-tape/issues/4).
-  Of 17 [proposals](catalog/releases.json), Config 0.5.2, Invoker 0.3.1 and
-  View 0.5.2 have no listed blockers. Fourteen remain blocked. Contracts,
-  Exceptions and Localization have no runtime proposals. Seven current
-  PHP 8.0 jobs pin Config v0.5.0. Shortcodes also limits Doctrine Collections
-  to versions below 3. Two of 15 separate local lock checks failed on PHP
-  8.0 in Settings and Service Locator. Keep B1–B8 in force.
+- **E3 · Next review.** Start with [Invoker 0.3.1](https://github.com/brightnucleus/duct-tape/issues/15),
+  then [View 0.5.2](https://github.com/brightnucleus/duct-tape/issues/17).
+  Run `bin/duct-tape release-plan invoker` and check exception behavior
+  with and without gettext. These two and Config have no listed blockers
+  among the 17 [proposals](catalog/releases.json). Fourteen remain blocked.
+  Contracts, Exceptions and Localization have no runtime proposals.
+- **E3 · Config verification.** All nine local and hosted jobs passed 56
+  tests and 306 assertions each. All 196 native serialization pairs and
+  16 standard WordPress cases passed. The simulated archive restored all
+  seven pinned PHP 8.0 suites without a Config constraint. Duct Tape passed
+  199 checks. See [the review](docs/config-release.md) and B1 before rollout.
 
 ## Planned work
 
@@ -30,7 +35,7 @@ Review the [pinned proposals and remaining checks](catalog/releases.json)
 and [rerun the live preview](README.md#plan-independent-releases). Tags and
 releases require explicit approval.
 
-- **B1 · PHP 8.0.** Config v0.5.1 fails to load because of its serialization signature. Recheck affected consumers without temporary pins after the proposed 0.5.2 fix. Refresh the Settings lock then. Recheck the Service Locator lock after its dependencies ship.
+- **B1 · PHP 8.0.** Keep the seven Config v0.5.0 CI pins until unrestricted installs pass with published 0.5.2. Replace all plugin copies of v0.5.1 because the first one loaded can stop the request. Check custom overrides from v0.5.0 for the return types required by v0.5.1. A Config-only update fixed the disposable Settings lock. Refresh it after publication. Service Locator's lock separately requires PHP 8.4.1+.
 - **B2 · WordPress consumers.** View v0.5.1 allows incompatible Doctrine Collections 3. Shortcodes needs the View 0.5.2 and Config fixes. Check both plugin orders because another plugin can load Doctrine first.
 - **B3 · Package requirements.** Dependencies needs the Config fix, Invoker 0.3.1 for errors without gettext, and a Testbed check. The Admin Page callback enqueued once when called directly, but the menu hook fails with both versions. Testbed still has obsolete installers and PHPUnit. Custom Content needs its PHP requirement and migration notes before 0.3.0.
 - **B4 · Service Locator.** Reconcile the GitHub dependency alerts reported at push with the updated lock. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
@@ -40,6 +45,10 @@ releases require explicit approval.
 - **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
 
 ## Completed work
+
+All 24 original work items and [A3](https://github.com/brightnucleus/duct-tape/issues/30)
+are complete. [W5](https://github.com/brightnucleus/duct-tape/issues/10)
+closed the [workspace epic](https://github.com/brightnucleus/duct-tape/issues/2).
 
 The [18 December 2026 audit](https://github.com/brightnucleus/duct-tape/issues/1)
 covered 33 public repositories and 31 Composer projects. The current
