@@ -202,13 +202,19 @@ the same lock could change the answers. Use an offline library and a
 maintainer build that verifies the source and staged map before replacement.
 Removing the plugin and requiring PHP 8.0+ warrant a breaking minor.
 
-Preserve the order and exact keys produced by the old generator on the
-current source. It matches the stable snapshot. Compare older installations
-separately. Since the [v0.2.0 release date](https://github.com/apache/httpd/blob/6950b4ada7a8d2438582f536d8b83adf290b8b62/docs/conf/mime.types),
+Preserve the exact keys and order of each lookup result produced by the
+old generator on the current source. It matches the stable snapshot.
+Compare older installations separately. Since the [v0.2.0 release date](https://github.com/apache/httpd/blob/6950b4ada7a8d2438582f536d8b83adf290b8b62/docs/conf/mime.types),
 `js` moved from `application/javascript` to `text/javascript` and `mts`
 from `model/vnd.mts` to `video/mp2t`. Both former type keys now return the
 fallback. `audio/ogg` gained `opus`. Keep the old installed package, lock
 and known-good map together for older PHP and rollback.
+
+**21 December 2026 · E4.** The [comparison](mime-types-release.md#compatibility)
+found one difference in raw index order. The old generator placed the
+numeric key `123` last on PHP 7.4, 8.0 and 8.1 and first on 8.2–8.6.
+Use string sorting for index keys so the bundled file
+is reproducible. Keep each result list in source order.
 
 Review [stable Apache releases](https://httpd.apache.org/download.cgi)
 before each package release and when a mapping change is reported.

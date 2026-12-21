@@ -493,21 +493,30 @@ licensed data and account credentials outside Composer and the checkout.
 
 ### Rehearse MIME Types
 
-Use [MIME Types f4ff94c](https://github.com/brightnucleus/mime-types/commit/f4ff94cdf025125271688b58fb65971e964cbaab)
-in the sibling checkout with PHP 8.0+ and Composer 2. Published v0.2.0
-requires Composer 1. See [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
-for the source and compatibility policy.
+Use the [MIME Types 0.3.0 review](docs/mime-types-release.md) with
+PHP 8.0+ and Composer 2. Published v0.2.0 requires Composer 1.
+The [lookup fixture](tests/fixtures/mime-lookup.php) reads two local
+Apache snapshots independently of the package generator. Keep the
+downloads outside the checkout.
 
 ```sh
 bin/duct-tape verify mime-types -- php vendor/bin/phpunit --no-coverage
 bin/duct-tape verify mime-types --fresh -- php vendor/bin/phpunit --no-coverage
 sh ../mime-types/tests/consumer.sh
+inputs=$(mktemp -d)
+curl -fsS 'https://raw.githubusercontent.com/apache/httpd/6950b4ada7a8d2438582f536d8b83adf290b8b62/docs/conf/mime.types' -o "$inputs/legacy.types"
+curl -fsS 'https://raw.githubusercontent.com/apache/httpd/bb4b9b7cce0e544989b97bb497025cfeecedd2a2/docs/conf/mime.types' -o "$inputs/mime.types"
+bin/duct-tape verify mime-types --fresh -- php -d error_reporting=-1 \
+  "$PWD/tests/fixtures/mime-lookup.php" "$inputs/legacy.types" "$inputs/mime.types"
 ```
 
 Expect 15 tests, including all 1,000 pairs in both directions. The offline
 consumer installs two simulated versions in succession, reinstalls from the
 lock and tests read-only lookups. A rejected build must report failure and
-preserve the map. Compare an older site's saved map before upgrading.
+preserve the map. Expect 15 added extensions and changed results for
+`js`, `mts` and `audio/ogg`. Both former type keys return the fallback.
+Compare an older site's saved map before upgrading. See [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
+for the source and compatibility policy.
 
 ### Recheck and resume
 
