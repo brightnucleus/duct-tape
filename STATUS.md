@@ -2,43 +2,16 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E4 · MIME Types](https://github.com/brightnucleus/duct-tape/issues/5) passed the offline review.**
-The [0.3.0 proposal](docs/mime-types-release.md) stays blocked pending
-the maintenance decision under B8. [Duct Tape b9b2e32](https://github.com/brightnucleus/duct-tape/commit/b9b2e323f6e344e9a8908cc8502b700ab9e5bbe6)
-on `main` adds the independent Apache comparison and upgrade evidence.
-[MIME Types f4ff94c](https://github.com/brightnucleus/mime-types/commit/f4ff94cdf025125271688b58fb65971e964cbaab)
-on `master` is unchanged. Both checkouts are clean. The shared CI trial
-ran only in disposable copies. No tags or releases were created.
+**[E4 · Installers and legacy packages](https://github.com/brightnucleus/duct-tape/issues/5) is complete.**
+All six support decisions are recorded. [MIME Types b4cd544](https://github.com/brightnucleus/mime-types/commit/b4cd544a9887c250addf6451fa8eb81aedad4c62)
+on `master` adopted shared CI without changing the runtime or map.
+[Duct Tape 437cc15](https://github.com/brightnucleus/duct-tape/commit/437cc15b38d646ab07b277b1c28e37e248ab8ca7)
+on `main` records the [D10 maintenance decision](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
+and [0.3.0 proposal](docs/mime-types-release.md). Both checkouts are
+clean. No tags or releases were created.
 
 ## Resume work
 
-- **E4 · Next step.** [MIME Types](https://github.com/brightnucleus/duct-tape/issues/26)
-  is the last support decision. Confirm the [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
-  Apache review schedule or choose another path. If maintained, adopt
-  shared Testing and Code quality, verify both hosted triggers and
-  refresh the catalogs. Start with `bin/duct-tape release-plan mime-types`.
-- **E4 · MIME Types verification.** All 22 local jobs on PHP 8.0–8.6
-  passed 15 tests and 3,803 assertions each. All 1,000 current pairs
-  matched v0.2.0 in both directions. Two GitHub ZIP installs and four
-  offline upgrades passed. PHP 7.4 retained its lock and map. The
-  [quality trial](docs/mime-types-release.md#verification) addressed
-  missing builder arguments and retained eight existing style findings.
-  Duct Tape passed 199 checks and four refresh checks. Actionlint
-  accepted the Duct Tape, shared v2 and trial workflows.
-- **E4 · Country Codes verification.** [Country Codes 45458f6](https://github.com/brightnucleus/country-codes/commit/45458f6f7835eb4506041b794f7c9a9123c2d4f2)
-  on `master` adopted shared CI under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs).
-  [Duct Tape daca123](https://github.com/brightnucleus/duct-tape/commit/daca1231e2a1840a46d048f7723231f14eae990a)
-  records the maintenance decision. All nine jobs passed locally,
-  on push and on manual dispatch with 14 tests and 1,695 assertions
-  each. Both [quality runs](docs/country-codes-release.md#verification)
-  matched the 18 reviewed findings. All 17 maintained libraries have
-  both workflows active. The GitHub ZIP preserved the map and notices.
-  All 249 CLDR outputs and 254 historical names passed with published
-  and simulated Config. Four joint upgrades passed with simulated 0.5.2.
-  All 12 [L1 dispositions](https://github.com/brightnucleus/duct-tape/issues/24)
-  remain current. Duct Tape passed 199 checks, four refresh checks and
-  all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50820278166).
-  Actionlint passed the Duct Tape, Country Codes and shared v2 workflows.
 - **E3 · Next step.** The 15 package reviews through [P9](https://github.com/brightnucleus/duct-tape/issues/23)
   are complete. E3 stays open for fresh installs and consumer upgrades
   with published dependencies. Start with `bin/duct-tape release-plan config invoker view`.
@@ -46,9 +19,32 @@ ran only in disposable copies. No tags or releases were created.
   first on PHP 8.0. Keep the eight CI pins until unrestricted installs pass.
   The live preview matched all 17 [proposals](catalog/releases.json) to
   their branch heads and all 17 published bases to Packagist. Config,
-  Invoker, Namespace Backtracer, Static Facade, Validation and View have
-  no listed blockers. Eleven remain blocked. Contracts, Exceptions and
+  Invoker, MIME Types, Namespace Backtracer, Static Facade, Validation
+  and View have no listed blockers. Ten remain blocked. Contracts, Exceptions and
   Localization have no runtime proposals.
+- **E4 · MIME Types verification.** All 22 local jobs and all nine
+  PHP jobs on [each hosted trigger](docs/mime-types-release.md#verification)
+  passed 15 tests and 3,803 assertions each. Both quality runs matched
+  the eight reviewed style findings. All 18 maintained libraries have
+  both workflows active. All 1,000 current pairs matched v0.2.0 in both
+  directions. Two GitHub ZIP installs and four offline upgrades passed.
+  PHP 7.4 retained its lock and map. Duct Tape passed 199 checks,
+  four refresh checks and all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50827256498).
+  Actionlint passed the Duct Tape, MIME Types and shared v2 workflows.
+- **E4 · Country Codes verification.** [Country Codes 45458f6](https://github.com/brightnucleus/country-codes/commit/45458f6f7835eb4506041b794f7c9a9123c2d4f2)
+  on `master` adopted shared CI under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs).
+  [Duct Tape daca123](https://github.com/brightnucleus/duct-tape/commit/daca1231e2a1840a46d048f7723231f14eae990a)
+  records the maintenance decision. All nine jobs passed locally,
+  on push and on manual dispatch with 14 tests and 1,695 assertions
+  each. Both [quality runs](docs/country-codes-release.md#verification)
+  matched the 18 reviewed findings. The GitHub ZIP preserved
+  the map and notices.
+  All 249 CLDR outputs and 254 historical names passed with published
+  and simulated Config. Four joint upgrades passed with simulated 0.5.2.
+  All 12 [L1 dispositions](https://github.com/brightnucleus/duct-tape/issues/24)
+  remain current. Duct Tape passed 199 checks, four refresh checks and
+  all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50820278166).
+  Actionlint passed the Duct Tape, Country Codes and shared v2 workflows.
 - **E3 · Options Store verification.** Nine local jobs passed 40 tests
   and 136 assertions each with simulated dependencies. The extra PHP
   8.6 lowest job failed six tests with Config v0.4.7. Updating Config
@@ -163,7 +159,6 @@ ran only in disposable copies. No tags or releases were created.
 | Work | Next step |
 | --- | --- |
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Package reviews complete. Recheck fresh and migrated installs starting with published Config 0.5.2 after separate approval. See B1–B6. |
-| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | Country Codes maintenance is confirmed. Decide support for MIME Types under B8. See B7 before any Country Codes release. |
 
 ## Release blockers
 
@@ -178,13 +173,17 @@ releases require explicit approval.
 - **B5 · P8 resolved.** GitHub marked all five Namespace Backtracer and six Static Facade development lock alerts fixed. Both lock audits passed. [Avoid pinning Exceptions v0.2.2](docs/static-facade-release.md#consumer-upgrades) because its Assert branch is unavailable. The [nested-call request](https://github.com/brightnucleus/namespace-backtracer/issues/1) remains open for separate action.
 - **B6 · P9.** GitHub marked all four PHPUnit alerts fixed. Keep Keys locked to `^0.1` until all readers are ready under [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization). Options Store can pull in Keys 0.2.0 transitively. [Check custom serialization hooks](docs/keys-release.md#native-records) and cold UUID loading. Ramsey 3.9.7 raises a deprecation on PHP 8.4+. Keep Values and Options Store experimental pending a confirmed caller and maintenance decision. If retained, recheck with published Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0. Published Values triggers four strict errors on PHP 8.1+. [Align or isolate plugin copies](docs/options-store-release.md#wordpress-and-plugin-order) and inspect historical writes under both prefixes. An old repository or option trait can redirect writes even with the new package installed. See [L6](docs/unfinished-packages.md) for the separate Form and Admin Page blockers.
 - **B7 · L1.** Before release, review stable CLDR and keep both notices under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). After Config 0.5.2 is published, [recheck unrestricted installs and joint upgrades](docs/country-codes-release.md#recheck) with Config and Exceptions. A Country Codes-only update retained broken Config v0.5.1 on PHP 8.0. Config v0.3.1 through v0.5.0 triggered deprecations in strict PHP 8.6 tests. Preserve the old working package, lock and map for rollback.
-- **B8 · L3.** Confirm review of stable Apache releases before each package release and when a mapping change is reported under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). [Recheck the file terms and packaged map](docs/mime-types-release.md#recheck) before release. Older installs can differ for `js`, `mts` and `audio/ogg`. The numeric extension key `123` moves from last to first in the raw index on PHP 8.0 and 8.1. Lookup order is unchanged. Preserve the old working package, lock and map together.
+- **B8 · L3 resolved.** Review stable Apache releases before each package release and when a mapping change is reported under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). [Recheck the file terms and packaged map](docs/mime-types-release.md#recheck) before release. Older installs can differ for `js`, `mts` and `audio/ogg`. The numeric extension key `123` moves from last to first in the raw index on PHP 8.0 and 8.1. Lookup order is unchanged. Preserve the old working package, lock and map together.
 
 ## Completed work
 
 All 24 original work items and [A3](https://github.com/brightnucleus/duct-tape/issues/30)
 are complete. [W5](https://github.com/brightnucleus/duct-tape/issues/10)
 closed the [workspace epic](https://github.com/brightnucleus/duct-tape/issues/2).
+[E4](https://github.com/brightnucleus/duct-tape/issues/5) closed with
+Country Codes and MIME Types maintained as offline libraries. See B7
+and B8 for release checks. L2 and L4–L6 have confirmed dispositions
+and migration guidance.
 
 The [18 December 2026 audit](https://github.com/brightnucleus/duct-tape/issues/1)
 covered 33 public repositories and 31 Composer projects. The current
