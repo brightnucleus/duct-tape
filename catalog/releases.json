@@ -2,11 +2,11 @@
     "config": {
         "tag": "v0.5.1",
         "base": "37e5f4d6873c2cb1b50573b9293df98e37a33be5",
-        "head": "d873a898937c04599adae2f219636f2e5033b882",
+        "head": "4b1e44fa24c3f19d226217826f3e814fdbccd0a9",
         "version": "0.5.2",
-        "rationale": "Propose a patch restoring PHP 8.0 class loading, documented missing-key errors and loader cleanup. Preserve native serialization, interfaces, runtime requirements, file precedence and default delimiters.",
-        "consumers": "Fourteen direct consumers admit 0.5.2, including the W5 example library. Jasper Client requires ^0.4.3 and already excludes v0.5.1. No dependent release is required.",
-        "evidence": "P2 (#16) passed 55 tests on PHP 8.0–8.6, including OptionsResolver 2.8.0 at the PHP floor. View with Doctrine 2.6.0, Custom Content, offline country lookups and eight real WordPress cases passed against released and local Config. Use a current compatible resolver on PHP 8.1+ to avoid deprecations in 2.8 and 3.4.",
+        "rationale": "Propose a patch against v0.5.1 restoring PHP 8.0 class loading, missing-key errors and loader cleanup. Preserve native serialization, PHP 8.1+ subclass overrides, interfaces, runtime requirements, file precedence and delimiters.",
+        "consumers": "Fourteen of 15 direct constraints admit 0.5.2. Jasper Client requires ^0.4.3. On PHP 8.0 replace every plugin copy of v0.5.1 and check custom overrides from v0.5.0 for the return types required by v0.5.1. Keep the seven CI pins until published installs pass.",
+        "evidence": "E3 (#4, #16) passed nine PHP 8.0–8.6 jobs with 56 tests each, including OptionsResolver 2.8.0 on PHP 8.0. All 196 native serialization pairs, 16 standard WordPress cases and seven fresh PHP 8.0 consumer suites passed with simulated 0.5.2. See docs/config-release.md for controls, load order and remaining downstream checks.",
         "remaining": []
     },
     "country-codes": {

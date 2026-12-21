@@ -25,7 +25,9 @@ final class ConsumerTest extends WP_UnitTestCase
         self::assertContains(getenv('WP_VERSION'), [$wp_version, "$wp_version.0"]);
         $render = WP_PLUGIN_DIR . '/' . BN_RENDER_PLUGIN . '/vendor/brightnucleus';
         $content = WP_PLUGIN_DIR . '/' . BN_CONTENT_PLUGIN . '/vendor/brightnucleus';
-        $config = (getenv('BN_FIRST') === 'content' ? $content : $render) . '/config';
+        $first = getenv('BN_FIRST');
+        $localConfig = BN_LOCAL_PACKAGE === 'config' && in_array(getenv('BN_MODE'), ['local', $first . '_only'], true);
+        $config = $localConfig ? '/workspace/config' : ($first === 'content' ? $content : $render) . '/config';
         $this->assertSource(ConfigFactory::class, $config);
         $this->assertSource(Config::class, $config);
         $this->assertSource(CustomContent::class, BN_LOCAL_PACKAGE === 'custom-content' ? '/workspace/custom-content' : "$content/custom-content");

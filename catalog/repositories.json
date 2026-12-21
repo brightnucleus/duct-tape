@@ -122,9 +122,9 @@
         "id": 50661216,
         "branch": "main",
         "archived": false,
-        "head": "d873a898937c04599adae2f219636f2e5033b882",
+        "head": "4b1e44fa24c3f19d226217826f3e814fdbccd0a9",
         "tag": "v0.5.1",
-        "ahead": 4,
+        "ahead": 5,
         "package": "brightnucleus/config",
         "type": "library",
         "require": {

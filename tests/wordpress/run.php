@@ -28,27 +28,35 @@ function preparePlugins(array $env): array
     }
 
     $source = projectSource('/workspace', $name, $catalog);
-    $locals = [$source['package'] => $source + ['version' => $version]];
-    $plugin = match ($name) {
-        'custom-content' => 'content',
-        'settings' => 'settings',
-        default => 'published',
+    $source['version'] = $version;
+    $locals = [$source['package'] => $source];
+    $targets = match ($name) {
+        'config' => ['published' => 'local', 'content' => 'local_content'],
+        'custom-content' => ['content' => 'local'],
+        'settings' => ['settings' => 'local'],
+        default => ['published' => 'local'],
     };
-    $published = "/suite/plugins/$plugin";
-    $locked = $locks[$plugin];
-    $local = '/suite/plugins/local';
-    mkdir($local);
-    copy("$published/composer.json", "$local/composer.json");
-    if ($plugin !== 'settings') {
-        copy("$published/plugin.php", "$local/plugin.php");
+    foreach ($targets as $plugin => $target) {
+        $published = "/suite/plugins/$plugin";
+        $locked = $locks[$plugin];
+        $local = "/suite/plugins/$target";
+        mkdir($local);
+        copy("$published/composer.json", "$local/composer.json");
+        if ($plugin !== 'settings') {
+            copy("$published/plugin.php", "$local/plugin.php");
+        }
+        if ($plugin === 'published') {
+            symlink("$published/views", "$local/views");
+        }
+        $updated = installLocal($local, $published, $locked, $locals, [], $env);
+        reportInstall($local, $updated, $locals);
+        reportDependencyChanges($locked, $updated, $locals);
     }
-    if ($plugin === 'published') {
-        symlink("$published/views", "$local/views");
+    // Both plugins ship Config. Check either one upgrading first as well as a coordinated update.
+    if ($name === 'config') {
+        return ['published' => null, 'render_only' => $source, 'content_only' => $source, 'local' => $source];
     }
-    $updated = installLocal($local, $published, $locked, $locals, [], $env);
-    reportInstall($local, $updated, $locals);
-    reportDependencyChanges($locked, $updated, $locals);
-    return ['published' => null, 'local' => $locals[$source['package']]];
+    return ['published' => null, 'local' => $source];
 }
 
 /** Each load order or optional dependency set needs a fresh process. */

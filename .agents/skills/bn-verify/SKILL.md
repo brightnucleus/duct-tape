@@ -85,10 +85,11 @@ when working on the pilot. Keep a passing stub or unit test separate from the
 [T3 real WordPress check](../../../docs/wordpress.md).
 
 Run `tests/wordpress/run.sh` for the published plugins on both PHP and
-WordPress pairs. For a trusted `view` checkout add `--local view` and the
-same `--root DIR` as sync. Add `--collection` only with that experimental
-checkout present. Check the reflected paths in both plugin orders, rendered
-HTML, single queued script and localization, content registration and any
+WordPress pairs. Use `--local config=0.5.2` for the [Config rehearsal](../../../docs/config-release.md)
+with either or both plugins upgraded. For a trusted `view` checkout add
+`--local view`. Use the same `--root DIR` as sync. Add `--collection` only
+with that experimental checkout present. Check reflected paths in both
+plugin orders, rendered HTML, one queued script and localization, content registration and any
 query result. Record the Doctrine 2.6.0 lock and PHP 8.0 blocker. Use
 `tests/wordpress/pilot.sh` to recheck failure detection in disposable clones.
 
