@@ -311,6 +311,36 @@
         "branch": "main",
         "archived": false
     },
+    "example-library": {
+        "id": 1505108297,
+        "branch": "main",
+        "archived": false,
+        "head": "164c00a889abcc55a46224b7de67278dfcc9d019",
+        "tag": null,
+        "ahead": null,
+        "package": "brightnucleus/example-library",
+        "type": "library",
+        "require": {
+            "brightnucleus/config": "^0.5.1",
+            "php": ">=8.3"
+        },
+        "require-dev": {
+            "php-parallel-lint/php-parallel-lint": "^1.4",
+            "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.0"
+        },
+        "scripts": {
+            "test": "@php vendor/bin/phpunit"
+        },
+        "testFiles": 1,
+        "configs": {
+            "phpcs.xml.dist": "present",
+            "phpunit.xml.dist": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
+        }
+    },
     "exceptions": {
         "id": 51855162,
         "branch": "master",

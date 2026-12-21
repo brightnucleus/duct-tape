@@ -5,7 +5,7 @@
         "head": "d873a898937c04599adae2f219636f2e5033b882",
         "version": "0.5.2",
         "rationale": "Propose a patch restoring PHP 8.0 class loading, documented missing-key errors and loader cleanup. Preserve native serialization, interfaces, runtime requirements, file precedence and default delimiters.",
-        "consumers": "Thirteen direct consumers admit 0.5.2. Jasper Client requires ^0.4.3 and already excludes v0.5.1. No dependent release is required.",
+        "consumers": "Fourteen direct consumers admit 0.5.2, including the W5 example library. Jasper Client requires ^0.4.3 and already excludes v0.5.1. No dependent release is required.",
         "evidence": "P2 (#16) passed 55 tests on PHP 8.0–8.6, including OptionsResolver 2.8.0 at the PHP floor. View with Doctrine 2.6.0, Custom Content, offline country lookups and eight real WordPress cases passed against released and local Config. Use a current compatible resolver on PHP 8.1+ to avoid deprecations in 2.8 and 3.4.",
         "remaining": []
     },
