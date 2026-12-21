@@ -103,10 +103,14 @@ first with Dependencies v0.3.5, then in a new process after Composer removes
 the development packages. Neither of the other fixture plugins is active.
 Omit `--collection` and `--benchmark` for this comparison.
 
-The eight cases check both admin callbacks, a sanitized and escaped greeting,
-the option group, section and field, missing views and a page-specific script.
-On PHP 8.6 the control must report the four known deprecations. The checkout
-must produce no Settings diagnostics on either PHP version.
+The eight cases check both admin callbacks, the allowed option group, form
+action and nonce, section, field and missing views. The test saves via
+`update_option()` and checks the sanitized value, HTML escaping and a second
+save of `"0"`. Only the main page with a manager should queue the preview
+script and print it once in the footer. On PHP 8.6 the control must report
+the four known deprecations. The checkout must produce no Settings diagnostics.
+See the [Settings review](settings-release.md) for the pre-6.0 callback,
+PHP 8.0 locks and standalone error checks.
 
 ## Read the results
 

@@ -737,9 +737,9 @@
         "id": 55394108,
         "branch": "master",
         "archived": false,
-        "head": "bf32207f263da76103889563cbc682f1746bbf45",
+        "head": "cbc55ef3d32a38b7be6fde0ee27b3d3504ef2a7b",
         "tag": "v0.1.5",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/settings",
         "type": "library",
         "require": {

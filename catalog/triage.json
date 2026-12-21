@@ -12,7 +12,7 @@
         "jasper-client": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
         "namespace-backtracer": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
-        "settings": "bf32207f263da76103889563cbc682f1746bbf45",
+        "settings": "cbc55ef3d32a38b7be6fde0ee27b3d3504ef2a7b",
         "shortcodes": "7c0fd7c9dfa5b2faf9b18d8ceae482c906602094",
         "view": "13c0659700592ffb7065a72dacc62b6c6d29c383"
     },
@@ -357,7 +357,7 @@
             "updatedAt": "2016-09-13T06:58:47Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "P6 replaced the usage placeholder with a working example. It registered both menus, sanitized the saved option and rendered the escaped field on WordPress 6.0.19 and 7.2.",
+            "evidence": "The example registered both menus on WordPress 5.9.21, 6.0.19 and 7.2. E3 checked the form nonce, sanitized and escaped values including zero, and one footer script with the optional manager.",
             "next": "Link the example in 31dfee8 and distinguish the proposed 0.2.0 release from v0.1.5."
         },
         {
@@ -366,7 +366,7 @@
             "updatedAt": "2016-09-13T07:00:20Z",
             "comments": 0,
             "outcome": "defer",
-            "evidence": "P6 verifies that caller-supplied views receive their existing data, omitted views render nothing and missing files raise DomainException at render time.",
+            "evidence": "Caller-supplied views receive their existing data and omitted views render nothing. Missing files raise DomainException on render. cbc55ef also preserves translation when a plugin loads its translator after a page error.",
             "next": "Keep generic views deferred until an opt-in design preserves the current behavior."
         },
         {
@@ -378,8 +378,8 @@
             "base": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
             "reviewComments": 0,
             "outcome": "reuse",
-            "evidence": "P6 applied the patch verbatim and handled the constructor separately. Both callbacks ran with pre-6.0 stubs and real WordPress 6.0.19 and 7.2. On PHP 8.6 the control emitted four deprecations and the candidate emitted none.",
-            "next": "Propose closure with the credited fix in 31dfee8. The original patch reverses cleanly from that commit."
+            "evidence": "P6 applied the patch verbatim and handled the constructor separately. It still reverses cleanly from cbc55ef. Both callbacks ran on WordPress 5.9.21, 6.0.19 and 7.2. On PHP 8.6 the control emitted four deprecations and the candidate emitted none.",
+            "next": "Propose closure with the credited fix in 31dfee8 after verifying the published release."
         },
         {
             "url": "https://github.com/brightnucleus/shortcodes/issues/24",

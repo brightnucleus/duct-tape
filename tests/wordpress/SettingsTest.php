@@ -77,6 +77,7 @@ final class SettingsTest extends WP_UnitTestCase
         $option = get_registered_settings()['bn_greeting'];
         self::assertSame('bn_greetings', $option['group']);
         self::assertSame('sanitize_text_field', $option['sanitize_callback']);
+        self::assertContains('bn_greeting', apply_filters('allowed_options', [])['bn_greetings']);
         self::assertSame('Welcome message', $wp_settings_sections['bn_greetings']['message']['title']);
         self::assertSame('Greeting', $wp_settings_fields['bn_greetings']['message']['greeting']['title']);
         self::assertContains('bn-greetings-help', array_column($submenu['bn-greetings'], 2));
@@ -93,14 +94,28 @@ final class SettingsTest extends WP_UnitTestCase
         self::assertStringContainsString('<h1>Greeting settings</h1>', $form);
         self::assertStringContainsString('action="options.php"', $form);
         self::assertMatchesRegularExpression('/name=["\']option_page["\'] value=["\']bn_greetings["\']/', $form);
-        self::assertStringContainsString('name="_wpnonce"', $form);
+        self::assertMatchesRegularExpression('/name=["\']action["\'] value=["\']update["\']/', $form);
+        self::assertSame(1, preg_match('/name="_wpnonce"[^>]*value="([^"]+)"/', $form, $nonce));
+        self::assertNotFalse(wp_verify_nonce($nonce[1], 'bn_greetings-options'));
         self::assertStringContainsString('Enter a short greeting for visitors.', $form);
         self::assertStringContainsString('name="bn_greeting"', $form);
         self::assertStringContainsString('value=""', $form);
         self::assertTrue(update_option('bn_greeting', '<b>Hello</b> "Ada" & friends'));
         self::assertSame('Hello "Ada" & friends', get_option('bn_greeting'));
         self::assertStringContainsString('value="Hello &quot;Ada&quot; &amp; friends"', $this->render($page));
+        self::assertTrue(update_option('bn_greeting', '<b>0</b>'));
+        self::assertSame('0', get_option('bn_greeting'));
+        self::assertMatchesRegularExpression('/name="bn_greeting"[^>]*value="0"/', $this->render($page));
         self::assertSame($assets ? 1 : 0, count(array_keys(wp_scripts()->queue, 'bn-preview', true)));
+
+        // The page callback queues the script after the admin header has already been printed.
+        ob_start();
+        try {
+            wp_scripts()->do_footer_items();
+            self::assertSame($assets ? 1 : 0, substr_count(ob_get_contents(), '/preview.js'));
+        } finally {
+            ob_end_clean();
+        }
     }
 
     private function render(string $hook): string

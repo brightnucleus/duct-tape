@@ -136,13 +136,13 @@
     "settings": {
         "tag": "v0.1.5",
         "base": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
-        "head": "bf32207f263da76103889563cbc682f1746bbf45",
+        "head": "cbc55ef3d32a38b7be6fde0ee27b3d3504ef2a7b",
         "version": "0.2.0",
-        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Preserve the optional dependency manager, callback selection and caller-supplied views. Apply the interpolation fix from Settings PR #6 and preserve missing-view exceptions without gettext.",
-        "consumers": "No direct consumers in the catalog. Older sites can keep ^0.1. With both lines available, Composer selected v0.1.5 on PHP 5.6 and 7.4 and simulated 0.2.0 on PHP 8.0 and 8.6.",
-        "evidence": "P6 (#20) passed seven tests in 20 configurations on PHP 8.0–8.6. All 22 public and protected members matched v0.1.5. Eight WordPress cases and four additional PHP 8.0 cases verified registration, rendering and saves with and without Dependencies.",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Apply Settings PR #6, keep the manager explicitly nullable and preserve missing-view errors with absent or late translators. Retain the callback names and caller-supplied views.",
+        "consumers": "No direct catalog consumers. Keep ^0.1 and the working lock below PHP 8.0. Updating Settings alone can retain broken Config on PHP 8.0. Update Config and Invoker together with Settings. Dependencies remains optional.",
+        "evidence": "E3 (#4, #20) matched all 22 public and protected members of v0.1.5. All nine hosted jobs passed eight tests and 21 assertions each. All 32 WordPress cases passed on 5.9.21, 6.0.19 and 7.2, plus 16 without PHP's gettext alias. Four joint consumer lock updates passed. See docs/settings-release.md.",
         "remaining": [
-            "Refresh the development lock and recheck fresh and locked PHP 8.0 installs after Config 0.5.2 (#16). Config v0.5.1 fails to load there."
+            "Refresh the development lock after Config 0.5.2 (#16) is published. Verify fresh, locked and migrated PHP 8.0 installs before removing the v0.5.0 CI pin. Recheck standalone registration errors without _() with published Invoker 0.3.1 (#15)."
         ]
     },
     "shortcodes": {
