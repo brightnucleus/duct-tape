@@ -420,6 +420,9 @@ and Values fixed while the [consumer fixture](tests/fixtures/validation.php)
 checks both exception interfaces. Run the [Keys checks](docs/keys-release.md#recheck)
 with only Keys changing. The [serialization fixture](tests/fixtures/keys-serialization.php)
 checks shared references when reading and rewriting v0.1.2 data.
+Run the [Values checks](docs/values-release.md#recheck) with Keys locked.
+The [string fixture](tests/fixtures/values.php) compares output before
+and after storage and exercises Form's two text controls when installed.
 Then compare the published and local packages in Admin Page's dependency
 graph on PHP 8.5.
 Use the existing checkouts of the six dependencies below. The Exceptions

@@ -177,14 +177,13 @@
     "values": {
         "tag": "v0.2.0",
         "base": "e9bdfbec949f6f964631aacaccaa98a0f13d916f",
-        "head": "bcd983e0629e3b92bd60484c39fbbadadda22a7d",
+        "head": "c9caf3bad0244205c8bdb29e1685676ad7371959",
         "version": "0.3.0",
-        "rationale": "Propose an experimental minor for PHP >=8.0. Keep historical filter behavior for stored strings and escape separately at output.",
-        "consumers": "Options Store >=0.2 permits this Values version. Form requires ^0.2.0 and excludes it. Use ^0.2 on PHP 7.4.",
-        "evidence": "P9 (#23). All 76 tests and 96 assertions passed across PHP 8.0–8.6. All 55 public and protected members matched v0.2.0. Stored strings and escaping matched 12 samples, including quotes, tags and ampersands.",
+        "rationale": "Propose an experimental breaking minor for PHP >=8.0. Preserve stored bytes, validation outcomes and output escaping. Avoid iconv diagnostics for malformed UTF-8 and name the concrete class instead of the previous value in failures. Require PHPUnit ^9.6.33 for development.",
+        "consumers": "Options Store v0.1.12 and Admin Page admit 0.3.0. Keep ^0.2 on PHP 7.4 and with Form, which requires ^0.2.0. Twelve upgrades passed without changing other packages. Four more required a disposable change to Form. Keep Keys locked under D7.",
+        "evidence": "E3 (#4, #23) passed 79 tests and 112 assertions per job in ten local configurations. All 55 public and protected members matched v0.2.0. All 225 reader and writer pairs preserved 32 values each. Changing only Values cleared four strict Options Store errors on PHP 8.1–8.6. GitHub marked the PHPUnit alert fixed. See docs/values-release.md.",
         "remaining": [
-            "Confirm retention of this experimental library and verify the published install before advancing Options Store.",
-            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
+            "Keep Values experimental under D5 pending a confirmed caller and maintenance decision. If retained, verify a fresh published install with Options Store before its release."
         ]
     },
     "view": {

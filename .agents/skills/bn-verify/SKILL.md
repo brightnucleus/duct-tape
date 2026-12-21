@@ -148,6 +148,12 @@ Test custom payload hooks separately and confirm that old readers reject
 new records. Check UUID loading under the application's error handler
 before the test bootstrap initializes Ramsey's factory.
 
+For [Values](../../../docs/values-release.md#recheck), keep Keys locked.
+Compare raw bytes, sanitized storage, a second save and each output
+context with the [string fixture](../../../tests/fixtures/values.php).
+Test malformed UTF-8 with mbstring and the iconv fallback. Form pins
+`^0.2.0`. Keep any change to that constraint in a disposable copy.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,
