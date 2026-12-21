@@ -34,8 +34,9 @@ clones live elsewhere. Omit `collection` and `--collection` to test rendering
 and registration alone.
 
 ```sh
-bin/duct-tape sync config view dependencies custom-content shortcodes collection
+bin/duct-tape sync config invoker view dependencies custom-content shortcodes collection
 tests/wordpress/run.sh --local config=0.5.2
+tests/wordpress/run.sh --local invoker=0.3.1
 tests/wordpress/run.sh --local view=0.5.2 --collection
 tests/wordpress/run.sh --local dependencies=0.4.0 --collection
 tests/wordpress/run.sh --local custom-content=0.3.0 --collection
@@ -43,9 +44,15 @@ tests/wordpress/run.sh --local shortcodes=0.5.1 --collection
 ```
 
 The [W3 comparison](../README.md#compare-published-and-local-dependencies)
-updates only the selected package in a second install. View, Dependencies
+updates only the selected package in a second install. Invoker, View, Dependencies
 and Shortcodes use the render plugin's lock. Custom Content uses the content
 plugin's lock.
+
+The [Invoker comparison](invoker-release.md) disables PHP's `_()` alias for
+both versions. Reflection confirms that WordPress supplies its own
+alias from `wp-includes/compat.php`. Both versions must report a missing
+script handle and preserve the exception chain for a missing shortcode
+class. Run the standalone checks separately to test an absent translator.
 
 Both plugins require [Config](config-release.md). The runner updates each
 lock independently and tries four combinations in both load orders on each
@@ -57,7 +64,8 @@ that loads first. Only the checkout should resolve to `/workspace/config`.
 Check the printed Git revision, simulated or verified version, other dependency
 changes and loaded paths. The released package loads from the plugin's vendor
 directory and the checkout from `/workspace/PACKAGE`. The commands simulate
-the [P2](https://github.com/brightnucleus/duct-tape/issues/16),
+the [P1](https://github.com/brightnucleus/duct-tape/issues/15),
+[P2](https://github.com/brightnucleus/duct-tape/issues/16),
 [P3](https://github.com/brightnucleus/duct-tape/issues/17),
 [P4](https://github.com/brightnucleus/duct-tape/issues/18) and
 [P5](https://github.com/brightnucleus/duct-tape/issues/19) proposals.
@@ -133,9 +141,9 @@ call removed methods. Two small plugins have independent Composer installs.
   override, then a child theme override. All three receive the same label.
 
 Each process must return success and report one passing
-`testWordPressConsumer` with assertions in JUnit. With Collection enabled,
-expect 64 assertions per case. Config has 16 cases and the other two-plugin
-comparisons have eight.
+`testWordPressConsumer` with assertions in JUnit. Expect 55 assertions per
+case, seven more when comparing Invoker and nine more with Collection
+enabled. Config has 16 cases and the other two-plugin comparisons have eight.
 
 ## Rehearse a failure
 

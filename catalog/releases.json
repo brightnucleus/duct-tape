@@ -63,11 +63,11 @@
     "invoker": {
         "tag": "v0.3.0",
         "base": "c20a8b9d544fcaad78a398d0a2754891595074cc",
-        "head": "d110ac5cca88e0305f43d6df1cfc509b91fd57af",
+        "head": "371444b366d0ee130d0290663283e1315ba4aa9f",
         "version": "0.3.1",
-        "rationale": "Propose a patch. When gettext is absent, invalid calls now throw the documented exceptions with the original English messages. Keep existing translators, argument matching, signatures and runtime requirements.",
+        "rationale": "Propose a patch. When no _() translator exists, invalid calls throw the documented exceptions with the original English messages. Keep application translators available even after a global translation, with unchanged argument matching, signatures and runtime requirements.",
         "consumers": "admin-page >=0.2.0, dependencies >=0.2, settings >=0.1 and shortcodes >=0.2 accept 0.3.1. No new release of exceptions or contracts is required.",
-        "evidence": "P1 (#15) passed 54 Invoker tests on PHP 8.0–8.6. Both dependencies and shortcodes passed with the candidate and released packages with gettext. Without gettext only the candidate preserved the expected errors in both consumers. The WordPress checks passed on 6.0.19 and 7.2 with Doctrine Collections 2.6.0.",
+        "evidence": "E3 (#4, #15) passed nine PHP 8.0–8.6 jobs with 55 tests each. All six message sites matched v0.3.0 with gettext. Only the candidate preserved the expected exceptions in all four direct consumers without _(). Both versions passed the eight WordPress cases using core's _() fallback. See docs/invoker-release.md for the late translator fix, controls and install limits.",
         "remaining": []
     },
     "keys": {

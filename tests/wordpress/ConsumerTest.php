@@ -7,7 +7,13 @@ use BrightNucleus\Config\Config;
 use BrightNucleus\Config\ConfigFactory;
 use BrightNucleus\CustomContent\CustomContent;
 use BrightNucleus\Dependency\DependencyManager;
+use BrightNucleus\Dependency\ScriptHandler;
+use BrightNucleus\Exception\InvalidArgumentException;
+use BrightNucleus\Invoker\FunctionInvokerTrait;
+use BrightNucleus\Invoker\Helper;
+use BrightNucleus\Invoker\InstantiatorTrait;
 use BrightNucleus\Localization\LocalizationTrait;
+use BrightNucleus\Shortcode\Exception\FailedToInstantiateObject;
 use BrightNucleus\Shortcode\ShortcodeAttsParser;
 use BrightNucleus\Shortcode\ShortcodeManager;
 use BrightNucleus\Shortcode\TemplatedShortcode;
@@ -52,8 +58,36 @@ final class ConsumerTest extends WP_UnitTestCase
 
         $this->checkShortcodeViews();
         $this->checkAssets();
+        if (explode('=', (string) getenv('BN_LOCAL'))[0] === 'invoker') {
+            $this->checkInvoker(BN_LOCAL_PACKAGE === 'invoker' ? '/workspace/invoker' : "$render/invoker");
+        }
         if (getenv('BN_COLLECTION')) {
             $this->checkCollection();
+        }
+    }
+
+    private function checkInvoker(string $root): void
+    {
+        // Core supplies its own alias before plugins load when PHP's alias is disabled.
+        self::assertSame(ABSPATH . WPINC . '/compat.php', (new ReflectionFunction('_'))->getFileName());
+        $this->assertSource(FunctionInvokerTrait::class, $root);
+        $this->assertSource(InstantiatorTrait::class, $root);
+        $this->assertSource(Helper::class, $root);
+
+        try {
+            (new ScriptHandler())->register(['src' => '/missing-handle.js']);
+            self::fail('Script registration must reject a missing handle.');
+        } catch (InvalidArgumentException $exception) {
+            self::assertStringContainsString('wp_register_script', $exception->getMessage());
+        }
+
+        $config = ConfigFactory::createFromArray(['bn_invalid' => ['custom_class' => 'MissingShortcode']]);
+        try {
+            (new ShortcodeManager($config))->register();
+            self::fail('A missing shortcode class must fail registration.');
+        } catch (FailedToInstantiateObject $exception) {
+            self::assertInstanceOf(InvalidArgumentException::class, $exception->getPrevious());
+            self::assertStringContainsString('MissingShortcode', $exception->getPrevious()->getMessage());
         }
     }
 

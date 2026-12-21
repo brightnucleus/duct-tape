@@ -450,9 +450,9 @@
         "id": 51913787,
         "branch": "master",
         "archived": false,
-        "head": "d110ac5cca88e0305f43d6df1cfc509b91fd57af",
+        "head": "371444b366d0ee130d0290663283e1315ba4aa9f",
         "tag": "v0.3.0",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/invoker",
         "type": "library",
         "require": {

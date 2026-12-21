@@ -64,10 +64,12 @@ function testConsumer(string $mode, string $variant, string $suite): bool
 {
     $report = "/suite/$mode-$variant.xml";
     $env = ['BN_MODE' => $mode, 'BN_FIRST' => $variant] + getenv();
+    $invoker = explode('=', (string) getenv('BN_LOCAL'))[0] === 'invoker';
     $label = $suite === 'SettingsTest' ? $variant : "$variant first";
     echo "Running $mode, $label\n";
     [$exit, $output] = runTool([
-        PHP_BINARY, 'vendor/bin/phpunit', '--no-configuration', '--no-coverage', '--do-not-cache-result',
+        PHP_BINARY, ...($invoker ? ['-d', 'disable_functions=_'] : []),
+        'vendor/bin/phpunit', '--no-configuration', '--no-coverage', '--do-not-cache-result',
         '--bootstrap', __DIR__ . '/bootstrap.php', '--fail-on-risky', '--fail-on-incomplete', '--fail-on-skipped',
         '--log-junit', $report, __DIR__ . "/$suite.php",
     ], '/suite', $env, true);

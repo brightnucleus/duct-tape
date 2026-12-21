@@ -86,7 +86,10 @@ when working on the pilot. Keep a passing stub or unit test separate from the
 
 Run `tests/wordpress/run.sh` for the published plugins on both PHP and
 WordPress pairs. Use `--local config=0.5.2` for the [Config rehearsal](../../../docs/config-release.md)
-with either or both plugins upgraded. For a trusted `view` checkout add
+with either or both plugins upgraded. Use `--local invoker=0.3.1` to check
+the WordPress `_()` fallback. Run the [standalone comparisons](../../../docs/invoker-release.md#recheck)
+separately because core defines that function before loading plugins.
+For a trusted `view` checkout add
 `--local view`. Use the same `--root DIR` as sync. Add `--collection` only
 with that experimental checkout present. Check reflected paths in both
 plugin orders, rendered HTML, one queued script and localization, content registration and any
