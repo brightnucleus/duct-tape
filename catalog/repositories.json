@@ -702,9 +702,9 @@
         "id": 64695383,
         "branch": "master",
         "archived": false,
-        "head": "add7d6a34a351a22b556f343eb8cbc324987edfd",
+        "head": "e553fe3655d09d8635562275f89d3cd77768cafc",
         "tag": "v0.3.1",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/service-locator",
         "type": "library",
         "require": {

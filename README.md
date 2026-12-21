@@ -382,7 +382,7 @@ This check uses stub WordPress functions. The [T3 consumer](docs/wordpress.md)
 compares the same packages in real WordPress.
 
 Use the [Injector review](docs/injector-release.md)
-and the [Service Locator proposal](catalog/releases.json)
+and the [Service Locator review](docs/service-locator-release.md)
 to rehearse the [P7](https://github.com/brightnucleus/duct-tape/issues/21)
 proposals for 0.6.0 and 0.4.0 respectively. Both declare PHP 8.0 or later.
 On PHP 8.5, run the comparison with and without `--fresh` to check both

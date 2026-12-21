@@ -123,14 +123,14 @@
     "service-locator": {
         "tag": "v0.3.1",
         "base": "6adc14e3a0fa9d71cef4c9fdab10ec0c1bba69ae",
-        "head": "add7d6a34a351a22b556f343eb8cbc324987edfd",
+        "head": "e553fe3655d09d8635562275f89d3cd77768cafc",
         "version": "0.4.0",
-        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Preserve provider registration, lazy creation, Pimple 3, Container Interop 1.x and exception contracts. Error handling now works without gettext.",
-        "consumers": "No direct consumers in the catalog. Keep ^0.3 with Injector ^0.4 on PHP 7.4. Use Pimple 3.6.2 on PHP 8.5 and 8.6. Interop 1.2 requires psr/container 1.x. A contract migration needs separate review.",
-        "evidence": "P7 (#21) passed seven tests and 30 assertions on PHP 8.0–8.6 with compatible Config versions. All 53 public and protected members matched v0.3.1. The real provider fixture verified mappings, lazy service creation, shared dependencies and lookup errors with published and local Injector.",
+        "rationale": "Use a breaking minor for PHP >=8.0. Respect nested queue changes, check duplicates and write support on the target container and preserve lookup errors with late or absent translators. Keep Pimple 3, Container Interop 1.x and the existing exceptions.",
+        "consumers": "No direct catalog consumers. Keep ^0.3 with Injector ^0.4 and gettext on PHP 7.4. On PHP 8 allow ^0.4 and update Service Locator, Config and Injector together with all dependencies. Use Pimple 3.6.2 on current PHP. Interop 1.2 requires psr/container 1.x.",
+        "evidence": "E3 (#4, #21) passed 13 tests and 47 assertions per PHP 8.0–8.6 job. All 53 public and protected members matched v0.3.1. Real providers, lazy proxies and five joint application lock updates passed. GitHub marked all eight development lock alerts fixed. See docs/service-locator-release.md.",
         "remaining": [
-            "Recheck PHP 8.0 after Config 0.5.2 (#16). Verify the published Injector 0.6.0 and refresh the development lock.",
-            "Reconcile the GitHub dependency alerts reported at push with the updated lock. Composer flagged the abandoned Interop package."
+            "Recheck unrestricted PHP 8.0 installs and joint lock updates after Config 0.5.2 (#16) and Injector 0.6.0 ship. Updating Service Locator alone retained broken Config v0.5.1. Keep the v0.5.0 CI pin until the published fix passes.",
+            "Refresh the development lock with both published dependencies on PHP 8.4.1+ and repeat the suite, provider and proxy checks. Container Interop is abandoned. Review any contract migration separately."
         ]
     },
     "settings": {

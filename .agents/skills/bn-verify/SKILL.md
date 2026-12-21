@@ -118,6 +118,11 @@ in Service Locator with its lock and a fresh solve. Check shared identity
 and lookup errors, then confirm the generated proxy initializes once and
 preserves `mixed` values. Recheck PHP 8.0 separately from the development
 lock. Include Config, Proxy Manager LTS and Laminas Code in the migration.
+For [Service Locator](../../../docs/service-locator-release.md#recheck), compare
+the suite and both fixtures with published dependencies and with Config
+0.5.2 and Injector 0.6.0 together. Check the actual Interop and PSR-11
+interfaces. Rehearse a joint application update separately from the
+PHP 8.4.1+ development lock.
 
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
