@@ -25,14 +25,13 @@
     "custom-content": {
         "tag": "v0.2.0",
         "base": "1ca7c118217e5d79699524fb29d7a1f19b8f394c",
-        "head": "a44cafe822b21280e03ccfa1b92bd213dea89147",
+        "head": "e897affa58d6838c60dce20f9a701373397900df",
         "version": "0.3.0",
-        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. The current commit rebuilds the German catalog and excludes Config 0.4.3 and 0.4.4, which lack createSubConfig(). It preserves the registration schema and still omits the PHP requirement.",
-        "consumers": "Use ^0.2 on older PHP. Testbed requires ^0.1.1 and already excludes v0.2.0. Update Config alongside Custom Content in older locks.",
-        "evidence": "P4 (#18) passed ten tests on PHP 8.0–8.6, including Config v0.4.5 at the low end. The original Alpine missing-key failure did not recur. A disposable copy declaring PHP >=8.0 as simulated 0.3.0 passed eight WordPress cases covering labels, templates, REST visibility, capabilities and taxonomy associations. Composer selected v0.2.0 for a PHP 7.4 platform.",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Require Config >=0.4.5 for createSubConfig(), correct two German taxonomy labels and restore BadMethodCallException for missing post type callbacks. Preserve the registration schema.",
+        "consumers": "Keep ^0.2 and a working lock on older PHP. On PHP 8.0+ move to ^0.3 and update Config alongside Custom Content. Testbed requires ^0.1.1 and excludes both versions. Align bundled Doctrine copies when sharing a WordPress request with View.",
+        "evidence": "E3 (#4, #18) passed 12 tests and 35 assertions in each PHP 8.0–8.6 job. All 214 public and protected members matched v0.2.0. Both WordPress plugin orders passed with and without Collection. PHP 7.4.33 kept v0.2.0 and rejected simulated 0.3.0. Four migrated locks passed on real WordPress. See docs/custom-content-release.md.",
         "remaining": [
-            "Declare PHP >=8.0, document the last compatible line and update the candidate commit. Recheck the suite and both WordPress plugin orders.",
-            "Recheck fresh PHP 8.0 installs after Config 0.5.2 (#16)."
+            "Recheck a fresh PHP 8.0 install with published Config 0.5.2 (#16) before removing the v0.5.0 CI pin. Unrestricted installs still select v0.5.1 and fail at class loading."
         ]
     },
     "dependencies": {

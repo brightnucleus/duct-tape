@@ -93,6 +93,9 @@ For the [View rehearsal](../../../docs/view-release.md) add `--local view=0.5.2`
 and check which plugin supplies Doctrine in each order. Use `--local view`
 for a clean copy of the locked tag. Rehearse unrestricted Shortcodes
 resolution separately because both plugin locks constrain Doctrine.
+Use `--local custom-content=0.3.0` for the [Custom Content rehearsal](../../../docs/custom-content-release.md).
+Check translated post messages and links in both installs. Recheck PHP 8.0
+separately because the lower WordPress pair uses PHP 8.1.
 Use the same `--root DIR` as sync. Add `--collection` only
 with that experimental checkout present. Check reflected paths in both
 plugin orders, rendered HTML, one queued script and localization, content registration and any

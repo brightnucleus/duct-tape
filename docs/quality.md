@@ -153,7 +153,7 @@ the [A3 bundle](ci-rollout.md#reproduce) accepts
 individual PHP files in addition to directories. When a manifest has no
 PHP requirement, a single `<config name="analysis_php" value="8.0"/>`
 selects a target for analysis only. Remove it once the manifest declares
-a minimum. Custom Content and Localization use this exception. WordPress
+a minimum. Localization uses this exception. WordPress
 6.0 is a tool target where support is unconfirmed, including Dependencies
 under [D6](decisions.md#d6--keep-wordpress-support-independent-of-php).
 

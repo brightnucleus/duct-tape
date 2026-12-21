@@ -75,8 +75,8 @@ the [P1](https://github.com/brightnucleus/duct-tape/issues/15),
 [P3](https://github.com/brightnucleus/duct-tape/issues/17),
 [P4](https://github.com/brightnucleus/duct-tape/issues/18) and
 [P5](https://github.com/brightnucleus/duct-tape/issues/19) proposals.
-Custom Content 0.3.0 would require PHP 8.0. The P4 commit still lacks that
-constraint. A version override leaves the checkout's requirements unchanged.
+The [Custom Content 0.3.0 candidate](custom-content-release.md) declares
+PHP ≥8.0. A version override leaves the checkout's requirements unchanged.
 Use `--local view` for a clean checkout matching the locked tag. Keep
 simulations out of release evidence. A change that needs new downloads
 will fail in the offline test container. The shortcode benchmark accepts
@@ -128,7 +128,10 @@ call removed methods. Two small plugins have independent Composer installs.
   taxonomy. The test checks a locked block template, REST visibility, custom
   capabilities and a menu override alongside German defaults. The v0.2.0
   catalog renders “Taxonomy bearbeiten”. The rebuilt catalog must render
-  “Taxonomie bearbeiten” and translate the lower-case singular too.
+  “Taxonomie bearbeiten” and translate the lower-case singular too. The
+  Custom Content comparison publishes a book and applies `post_updated_messages`
+  in both installs. Check the German save and publish messages, permalink,
+  preview URL and preservation of existing messages for other post types.
 - **F4** Two scripts and a print stylesheet retain their metadata when
   enqueued manually and through `wp_enqueue_scripts`. Each localized object
   appears once, including a separate object added by WordPress on the same
@@ -148,8 +151,9 @@ call removed methods. Two small plugins have independent Composer installs.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. Expect 55 assertions per
-case, two more for View or seven more for Invoker, and nine more with Collection
-enabled. Config has 16 cases and the other two-plugin comparisons have eight.
+case, two more for View, six more for Custom Content or seven more for Invoker.
+Collection adds nine assertions. Config has 16 cases and the other two-plugin
+comparisons have eight.
 
 ## Rehearse a failure
 

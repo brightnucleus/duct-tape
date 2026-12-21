@@ -6,6 +6,7 @@ use BrightNucleus\Collection\PostMetaQueryGenerator;
 use BrightNucleus\Config\Config;
 use BrightNucleus\Config\ConfigFactory;
 use BrightNucleus\CustomContent\CustomContent;
+use BrightNucleus\CustomContent\CustomPostType\Message;
 use BrightNucleus\Dependency\DependencyManager;
 use BrightNucleus\Dependency\ScriptHandler;
 use BrightNucleus\Exception\InvalidArgumentException;
@@ -44,7 +45,9 @@ final class ConsumerTest extends WP_UnitTestCase
         $this->assertSource(ShortcodeManager::class, BN_LOCAL_PACKAGE === 'shortcodes' ? '/workspace/shortcodes' : "$render/shortcodes");
         $view = BN_LOCAL_PACKAGE === 'view' ? '/workspace/view' : "$render/view";
         $this->assertSource(ViewBuilder::class, $view);
-        if (explode('=', (string) getenv('BN_LOCAL'))[0] === 'view') {
+        // Check the requested package in both the published and local installs.
+        $comparison = explode('=', (string) getenv('BN_LOCAL'))[0];
+        if ($comparison === 'view') {
             // Both loaders are registered before init. The second plugin prepends its loader.
             $second = $first === 'render' ? $content : $render;
             $this->assertSource(Locations::class, $view);
@@ -52,6 +55,9 @@ final class ConsumerTest extends WP_UnitTestCase
         }
 
         $this->checkContent();
+        if ($comparison === 'custom-content') {
+            $this->checkPostMessages();
+        }
         self::assertTrue(shortcode_exists('bn_greeting'));
         self::assertTrue(wp_script_is('bn-greeting', 'registered'));
         self::assertFalse(wp_script_is('bn-greeting', 'enqueued'));
@@ -67,7 +73,7 @@ final class ConsumerTest extends WP_UnitTestCase
 
         $this->checkShortcodeViews();
         $this->checkAssets();
-        if (explode('=', (string) getenv('BN_LOCAL'))[0] === 'invoker') {
+        if ($comparison === 'invoker') {
             $this->checkInvoker(BN_LOCAL_PACKAGE === 'invoker' ? '/workspace/invoker' : "$render/invoker");
         }
         if (getenv('BN_COLLECTION')) {
@@ -124,6 +130,29 @@ final class ConsumerTest extends WP_UnitTestCase
         self::assertTrue($topic->show_in_rest);
         self::assertSame('assign_topics', $topic->cap->assign_terms);
         self::assertSame('manage_categories', $topic->cap->edit_terms);
+    }
+
+    private function checkPostMessages(): void
+    {
+        global $post;
+        $previous = $post;
+        try {
+            $post = self::factory()->post->create_and_get(['post_type' => 'bn_book', 'post_status' => 'publish']);
+            $url = get_permalink($post);
+            $messages = apply_filters('post_updated_messages', ['post' => ['Existing']]);
+            self::assertSame(['Existing'], $messages['post']);
+            self::assertArrayHasKey('bn_book', $messages);
+            $book = $messages['bn_book'];
+            self::assertSame('Element gespeichert.', $book[Message::ELEMENT_SAVED]);
+            self::assertStringContainsString('Element veröffentlicht.', $book[Message::ELEMENT_PUBLISHED]);
+            self::assertStringContainsString('href="' . esc_url($url) . '"', $book[Message::ELEMENT_PUBLISHED]);
+            self::assertStringContainsString(
+                'href="' . esc_url(add_query_arg('preview', 'true', $url)) . '"',
+                $book[Message::ELEMENT_SUBMITTED]
+            );
+        } finally {
+            $post = $previous;
+        }
     }
 
     private function checkShortcodeViews(): void
