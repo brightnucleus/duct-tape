@@ -73,6 +73,9 @@ final class ConsumerTest extends WP_UnitTestCase
 
         $this->checkShortcodeViews();
         $this->checkAssets();
+        if ($comparison === 'dependencies') {
+            $this->checkDependencyScripts();
+        }
         if ($comparison === 'invoker') {
             $this->checkInvoker(BN_LOCAL_PACKAGE === 'invoker' ? '/workspace/invoker' : "$render/invoker");
         }
@@ -249,6 +252,62 @@ final class ConsumerTest extends WP_UnitTestCase
             wp_scripts()->get_data('bn-reader', 'data')
         );
         self::assertSame('var bnIndex = {"view":"topic"};', wp_scripts()->get_data('bn-index', 'data'));
+    }
+
+    private function checkDependencyScripts(): void
+    {
+        global $wp_version;
+        $version = InstalledVersions::getPrettyVersion('brightnucleus/dependencies');
+        $legacy = ltrim($version, 'v') === '0.3.5';
+        $modern = version_compare($wp_version, '6.3', '>=');
+        $manager = new DependencyManager(ConfigFactory::createFromArray(['scripts' => [
+            [
+                'handle' => 'bn-footer', 'src' => '/bn-footer.js', 'in_footer' => true,
+                'add_inline' => 'window.bnReady();',
+            ],
+            [
+                'handle' => 'bn-options', 'src' => '/bn-options.js', 'in_footer' => true,
+                'args' => ['in_footer' => false, 'strategy' => 'defer'],
+            ],
+        ]]));
+        $manager->register();
+        $manager->enqueue_handle('bn-footer');
+        $manager->enqueue_handle('bn-options');
+        $scripts = wp_scripts();
+        self::assertSame($modern ? 'defer' : false, $scripts->get_data('bn-options', 'strategy'));
+
+        // Check the emitted tags. A registered footer flag alone cannot prove placement.
+        $handles = ['bn-footer', 'bn-options'];
+        ob_start();
+        try {
+            $scripts->do_items($handles, 0);
+            $head = ob_get_contents();
+            ob_clean();
+            $scripts->do_items($handles, 1);
+            $footer = ob_get_contents();
+        } finally {
+            ob_end_clean();
+        }
+        $lostFooter = $legacy && $modern;
+        self::assertSame($lostFooter ? 1 : 0, substr_count($head, '/bn-footer.js'));
+        self::assertSame($lostFooter ? 0 : 1, substr_count($footer, '/bn-footer.js'));
+        self::assertSame($modern ? 1 : 0, substr_count($head, '/bn-options.js'));
+        self::assertSame($modern ? 0 : 1, substr_count($footer, '/bn-options.js'));
+        self::assertSame($legacy ? 2 : 1, substr_count($head . $footer, 'window.bnReady();'));
+
+        $manual = new DependencyManager(ConfigFactory::createFromArray(['scripts' => [[
+            'handle' => 'bn-editor', 'src' => '/editor.js',
+            'is_needed' => static fn(array $context) => $context['wp_context'] === 'edit.php',
+        ]]]), false);
+        $manual->register();
+        try {
+            $manual->enqueue_handle('bn-editor', 'edit.php');
+        } catch (TypeError $error) {
+            if (!$legacy || !str_contains($error->getMessage(), 'offset of type string')) {
+                throw $error;
+            }
+        }
+        self::assertSame(!$legacy, wp_script_is('bn-editor', 'enqueued'));
     }
 
     private function assertSource(string $class, string $root): void

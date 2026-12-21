@@ -96,6 +96,9 @@ resolution separately because both plugin locks constrain Doctrine.
 Use `--local custom-content=0.3.0` for the [Custom Content rehearsal](../../../docs/custom-content-release.md).
 Check translated post messages and links in both installs. Recheck PHP 8.0
 separately because the lower WordPress pair uses PHP 8.1.
+Use `--local dependencies=0.4.0` to check the emitted script tags, inline
+code and admin hook suffixes. Run the [standalone and consumer checks](../../../docs/dependencies-release.md#recheck)
+separately for missing handles without gettext and Testbed's installer constraints.
 Use the same `--root DIR` as sync. Add `--collection` only
 with that experimental checkout present. Check reflected paths in both
 plugin orders, rendered HTML, one queued script and localization, content registration and any

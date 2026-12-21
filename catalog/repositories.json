@@ -275,9 +275,9 @@
         "id": 51924198,
         "branch": "master",
         "archived": false,
-        "head": "8be33e0778b2c6e9c173440d25e6fc0aaba92e61",
+        "head": "0ef9fde6bfa8dcb2cda01a3298842783fccbc5f1",
         "tag": "v0.3.5",
-        "ahead": 6,
+        "ahead": 7,
         "package": "brightnucleus/dependencies",
         "type": "library",
         "require": {

@@ -37,14 +37,13 @@
     "dependencies": {
         "tag": "v0.3.5",
         "base": "b2ad12e30e01c8359e2f2e5338cfcbbfd1a90892",
-        "head": "8be33e0778b2c6e9c173440d25e6fc0aaba92e61",
+        "head": "0ef9fde6bfa8dcb2cda01a3298842783fccbc5f1",
         "version": "0.4.0",
-        "rationale": "Use a new pre-1.0 minor. The manifest requires PHP >=8.0 and raises the Config, Contracts, Exceptions and Invoker floors. Preserve script footer placement on WordPress 6.3+ and route omitted or null enqueue arguments through the same invocation error as an empty array.",
-        "consumers": "admin-page >=0.3.1, shortcodes >=0.3 and testbed >=0.2 all admit 0.4.0. Older PHP deployments need the 0.3 line. A ^0.3 constraint would exclude 0.4.0.",
-        "evidence": "P4 (#18) passed nine tests on PHP 8.0–8.6. Shortcodes enqueued once in both installs. Eight WordPress cases on 6.0.19 and 7.2 checked registration, metadata, localization, footer placement and manual and automatic enqueue. The WordPress minimum remains unconfirmed.",
+        "rationale": "Use a new pre-1.0 minor for PHP >=8.0 and higher Config, Contracts, Exceptions and Invoker minimums. Preserve namespaced WordPress functions, restore script footer placement on WordPress 6.3+, normalize missing handles and hook suffixes, and avoid duplicate inline code.",
+        "consumers": "Admin Page >=0.3.1, Shortcodes >=0.3 and Testbed >=0.2 admit 0.4.0. Settings uses the manager optionally. Keep ^0.3 and the working lock on older PHP. Upgrade the shared dependencies together. Testbed's original installer and PHPUnit constraints still block installation.",
+        "evidence": "E3 (#4, #18) passed 12 tests and 45 assertions per PHP 8.0–8.6 job. All 59 existing public and protected members matched v0.3.5. Sixteen WordPress cases checked actual script output. Six migrated locks and 12 Settings cases passed. Testbed's runtime code passed with compatible View and Config. The WordPress minimum remains unconfirmed. See docs/dependencies-release.md.",
         "remaining": [
-            "Plan Config 0.5.2 for fresh PHP 8.0 installs and Invoker 0.3.1 for missing-handle errors without gettext. Both candidates passed locally.",
-            "L6 verified that the direct Admin Page callback enqueued once with both dependency sets. Its normal menu hook fails with both. Check Testbed separately before rollout."
+            "Recheck fresh PHP 8.0 installs with published Config 0.5.2 (#16) before removing the v0.5.0 CI pin. Recheck the missing-handle cases without _() with published Invoker 0.3.1 (#15)."
         ]
     },
     "injector": {

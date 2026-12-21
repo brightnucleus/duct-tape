@@ -137,7 +137,11 @@ call removed methods. Two small plugins have independent Composer installs.
   appears once, including a separate object added by WordPress on the same
   handle. On WordPress 6.3 and later, Dependencies v0.3.5 loses the footer
   flag when the parameter name changes. The candidate must preserve it on
-  both core versions.
+  both core versions. The [Dependencies comparison](dependencies-release.md)
+  also prints the head and footer scripts. It checks the explicit loading
+  strategy, counts the inline snippet and passes an admin hook suffix to
+  `enqueue_handle()`. The v0.3.5 control prints the snippet twice and
+  rejects the suffix. The candidate prints it once and queues the editor script.
 - **F5** With `--collection`, a real `WP_Query` over two inserted posts
   returns only the published ID through `PostCollection`. The first read
   hydrates the collection and a second read issues no query. The test reads
@@ -151,7 +155,8 @@ call removed methods. Two small plugins have independent Composer installs.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. Expect 55 assertions per
-case, two more for View, six more for Custom Content or seven more for Invoker.
+case, two more for View, six more for Custom Content or seven more for
+Dependencies or Invoker.
 Collection adds nine assertions. Config has 16 cases and the other two-plugin
 comparisons have eight.
 
