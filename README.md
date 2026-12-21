@@ -414,8 +414,11 @@ The [consumer fixture](tests/fixtures/facade-caller.php) traces a closure
 through both facade versions with zero, four and five arguments. Install
 both libraries in a disposable application. Neither package requires the other.
 
-For [P9](https://github.com/brightnucleus/duct-tape/issues/23), compare the
-published and local packages in Admin Page's dependency graph on PHP 8.5.
+For [P9](https://github.com/brightnucleus/duct-tape/issues/23), start with
+the [Validation checks](docs/validation-release.md#recheck). Hold Keys
+and Values fixed while the [consumer fixture](tests/fixtures/validation.php)
+checks both exception interfaces. Then compare the published and local
+packages in Admin Page's dependency graph on PHP 8.5.
 Use the existing checkouts of the six dependencies below. The Exceptions
 version simulates the current checkout against its published API.
 

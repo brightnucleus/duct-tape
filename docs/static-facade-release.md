@@ -72,7 +72,7 @@ names, types and defaults.
 - **M3 · Exceptions.** Strict Composer validation warns about the existing
   `>=0.2` requirement. Preserve it for compatible locks. On PHP 8.0 and
   8.6, v0.2.0, v0.2.1, v0.2.3–v0.2.5, v0.3.0 and v0.4.0 passed.
-  Pinning [v0.2.2](https://github.com/brightnucleus/exceptions/blob/3b845348bb934599e39bfa8f838185b219ddd5a9/composer.json)
+  Pinning [v0.2.2](https://github.com/brightnucleus/exceptions/blob/6d41bc26c3aff956e46e5ee4fa00d053fe0516f5/composer.json)
   prevented a fresh install with either facade because its development
   branch of `beberlei/assert` was unavailable. Move that pin to a
   resolvable version before testing the upgrade.

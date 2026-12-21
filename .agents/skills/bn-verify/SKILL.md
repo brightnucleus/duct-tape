@@ -136,6 +136,12 @@ at four arguments and numeric string conversion at five. Ignore the
 `call_user_func_array` frame in the application when tracing longer calls.
 Check the locked Exceptions version and the missing-method message.
 
+For [Validation](../../../docs/validation-release.md#recheck), change only
+Validation in the Keys and Values suites and in the application lock.
+Check both exception interfaces with an SPL base class so the parent
+class cannot supply the interface under test. Keep Keys locked until
+the [serialization rollout](../../../docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization).
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,

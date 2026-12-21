@@ -874,9 +874,9 @@
         "id": 96251077,
         "branch": "master",
         "archived": false,
-        "head": "b58a2bd7155d4bd5d2c708cbd2bd627eea2faf36",
+        "head": "13a5097b6d62999ca0fbd6b98d5a4ebb7578a008",
         "tag": "v0.1.0",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/validation",
         "type": "library",
         "require": {
@@ -884,7 +884,7 @@
             "php": ">=8.0"
         },
         "require-dev": {
-            "phpunit/phpunit": "^9.6"
+            "phpunit/phpunit": "^9.6.33"
         },
         "scripts": {
             "test": "phpunit"

@@ -168,14 +168,12 @@
     "validation": {
         "tag": "v0.1.0",
         "base": "5c9be02c942da6c88bbbe30ab314441e535677f2",
-        "head": "b58a2bd7155d4bd5d2c708cbd2bd627eea2faf36",
+        "head": "13a5097b6d62999ca0fbd6b98d5a4ebb7578a008",
         "version": "0.2.0",
-        "rationale": "Use a new minor for PHP >=8.0. The validation and exception interfaces are unchanged. PHPUnit 9.6 now exercises a concrete identifier.",
-        "consumers": "Keys and Values admit 0.2.0. Form requires ^0.1.0 and excludes this minor. Use ^0.1 on PHP 7.4.",
-        "evidence": "P9 (#23). Both tests and six assertions passed on PHP 8.0–8.6, including Exceptions v0.2.0 at the floor. The two public methods match v0.1.0.",
-        "remaining": [
-            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
-        ]
+        "rationale": "Use a breaking minor for PHP >=8.0. Keep both native interfaces unchanged. Clarify the thrown type in PHPDoc, verify inherited exception handling and require PHPUnit ^9.6.33 for development.",
+        "consumers": "Keys and Values allow 0.2.0. Six application upgrades passed with other packages locked. Update only Validation to avoid changing Keys serialization. Keep ^0.1 on PHP 7.4 and with Form, which requires ^0.1.0.",
+        "evidence": "E3 (#4, #23) passed three tests and seven assertions per job in eight local and eight hosted configurations. Both interfaces matched v0.1.0 with seven Exceptions versions. All 32 Keys and Values suite runs passed. GitHub marked the PHPUnit alert fixed. See docs/validation-release.md.",
+        "remaining": []
     },
     "values": {
         "tag": "v0.2.0",
