@@ -148,13 +148,13 @@
     "shortcodes": {
         "tag": "v0.5.0",
         "base": "b0452cd0b39c99aa0dafe0a1814cf29b1ca6cbe7",
-        "head": "0706deb27ae20a42f12ead32b968164a645e6186",
+        "head": "7c0fd7c9dfa5b2faf9b18d8ceae482c906602094",
         "version": "0.5.1",
-        "rationale": "Propose a patch for PHP 8 factories with different parameter names. Preserve working named, variadic and dynamic calls, class and injector mappings, public signatures and the PHP 8.0 minimum.",
-        "consumers": "Testbed >=0.2 admits 0.5.1. Composer blocks its Installers 1.x and PHPUnit 4.8 requirements. The two WordPress fixture plugins exercise the integration independently.",
-        "evidence": "P5 (#19) passed 44 tests in 16 configurations on PHP 8.0–8.6. Both WordPress 6.0.19 and 7.2 passed the package integration suite and both plugin orders, including attribute and content rendering, theme overrides, fallback views and one localized enqueue.",
+        "rationale": "Patch PHP 8 factory argument binding, report invalid factory results and retain numeric zero in templates and script localization. Keep working named and dynamic calls, injector mappings, public signatures and the PHP 8.0 minimum.",
+        "consumers": "Testbed >=0.2 admits 0.5.1. Its runtime code passed with compatible libraries and Shortcake 0.7.4. Composer still blocks its installer 1.x and PHPUnit 4.8 requirements. Update shared locks together and align or isolate all plugin copies of Shortcodes.",
+        "evidence": "E3 (#4, #19) passed 46 tests and 92 assertions per job in 18 local and nine hosted jobs. All 115 public and protected members and do_tag() matched v0.5.0. Six package integration runs, 16 WordPress cases and three joint Testbed runtime lock updates passed. See docs/shortcodes-release.md.",
         "remaining": [
-            "Recheck fresh installs after Config 0.5.2 and View 0.5.2. Config v0.5.1 cannot load on PHP 8.0 and View v0.5.1 allows incompatible Doctrine Collections 3."
+            "Keep both CI constraints until fresh installs pass with published Config 0.5.2 (#16) and View 0.5.2 (#17). Recheck migrated locks too. Updating Shortcodes alone retained the PHP 8.0 Config failure and the View and Doctrine 3 conflict on PHP 8.6."
         ]
     },
     "static-facade": {

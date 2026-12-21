@@ -13,7 +13,7 @@
         "namespace-backtracer": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
         "settings": "bf32207f263da76103889563cbc682f1746bbf45",
-        "shortcodes": "0706deb27ae20a42f12ead32b968164a645e6186",
+        "shortcodes": "7c0fd7c9dfa5b2faf9b18d8ceae482c906602094",
         "view": "13c0659700592ffb7065a72dacc62b6c6d29c383"
     },
     "original": [
@@ -387,7 +387,7 @@
             "updatedAt": "2016-10-10T17:48:09Z",
             "comments": 1,
             "outcome": "defer",
-            "evidence": "P5 verified child theme, parent theme and bundled template precedence in real WordPress 6.0.19 and 7.2. The shared Views fallback also renders a relative view.",
+            "evidence": "WordPress 6.0.19 and 7.2 retained child, parent and bundled template precedence and relative Views fallback. The 0.5.1 candidate also passed zero through Testbed's Gamajo template and script localization callback.",
             "next": "Keep the loader until a replacement passes the same override and context checks."
         },
         {
@@ -396,7 +396,7 @@
             "updatedAt": "2023-08-10T20:01:59Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "Shortcodes v0.5.0 fails on a factory expecting options instead of config. The P5 candidate passes parser, shortcode and UI arguments in constructor order when names differ.",
+            "evidence": "Three factory tests failed on v0.5.0 on PHP 8.0 and 8.6. The 0.5.1 candidate accepts renamed parameters, keeps working named calls and preserves the original argument maps for class names and injectors. A plugin that already loaded the old manager still fails.",
             "next": "Verify the fix in a published patch before proposing closure."
         },
         {
@@ -408,7 +408,7 @@
             "base": "5cd4831efab6000b04d9a0305592de8e54756ad9",
             "reviewComments": 0,
             "outcome": "refresh",
-            "evidence": "The patch conflicts with the current source. Unconditional array_values fixes the parser but breaks working reordered, variadic, mixed and dynamic calls.",
+            "evidence": "The patch still conflicts. Applying array_values unconditionally to the reviewed candidate broke four cases on PHP 8.0 and 8.6, covering reordered, variadic, mixed and dynamic calls. The conditional adaptation passed all nine factory tests.",
             "next": "After publication, verify the adaptation in d222adc credited to @jairoprez and propose closing the superseded patch."
         },
         {

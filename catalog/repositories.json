@@ -768,9 +768,9 @@
         "id": 51926570,
         "branch": "master",
         "archived": false,
-        "head": "0706deb27ae20a42f12ead32b968164a645e6186",
+        "head": "7c0fd7c9dfa5b2faf9b18d8ceae482c906602094",
         "tag": "v0.5.0",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/shortcodes",
         "type": "library",
         "require": {

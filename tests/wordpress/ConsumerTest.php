@@ -72,6 +72,9 @@ final class ConsumerTest extends WP_UnitTestCase
         echo "$firstOutput $secondOutput, one enqueue, $data\n";
 
         $this->checkShortcodeViews();
+        if ($comparison === 'shortcodes') {
+            $this->checkShortcodeContext();
+        }
         $this->checkAssets();
         if ($comparison === 'dependencies') {
             $this->checkDependencyScripts();
@@ -201,6 +204,42 @@ final class ConsumerTest extends WP_UnitTestCase
             remove_filter('stylesheet_directory', $child);
             remove_filter('template_directory', $parent);
         }
+    }
+
+    private function checkShortcodeContext(): void
+    {
+        $assets = new DependencyManager(ConfigFactory::createFromArray(['scripts' => [[
+            'handle' => 'bn-counter',
+            'src' => '/counter.js',
+            'localize' => [
+                'name' => 'bnCounter',
+                'data' => static fn(array $context) => ['label' => $context['label'] ?? 'missing'],
+            ],
+        ]]]), false);
+        $assets->register();
+        $config = ConfigFactory::createFromArray(['bn_counter' => [
+            'view' => WP_PLUGIN_DIR . '/' . BN_RENDER_PLUGIN . '/views/notice.php',
+            'dependencies' => ['bn-counter'],
+            'custom_class' => static function (Config $config, $shortcode_tag, ...$rest) use ($assets) {
+                self::assertSame('bn_counter', $shortcode_tag);
+                self::assertSame(['bn-counter'], $config->getKey('dependencies'));
+                self::assertSame($assets, $rest['dependencies']);
+                return TemplatedShortcode::class;
+            },
+            'atts' => ['label' => ['default' => '3', 'validate' => 'sanitize_text_field']],
+        ]]);
+        $manager = new ShortcodeManager($config, $assets);
+        $manager->register();
+
+        // v0.5.0 filters '0' out of both the template and the localization callback.
+        $version = InstalledVersions::getPrettyVersion('brightnucleus/shortcodes');
+        $first = ltrim($version, 'v') === '0.5.0' ? 'missing' : '0';
+        self::assertFalse(wp_script_is('bn-counter', 'enqueued'));
+        self::assertSame("plugin $first", do_shortcode('[bn_counter label="0"]'));
+        self::assertSame('plugin 7', $manager->do_tag('bn_counter', ['label' => '7']));
+        self::assertSame('plugin 3', do_shortcode('[bn_counter]'));
+        self::assertSame(1, count(array_keys(wp_scripts()->queue, 'bn-counter', true)));
+        self::assertSame('var bnCounter = {"label":"' . $first . '"};', wp_scripts()->get_data('bn-counter', 'data'));
     }
 
     private function checkAssets(): void

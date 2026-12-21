@@ -99,6 +99,10 @@ separately because the lower WordPress pair uses PHP 8.1.
 Use `--local dependencies=0.4.0` to check the emitted script tags, inline
 code and admin hook suffixes. Run the [standalone and consumer checks](../../../docs/dependencies-release.md#recheck)
 separately for missing handles without gettext and Testbed's installer constraints.
+Use `--local shortcodes=0.5.1` for renamed and reordered factories, theme
+overrides and the zero attribute in both the template and localized script.
+Repeat the [Shortcodes checks](../../../docs/shortcodes-release.md#recheck)
+without the CI constraints for Config and Doctrine when reviewing a release.
 Use the same `--root DIR` as sync. Add `--collection` only
 with that experimental checkout present. Check reflected paths in both
 plugin orders, rendered HTML, one queued script and localization, content registration and any

@@ -1,2 +1,2 @@
 <?php
-echo 'plugin ' . esc_html($context->label);
+echo 'plugin ' . esc_html($context->label ?? 'missing');

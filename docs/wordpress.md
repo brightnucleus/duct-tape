@@ -152,11 +152,17 @@ call removed methods. Two small plugins have independent Composer installs.
   Shortcodes v0.5.0 and `$options` on the candidate. A separate
   `TemplatedShortcode` renders its bundled template, then a parent theme
   override, then a child theme override. All three receive the same label.
+- **F7** The [Shortcodes comparison](shortcodes-release.md) uses a factory
+  with reordered parameters and a named variadic argument for the asset
+  manager. It returns a class name. With `label="0"`, v0.5.0 loses the
+  label in both the template and script data. The candidate must retain
+  `"0"`. A direct call with `7` and a third render with the default `3`
+  must leave exactly one queued script with the first localization.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. Expect 55 assertions per
-case, two more for View, six more for Custom Content or seven more for
-Dependencies or Invoker.
+case, two more for View, six more for Custom Content, seven more for
+Dependencies or Invoker, or nine more for Shortcodes.
 Collection adds nine assertions. Config has 16 cases and the other two-plugin
 comparisons have eight.
 
