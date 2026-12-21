@@ -210,17 +210,18 @@ from `model/vnd.mts` to `video/mp2t`. Both former type keys now return the
 fallback. `audio/ogg` gained `opus`. Keep the old installed package, lock
 and known-good map together for older PHP and rollback.
 
-**21 December 2026 · E4.** The [comparison](mime-types-release.md#compatibility)
-found one difference in raw index order. The old generator placed the
-numeric key `123` last on PHP 7.4, 8.0 and 8.1 and first on 8.2–8.6.
-Use string sorting for index keys so the bundled file
-is reproducible. Keep each result list in source order.
+**21 December 2026 · E4 confirmed.** Maintain the offline library and
+adopt shared Testing and Code quality. The [comparison](mime-types-release.md#compatibility)
+confirmed all 1,000 current pairs and the order of every result. The old
+generator placed the numeric key `123` last on PHP 7.4, 8.0 and 8.1 and
+first on 8.2–8.6. Sort index keys as strings for reproducible builds and
+keep each result list in source order.
 
 Review [stable Apache releases](https://httpd.apache.org/download.cgi)
 before each package release and when a mapping change is reported.
-Recheck the file terms, diff both directions including list order and
-document changes to existing answers. Support stays under review until a
-maintainer accepts that commitment.
+Recheck the file terms, compare both indexes including list order and
+document changes to existing answers. Follow the [release checks](mime-types-release.md#recheck)
+and keep publication separate under [D3](#d3--preserve-compatibility-and-release-deliberately).
 
 ## D11 · PHP 5.2 family
 

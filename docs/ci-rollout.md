@@ -8,7 +8,10 @@ and [quality](quality.md) guides cover installation and rollback.
 
 **21 December 2026 · E4.** [Country Codes](country-codes-release.md#verification)
 became the 17th maintained library and the eighth to pin Config in the
-current PHP 8.0 job. The figures below cover the original A3 rollout.
+current PHP 8.0 job. [MIME Types](mime-types-release.md#verification)
+became the 18th. It has no runtime dependency beyond PHP and needs no
+Config pin. All 18 have both workflows active. The figures below cover
+the original A3 rollout.
 
 ## Verification
 

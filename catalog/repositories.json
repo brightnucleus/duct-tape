@@ -583,23 +583,28 @@
         "id": 104864018,
         "branch": "master",
         "archived": false,
-        "head": "f4ff94cdf025125271688b58fb65971e964cbaab",
+        "head": "b4cd544a9887c250addf6451fa8eb81aedad4c62",
         "tag": "v0.2.0",
-        "ahead": 1,
+        "ahead": 2,
         "package": "brightnucleus/mime-types",
         "type": "library",
         "require": {
             "php": ">=8.0"
         },
         "require-dev": {
-            "phpunit/phpunit": "^9.6"
+            "phpunit/phpunit": "^9.6.33"
         },
         "scripts": {
             "test": "phpunit"
         },
         "testFiles": 2,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "namespace-backtracer": {

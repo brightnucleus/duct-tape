@@ -1,10 +1,11 @@
 # Shared PHP and WordPress quality checks
 
 [T2](https://github.com/brightnucleus/duct-tape/issues/12) records the
-isolated pilots and the exact package revisions. All 17 maintained
-libraries run the checks on source and tests. See the [original A3 rollout](ci-rollout.md)
-and [Country Codes adoption](country-codes-release.md#verification)
-for the pinned callers and per-package findings.
+isolated pilots and the exact package revisions. All 18 maintained
+libraries run the checks on source and tests. See the [original A3 rollout](ci-rollout.md),
+[Country Codes](country-codes-release.md#verification) and
+[MIME Types](mime-types-release.md#verification) for the pinned callers
+and per-package findings.
 
 ## Run in a package
 

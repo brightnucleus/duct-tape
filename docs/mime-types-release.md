@@ -1,14 +1,14 @@
 # E4 · MIME Types 0.3.0 review
 
-**21 December 2026 · Support under review.** The offline library passes
-the installation and data checks. Publication stays blocked pending the
-[D10](decisions.md#d10--bundle-a-versioned-apache-mime-map) decision on
-reviewing stable Apache releases before each package release and when
-a mapping change is reported. No tag or release was created.
+**21 December 2026 · Maintained.** Under
+[D10](decisions.md#d10--bundle-a-versioned-apache-mime-map), review
+stable Apache releases before each package release and when a mapping
+change is reported. The 0.3.0 proposal passed its checks. Publication
+requires separate approval. No tag or release was created.
 
 | Published base | Proposed commit on `master` | Changes |
 | --- | --- | --- |
-| [v0.2.0 · 2c34540](https://github.com/brightnucleus/mime-types/tree/2c345401ef3697af19adfcab7c0ac168ce911866) | [0.3.0 · f4ff94c](https://github.com/brightnucleus/mime-types/tree/f4ff94cdf025125271688b58fb65971e964cbaab) | [One direct commit](https://github.com/brightnucleus/mime-types/compare/2c345401ef3697af19adfcab7c0ac168ce911866...f4ff94cdf025125271688b58fb65971e964cbaab) replaces the download plugin with a PHP 8.0+ library and a bundled map. |
+| [v0.2.0 · 2c34540](https://github.com/brightnucleus/mime-types/tree/2c345401ef3697af19adfcab7c0ac168ce911866) | [0.3.0 · b4cd544](https://github.com/brightnucleus/mime-types/tree/b4cd544a9887c250addf6451fa8eb81aedad4c62) | [Two direct commits](https://github.com/brightnucleus/mime-types/compare/2c345401ef3697af19adfcab7c0ac168ce911866...b4cd544a9887c250addf6451fa8eb81aedad4c62) replace the download plugin with a PHP 8.0+ library, bundle the map and adopt shared CI. |
 
 Use a [breaking minor](decisions.md#d3--preserve-compatibility-and-release-deliberately)
 for the PHP floor and removal of `MimeTypesPlugin`. The published tag
@@ -68,7 +68,7 @@ Composer skipped the incompatible old plugin and replaced it with a
 library. Each install and upgrade verified the loaded path, reference,
 both indexes, all lookups, locked reinstall and clean removal. PHP 7.4.33
 rejected the update and retained the working lock, package and map.
-Preserve all three together for rollback. See the [upgrade guide](https://github.com/brightnucleus/mime-types/blob/f4ff94cdf025125271688b58fb65971e964cbaab/README.md#upgrading-from-02x).
+Preserve all three together for rollback. See the [upgrade guide](https://github.com/brightnucleus/mime-types/blob/b4cd544a9887c250addf6451fa8eb81aedad4c62/README.md#upgrading-from-02x).
 
 ## Verification
 
@@ -79,26 +79,39 @@ locked and current jobs and 9.6.33 for lowest. PHP 8.3 coverage reached
 63 of 66 statements. Strict manifest validation, optimized PSR-4 autoloading,
 platform checks, lint and lock audits passed.
 
+| Workflow at [b4cd544](https://github.com/brightnucleus/mime-types/commit/b4cd544a9887c250addf6451fa8eb81aedad4c62) | Push | Manual dispatch | Verified result per run |
+| --- | --- | --- | --- |
+| [Testing](https://github.com/brightnucleus/mime-types/blob/b4cd544a9887c250addf6451fa8eb81aedad4c62/.github/workflows/testing.yml) | [Passed](https://github.com/brightnucleus/mime-types/actions/runs/50826414254) | [Passed](https://github.com/brightnucleus/mime-types/actions/runs/50826453755) | Plan, nine PHP jobs and required gate passed. Each job ran 15 tests and 3,803 assertions with zero skips. |
+| [Code quality](https://github.com/brightnucleus/mime-types/blob/b4cd544a9887c250addf6451fa8eb81aedad4c62/.github/workflows/code-quality.yml) | [Passed](https://github.com/brightnucleus/mime-types/actions/runs/50826414313) | [Passed](https://github.com/brightnucleus/mime-types/actions/runs/50826464551) | Five PHP files, eight matched findings, none new or stale. |
+
+Both read-only Testing runs covered PHP 8.0–8.6, lowest dependencies on
+8.0 and coverage on 8.3. Both uploaded Clover reports matched local
+coverage. The [CI change](https://github.com/brightnucleus/mime-types/compare/f4ff94cdf025125271688b58fb65971e964cbaab...b4cd544a9887c250addf6451fa8eb81aedad4c62)
+preserved the runtime, data and locked dependency versions. The ZIP
+installs and upgrades used the exact pushed commit.
+
 - **F4 · Data controls.** The [independent comparison](../tests/fixtures/mime-lookup.php)
   rejected swapped inputs, a reordered `sub` list and a reader returning
   the list in reverse. Each minor passed the offline consumer, read-only
   lookup and missing or broken map checks. Empty, HTML, valid but
   unreviewed and historical inputs failed safely. A forced staged digest
   mismatch and an unwritable destination also preserved the previous map.
-- **F5 · Shared checks.** No hosted workflows are active. A disposable
-  standalone profile found eight PHPCS style findings, no PHPCompatibility
-  findings and one PHPStan warning about an undefined `$argv` in the
-  builder. A guard restored the usage message when arguments are absent.
-  The trial baseline retained just the eight existing style findings.
-  Both new and stale finding controls failed as expected. The trial
-  used PHPUnit `^9.6.33` without changing any locked version.
+- **F5 · Shared checks.** The standalone profile found eight existing
+  PHPCS style findings and one PHPStan warning about an undefined `$argv`
+  in the builder. The [consumer check](https://github.com/brightnucleus/mime-types/blob/b4cd544a9887c250addf6451fa8eb81aedad4c62/tests/consumer.sh)
+  reproduced the warning and verified that the guard reports usage and
+  preserves the map. The [reviewed baseline](https://github.com/brightnucleus/mime-types/blob/b4cd544a9887c250addf6451fa8eb81aedad4c62/tools/quality-baseline.jsonl)
+  retains only the eight style findings. Both hosted scans matched the
+  local diagnostics. PHPCompatibility and PHPStan found none. New and
+  stale finding controls failed as expected. Development now requires
+  PHPUnit `^9.6.33`.
 
 ## Recheck
 
 Run `bin/duct-tape release-plan mime-types` and
 `bin/duct-tape triage --refresh mime-types` from Duct Tape. Repeat
 the [offline rehearsal](../README.md#rehearse-mime-types). Review
-the latest stable Apache source and its file header, then [rebuild](https://github.com/brightnucleus/mime-types/blob/f4ff94cdf025125271688b58fb65971e964cbaab/README.md#rebuilding-the-map)
+the latest stable Apache source and its file header, then [rebuild](https://github.com/brightnucleus/mime-types/blob/b4cd544a9887c250addf6451fa8eb81aedad4c62/README.md#rebuilding-the-map)
 in a disposable copy. Keep the 2017 input fixed. For any new snapshot,
 review both indexes, new and removed keys and the order of every result
 before updating the digests. Verify the archive contains the reviewed

@@ -3,10 +3,10 @@
 [T1](https://github.com/brightnucleus/duct-tape/issues/11) records the pilot
 runs, including the deliberate failures. The
 [versioned caller target](https://github.com/brightnucleus/.github/blob/0619e55e10e7c547b85cbec0c8e7366996242ea2/.github/workflows/reusable-testing-v2.yml)
-lives alongside the old workflow. All 17 maintained libraries use Testing
-v2. See the [original A3 rollout](ci-rollout.md) and the
-[Country Codes adoption](country-codes-release.md#verification) for the
-pinned revisions, verified runs, test counts and known dependency failures.
+lives alongside the old workflow. All 18 maintained libraries use Testing
+v2. See the [original A3 rollout](ci-rollout.md), [Country Codes](country-codes-release.md#verification)
+and [MIME Types](mime-types-release.md#verification) for the pinned
+revisions, verified runs, test counts and known dependency failures.
 
 ## Caller
 

@@ -84,14 +84,12 @@
     "mime-types": {
         "tag": "v0.2.0",
         "base": "2c345401ef3697af19adfcab7c0ac168ce911866",
-        "head": "f4ff94cdf025125271688b58fb65971e964cbaab",
+        "head": "b4cd544a9887c250addf6451fa8eb81aedad4c62",
         "version": "0.3.0",
         "rationale": "Use a breaking minor for PHP >=8.0 and removal of MimeTypesPlugin. Bundle the Apache 2.4.72 map. Keep both lookup directions, result order and the suffix-free path. See D10.",
         "consumers": "No catalog consumers. Preserve the previous lock, installed package and map for rollback and older PHP. Check stored js, mts and audio/ogg mappings. The raw extension index now puts key 123 first even on PHP 8.0 and 8.1. Lookup result order is unchanged.",
-        "evidence": "E4 (#5, #26) passed 15 tests and 3,803 assertions in 22 local PHP 8.0–8.6 jobs. All 1,000 current pairs matched v0.2.0 in both directions. Two offline GitHub ZIP installs, four upgrades and failure controls passed. PHP 7.4 retained the old lock and map. See docs/mime-types-release.md.",
-        "remaining": [
-            "Keep support under review until a maintainer accepts the Apache review schedule. Recheck the source terms, both indexes and the archive before release."
-        ]
+        "evidence": "E4 (#5, #26) confirmed maintenance under D10. All 22 local jobs and nine jobs on each hosted trigger passed 15 tests and 3,803 assertions each. Both quality runs matched eight reviewed findings. Apache 2.4.72 and both packaged indexes passed review. All 1,000 current pairs matched v0.2.0. Two offline ZIP installs and four upgrades passed. PHP 7.4 retained the old lock and map. See docs/mime-types-release.md.",
+        "remaining": []
     },
     "namespace-backtracer": {
         "tag": "v0.1.1",
