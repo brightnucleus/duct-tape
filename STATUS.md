@@ -2,38 +2,39 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E4 · Country Codes](https://github.com/brightnucleus/duct-tape/issues/5) is awaiting a maintenance decision.**
-The [0.4.0 review](docs/country-codes-release.md) confirms all 249 CLDR
-outputs and all 254 historical names. The new offline test catches
-reassigned aliases. There are no runtime or data changes in this review.
-[Country Codes aafa7fc](https://github.com/brightnucleus/country-codes/commit/aafa7fc4e823149578ebacb5c939f7306939cf6e)
-is on `master` and [Duct Tape 4e03c18](https://github.com/brightnucleus/duct-tape/commit/4e03c189b8ffb0d81435a042c8d6fdf205beabad)
-is on `main`. Both checkouts are clean. No tags or releases were created.
+**[E4 · Country Codes](https://github.com/brightnucleus/duct-tape/issues/5) is maintained.**
+Under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs),
+review stable CLDR releases twice a year and before every package release.
+[Country Codes 45458f6](https://github.com/brightnucleus/country-codes/commit/45458f6f7835eb4506041b794f7c9a9123c2d4f2)
+on `master` adds shared CI without changing the map or runtime.
+[Duct Tape daca123](https://github.com/brightnucleus/duct-tape/commit/daca1231e2a1840a46d048f7723231f14eae990a)
+on `main` records the decision and checks. Both checkouts are clean.
+The [0.4.0 proposal](docs/country-codes-release.md) stays blocked.
+No tags or releases were created.
 
 ## Resume work
 
-- **E4 · Next step.** Resolve B7 with the maintainer. The proposed
-  schedule covers stable CLDR releases twice a year and before package
-  releases. Keep Country Codes under review until confirmed. If adopted,
-  add shared Testing and Code quality with the reviewed findings under
-  [D14](docs/decisions.md#d14--block-new-quality-findings-per-package).
-  Then address [MIME Types](https://github.com/brightnucleus/duct-tape/issues/26)
-  under B8. GeoLite2 Country already has a separate [decision](docs/decisions.md#d9--separate-geolite-updates-from-composer).
-- **E4 · Country Codes verification.** All nine local jobs passed
-  14 tests and 1,695 assertions each. The PHP 8.0 current job used
-  Config v0.5.0. The package has no hosted workflows. Both notices
-  matched in the GitHub ZIP. All four joint upgrades passed with simulated
-  Config 0.5.2. The [live preview](README.md#plan-independent-releases)
-  matched Config and Country Codes to the proposed revisions and published
-  bases. All 12 [L1 dispositions](https://github.com/brightnucleus/duct-tape/issues/24)
+- **E4 · Next step.** [MIME Types](https://github.com/brightnucleus/duct-tape/issues/26)
+  is the remaining support decision. Start with
+  `bin/duct-tape release-plan mime-types` and B8. Confirm the Apache
+  review schedule or choose another support path. GeoLite2 Country
+  already has a separate [decision](docs/decisions.md#d9--separate-geolite-updates-from-composer).
+- **E4 · Country Codes verification.** All nine jobs passed locally,
+  on push and on manual dispatch with 14 tests and 1,695 assertions
+  each. Both [quality runs](docs/country-codes-release.md#verification)
+  matched the 18 reviewed findings. All 17 maintained libraries have
+  both workflows active. The GitHub ZIP preserved the map and notices.
+  All 249 CLDR outputs and 254 historical names passed with published
+  and simulated Config. Four joint upgrades passed with simulated 0.5.2.
+  All 12 [L1 dispositions](https://github.com/brightnucleus/duct-tape/issues/24)
   remain current. Duct Tape passed 199 checks, four refresh checks and
-  all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50815434822).
-  Actionlint passed the Duct Tape and shared v2 workflows.
+  all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50820278166).
+  Actionlint passed the Duct Tape, Country Codes and shared v2 workflows.
 - **E3 · Next step.** The 15 package reviews through [P9](https://github.com/brightnucleus/duct-tape/issues/23)
   are complete. E3 stays open for fresh installs and consumer upgrades
   with published dependencies. Start with `bin/duct-tape release-plan config invoker view`.
   If separately approved and published, [recheck Config 0.5.2](docs/config-release.md#recheck)
-  first on PHP 8.0. Keep the seven CI pins until unrestricted installs pass.
+  first on PHP 8.0. Keep the eight CI pins until unrestricted installs pass.
   The live preview matched all 17 [proposals](catalog/releases.json) to
   their branch heads and all 17 published bases to Packagist. Config,
   Invoker, Namespace Backtracer, Static Facade, Validation and View have
@@ -153,7 +154,7 @@ is on `main`. Both checkouts are clean. No tags or releases were created.
 | Work | Next step |
 | --- | --- |
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Package reviews complete. Recheck fresh and migrated installs starting with published Config 0.5.2 after separate approval. See B1–B6. |
-| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Decide support for [Country Codes](docs/country-codes-release.md) and MIME Types. See B7–B8. |
+| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | Country Codes maintenance is confirmed. Decide support for MIME Types under B8. See B7 before any Country Codes release. |
 
 ## Release blockers
 
@@ -161,13 +162,13 @@ Review the [pinned proposals and remaining checks](catalog/releases.json)
 and [rerun the live preview](README.md#plan-independent-releases). Tags and
 releases require explicit approval.
 
-- **B1 · PHP 8.0.** Keep the seven Config v0.5.0 CI pins until unrestricted installs pass with published 0.5.2. Replace all plugin copies of v0.5.1 because the first one loaded can stop the request. Check custom overrides from v0.5.0 for the return types required by v0.5.1. A Config-only update fixed the disposable Settings development lock. Refresh it after publication and [update consumer locks together](docs/settings-release.md#existing-locks). Recheck rejected menus outside WordPress without `_()` with published Invoker 0.3.1. Service Locator's lock separately requires PHP 8.4.1+.
+- **B1 · PHP 8.0.** Keep the eight Config v0.5.0 CI pins until unrestricted installs pass with published 0.5.2. Replace all plugin copies of v0.5.1 because the first one loaded can stop the request. Check custom overrides from v0.5.0 for the return types required by v0.5.1. A Config-only update fixed the disposable Settings development lock. Refresh it after publication and [update consumer locks together](docs/settings-release.md#existing-locks). Recheck rejected menus outside WordPress without `_()` with published Invoker 0.3.1. Service Locator's lock separately requires PHP 8.4.1+.
 - **B2 · WordPress consumers.** Keep Shortcodes' Config and Doctrine CI constraints until fresh installs pass with published Config and View 0.5.2. A Shortcodes-only update retained broken Config on PHP 8.0 and View v0.5.1 with Doctrine 3.1.1 on 8.6. Update the shared packages together. [Align or isolate bundled copies](docs/shortcodes-release.md#wordpress-and-testbed). A plugin supplying the old manager can still reject renamed factory parameters. A separate plugin supplying Doctrine 3.1.1 still broke one order with the View candidate. See [View #4](https://github.com/brightnucleus/view/issues/4).
 - **B3 · Package requirements.** Recheck Dependencies with published Config 0.5.2 and Invoker 0.3.1. Without `_()`, Invoker v0.3.0 failed all six enqueue error tests. Keep the WordPress minimum unconfirmed. The Admin Page callback enqueued once when called directly, but the menu hook still fails. Testbed's runtime code passed with compatible Config and View. Composer still blocks its installer 1.x and PHPUnit 4.8. Its `^0.1.1` excludes both Custom Content versions. For 0.3.0, update Custom Content and Config together.
 - **B4 · Injector and Service Locator.** Updating either package alone retained broken Config v0.5.1 on PHP 8.0. [Update all three together](docs/service-locator-release.md#application-upgrades) and keep [Laminas Code at 4.x](docs/injector-release.md#consumers-and-locks). GitHub marked all eight [development lock alerts](docs/service-locator-release.md#development-lock-and-alerts) fixed. Recheck fresh and migrated installs with published Config 0.5.2 and Injector 0.6.0, then refresh Service Locator's lock on PHP 8.4.1+. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8 resolved.** GitHub marked all five Namespace Backtracer and six Static Facade development lock alerts fixed. Both lock audits passed. [Avoid pinning Exceptions v0.2.2](docs/static-facade-release.md#consumer-upgrades) because its Assert branch is unavailable. The [nested-call request](https://github.com/brightnucleus/namespace-backtracer/issues/1) remains open for separate action.
 - **B6 · P9.** GitHub marked all four PHPUnit alerts fixed. Keep Keys locked to `^0.1` until all readers are ready under [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization). Options Store can pull in Keys 0.2.0 transitively. [Check custom serialization hooks](docs/keys-release.md#native-records) and cold UUID loading. Ramsey 3.9.7 raises a deprecation on PHP 8.4+. Keep Values and Options Store experimental pending a confirmed caller and maintenance decision. If retained, recheck with published Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0. Published Values triggers four strict errors on PHP 8.1+. [Align or isolate plugin copies](docs/options-store-release.md#wordpress-and-plugin-order) and inspect historical writes under both prefixes. An old repository or option trait can redirect writes even with the new package installed. See [L6](docs/unfinished-packages.md) for the separate Form and Admin Page blockers.
-- **B7 · L1.** Confirm the CLDR review schedule and keep both notices under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). After Config 0.5.2 is published, [recheck unrestricted installs and joint upgrades](docs/country-codes-release.md#recheck) with Config and Exceptions. A Country Codes-only update retained broken Config v0.5.1 on PHP 8.0. Config v0.3.1 through v0.5.0 triggered deprecations in strict PHP 8.6 tests. Preserve the old working package, lock and map for rollback.
+- **B7 · L1.** Before release, review stable CLDR and keep both notices under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). After Config 0.5.2 is published, [recheck unrestricted installs and joint upgrades](docs/country-codes-release.md#recheck) with Config and Exceptions. A Country Codes-only update retained broken Config v0.5.1 on PHP 8.0. Config v0.3.1 through v0.5.0 triggered deprecations in strict PHP 8.6 tests. Preserve the old working package, lock and map for rollback.
 - **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
 
 ## Completed work
@@ -205,7 +206,7 @@ Proposed outcomes still need separate upstream action.
 | [L4 · #27](https://github.com/brightnucleus/duct-tape/issues/27) | [Duct Tape b9ef47a](https://github.com/brightnucleus/duct-tape/commit/b9ef47a4d62908ff3eb0fef5ad1c63c07fa545cb) records [D11](docs/decisions.md#d11--php-52-family) and the [migration guide](docs/php-52.md). Freeze Config-52 and PHP Releases at v0.1.0 and PHPFeature at v0.2.7. PHP 5.2.17 rejected runtime files in all 11 tags. The offline replay passed on PHP 8.0–8.6 and all 180 Duct Tape checks passed. Package repositories and registry listings are unchanged. Keep six upstream issue actions separate. |
 | [L5 · #28](https://github.com/brightnucleus/duct-tape/issues/28) | [Duct Tape 9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b) records [D12](docs/decisions.md#d12--freeze-jasper-client). Freeze Jasper Client at v0.1.3 and [migrate callers](docs/jasper-client.md) to operator-approved APIs. None of ten HTTPS WSDLs binds `GetLineInformation`. Four operations and one fault replayed offline on PHP 7.4.33. All 180 Duct Tape checks passed. The package and registry are unchanged. |
 | [L6 · #29](https://github.com/brightnucleus/duct-tape/issues/29) | [Duct Tape 2e8336c](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df) records [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental), which keeps Admin Page, Form and Chainmail experimental. The [assessment](docs/unfinished-packages.md) records dependency combinations, WordPress plugin order, offline rendering, optional migrations and repairs conditional on a confirmed caller. |
-| [A3 · #30](https://github.com/brightnucleus/duct-tape/issues/30) | [E2](https://github.com/brightnucleus/duct-tape/issues/3) workflows are active in all 16 maintained libraries. The [rollout record](docs/ci-rollout.md) links the 64 verified library runs and both generator runs at the updated catalog revision. |
+| [A3 · #30](https://github.com/brightnucleus/duct-tape/issues/30) | [E2](https://github.com/brightnucleus/duct-tape/issues/3) workflows were activated in the 16 libraries maintained at A3. The [rollout record](docs/ci-rollout.md) links the 64 verified library runs and both generator runs at the updated catalog revision. |
 
 ### W5 verification
 
