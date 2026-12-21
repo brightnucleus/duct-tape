@@ -154,6 +154,14 @@ context with the [string fixture](../../../tests/fixtures/values.php).
 Test malformed UTF-8 with mbstring and the iconv fallback. Form pins
 `^0.2.0`. Keep any change to that constraint in a disposable copy.
 
+For [Options Store](../../../docs/options-store-release.md#recheck), keep
+Keys at v0.1.2. Compare Config and Values separately. Give two live stores
+the same key and different prefixes. Check a retained option, a fresh lookup
+and a failed write followed by a retry before clearing the identity map.
+Then flush WordPress caches, reopen the store and compare integer types
+with the database strings. Check which repository and option trait each
+plugin order loads.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,

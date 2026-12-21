@@ -423,8 +423,9 @@ checks shared references when reading and rewriting v0.1.2 data.
 Run the [Values checks](docs/values-release.md#recheck) with Keys locked.
 The [string fixture](tests/fixtures/values.php) compares output before
 and after storage and exercises Form's two text controls when installed.
-Then compare the published and local packages in Admin Page's dependency
-graph on PHP 8.5.
+Run the [Options Store checks](docs/options-store-release.md#recheck)
+with Keys v0.1.2 before simulating the full set in Admin Page's
+dependency graph on PHP 8.5.
 Use the existing checkouts of the six dependencies below. The Exceptions
 version simulates the current checkout against its published API.
 
@@ -441,13 +442,14 @@ bin/duct-tape verify admin-page --fresh \
 ```
 
 The [storage fixture](tests/fixtures/options-store.php) uses in-memory
-WordPress stubs. It reads a v0.1.2 key, saves a label and an integer,
-clears the identity map and checks the escaped output. Expect v0.1.12
-of Options Store to reject its own stored `"42"`. The candidate must
-return the integer `42` and preserve the stored string. Check both output
-lines and the six class paths in each install. See [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization)
-before updating Keys on a shared store. Real WordPress results and the
-separate Form constraint check are in [P9](https://github.com/brightnucleus/duct-tape/issues/23).
+WordPress stubs. With two live stores, v0.1.12 writes through the wrong
+prefix. It also rejects its own stored `"42"` after reopening the store.
+The candidate must keep both writes in the first store, read the old Key,
+escape the label and restore integer `42` without changing the saved string.
+Check both messages and the six class paths in each install. See
+[D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization)
+before updating Keys on a shared store. Check [real WordPress and plugin
+order](docs/options-store-release.md#wordpress-and-plugin-order) separately.
 
 ### Rehearse Country Codes
 

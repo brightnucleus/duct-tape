@@ -106,15 +106,15 @@
     "options-store": {
         "tag": "v0.1.12",
         "base": "9a9ef2a160bbacd69fe3e9db0be8ed89e6905ef1",
-        "head": "0840b0dfba04980a479031bd52ebc25aa0a5a96e",
+        "head": "d76d429adec123631b45237b89c302f03c8e06d6",
         "version": "0.2.0",
-        "rationale": "Propose an experimental minor for PHP >=8.0. Restore canonical integer strings on read. Preserve the stored representation and public setter validation. Report failed assignments through the existing exception contract.",
-        "consumers": "Admin Page >=0.1.6 permits this version. Form requires ^0.1.0 and excludes it. Keep ^0.1 on PHP 7.4. Coordinate Keys readers even for a transitive update.",
-        "evidence": "P9 (#23). All 34 tests and 110 assertions passed with the local dependency set on PHP 8.0–8.6. All 108 public and protected members matched v0.1.12. WordPress 6.0.19 and 7.2 restored the integer after flushing the cache. Released Options Store rejected the saved value.",
+        "rationale": "Propose a breaking minor for PHP >=8.0. Restore canonical stored integers without rewriting them. Report invalid assignments through FailedToValidate. Keep same-key writes and retries in the original repository. Reacquire options after a purge.",
+        "consumers": "Admin Page >=0.1.6 admits 0.2.0. Keep ^0.1 with Form and on PHP 7.4. Hold Keys at ^0.1 until D7. Align or isolate all plugin copies and inspect previously shared option names for writes to the wrong prefix.",
+        "evidence": "E3 (#4, #23) passed 40 tests and 136 assertions per job on PHP 8.0–8.6 with simulated dependencies. All 27 existing types retained their public and protected signatures. Eight WordPress runs compared v0.1.12 and the proposal. Eight joint application updates passed. GitHub marked the PHPUnit alert fixed. See docs/options-store-release.md.",
         "remaining": [
-            "Confirm whether to maintain Options Store. D13 keeps Admin Page and Form experimental. Their callback and validation failures persisted with both dependency sets. See docs/unfinished-packages.md.",
-            "Recheck without pins or paths after Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 raises strict deprecations on newer PHP.",
-            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
+            "Keep Options Store experimental under D5 pending a confirmed caller and maintenance decision. D13 keeps Admin Page and Form experimental. See docs/unfinished-packages.md.",
+            "Recheck fresh and migrated installs with published Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0. Values v0.2.0 raises four strict errors on PHP 8.1+. Check the older Config and Exceptions locks on PHP 8.6.",
+            "Verify the caller's plugin load orders. A copy of the old repository or option trait can still redirect a save to a different prefix."
         ]
     },
     "service-locator": {
