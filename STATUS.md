@@ -2,16 +2,33 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E3 · Options Store](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
-The [0.2.0 proposal](docs/options-store-release.md) keeps same-key writes
-in their original repository and restores stored integers without rewriting
-them. Keep `^0.1` on PHP 7.4 and with Form. Options Store remains experimental.
-[Options Store d76d429](https://github.com/brightnucleus/options-store/commit/d76d429adec123631b45237b89c302f03c8e06d6)
-is on `master` and [Duct Tape 60a5d4c](https://github.com/brightnucleus/duct-tape/commit/60a5d4c69982cd057bac2bcde6c75fc7c85da7b0)
+**[E4 · Country Codes](https://github.com/brightnucleus/duct-tape/issues/5) is awaiting a maintenance decision.**
+The [0.4.0 review](docs/country-codes-release.md) confirms all 249 CLDR
+outputs and all 254 historical names. The new offline test catches
+reassigned aliases. There are no runtime or data changes in this review.
+[Country Codes aafa7fc](https://github.com/brightnucleus/country-codes/commit/aafa7fc4e823149578ebacb5c939f7306939cf6e)
+is on `master` and [Duct Tape 4e03c18](https://github.com/brightnucleus/duct-tape/commit/4e03c189b8ffb0d81435a042c8d6fdf205beabad)
 is on `main`. Both checkouts are clean. No tags or releases were created.
 
 ## Resume work
 
+- **E4 · Next step.** Resolve B7 with the maintainer. The proposed
+  schedule covers stable CLDR releases twice a year and before package
+  releases. Keep Country Codes under review until confirmed. If adopted,
+  add shared Testing and Code quality with the reviewed findings under
+  [D14](docs/decisions.md#d14--block-new-quality-findings-per-package).
+  Then address [MIME Types](https://github.com/brightnucleus/duct-tape/issues/26)
+  under B8. GeoLite2 Country already has a separate [decision](docs/decisions.md#d9--separate-geolite-updates-from-composer).
+- **E4 · Country Codes verification.** All nine local jobs passed
+  14 tests and 1,695 assertions each. The PHP 8.0 current job used
+  Config v0.5.0. The package has no hosted workflows. Both notices
+  matched in the GitHub ZIP. All four joint upgrades passed with simulated
+  Config 0.5.2. The [live preview](README.md#plan-independent-releases)
+  matched Config and Country Codes to the proposed revisions and published
+  bases. All 12 [L1 dispositions](https://github.com/brightnucleus/duct-tape/issues/24)
+  remain current. Duct Tape passed 199 checks, four refresh checks and
+  all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50815434822).
+  Actionlint passed the Duct Tape and shared v2 workflows.
 - **E3 · Next step.** The 15 package reviews through [P9](https://github.com/brightnucleus/duct-tape/issues/23)
   are complete. E3 stays open for fresh installs and consumer upgrades
   with published dependencies. Start with `bin/duct-tape release-plan config invoker view`.
@@ -136,7 +153,7 @@ is on `main`. Both checkouts are clean. No tags or releases were created.
 | Work | Next step |
 | --- | --- |
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Package reviews complete. Recheck fresh and migrated installs starting with published Config 0.5.2 after separate approval. See B1–B6. |
-| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
+| [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Decide support for [Country Codes](docs/country-codes-release.md) and MIME Types. See B7–B8. |
 
 ## Release blockers
 
@@ -150,7 +167,7 @@ releases require explicit approval.
 - **B4 · Injector and Service Locator.** Updating either package alone retained broken Config v0.5.1 on PHP 8.0. [Update all three together](docs/service-locator-release.md#application-upgrades) and keep [Laminas Code at 4.x](docs/injector-release.md#consumers-and-locks). GitHub marked all eight [development lock alerts](docs/service-locator-release.md#development-lock-and-alerts) fixed. Recheck fresh and migrated installs with published Config 0.5.2 and Injector 0.6.0, then refresh Service Locator's lock on PHP 8.4.1+. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8 resolved.** GitHub marked all five Namespace Backtracer and six Static Facade development lock alerts fixed. Both lock audits passed. [Avoid pinning Exceptions v0.2.2](docs/static-facade-release.md#consumer-upgrades) because its Assert branch is unavailable. The [nested-call request](https://github.com/brightnucleus/namespace-backtracer/issues/1) remains open for separate action.
 - **B6 · P9.** GitHub marked all four PHPUnit alerts fixed. Keep Keys locked to `^0.1` until all readers are ready under [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization). Options Store can pull in Keys 0.2.0 transitively. [Check custom serialization hooks](docs/keys-release.md#native-records) and cold UUID loading. Ramsey 3.9.7 raises a deprecation on PHP 8.4+. Keep Values and Options Store experimental pending a confirmed caller and maintenance decision. If retained, recheck with published Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0. Published Values triggers four strict errors on PHP 8.1+. [Align or isolate plugin copies](docs/options-store-release.md#wordpress-and-plugin-order) and inspect historical writes under both prefixes. An old repository or option trait can redirect writes even with the new package installed. See [L6](docs/unfinished-packages.md) for the separate Form and Admin Page blockers.
-- **B7 · L1.** Confirm the CLDR review schedule and keep the Unicode and MaxMind notices in the archive. D8 records the distribution decision for the historical CSV. The published Config v0.5.1 fails on PHP 8.0. Recheck a fresh install after Config 0.5.2. The extra PHP 8.6 lowest-dependency run exposed four Config v0.3.1 deprecations. Review that path separately. Keep Country Codes under review.
+- **B7 · L1.** Confirm the CLDR review schedule and keep both notices under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). After Config 0.5.2 is published, [recheck unrestricted installs and joint upgrades](docs/country-codes-release.md#recheck) with Config and Exceptions. A Country Codes-only update retained broken Config v0.5.1 on PHP 8.0. Config v0.3.1 through v0.5.0 triggered deprecations in strict PHP 8.6 tests. Preserve the old working package, lock and map for rollback.
 - **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
 
 ## Completed work
