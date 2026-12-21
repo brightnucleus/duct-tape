@@ -62,6 +62,15 @@ PHP 8.1. The generated library's runtime constraint determines its test
 tools. Run the shared quality tools separately so their PHP requirements
 do not raise the library's minimum.
 
+**21 December 2026 · W5.** Creation runs lint and PHPUnit on the selected
+CLI. Generated libraries run the full profile separately on PHP 8.6 so
+Composer can install even the highest supported minimum. Keep both
+dependency jobs for an 8.6 minimum. Omit only the optional coverage job
+there until stable Xdebug supports that PHP version. The maintainer
+approved a public `brightnucleus/example-library` to verify the generated
+workflows and live inventory discovery. Publication of a package version
+remains separate under [D3](#d3--preserve-compatibility-and-release-deliberately).
+
 ## D5 · Review maintenance status before scheduling releases
 
 **18 December 2026** · [Support categories](../README.md#support-policy) · [E4](https://github.com/brightnucleus/duct-tape/issues/5)

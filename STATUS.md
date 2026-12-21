@@ -1,35 +1,43 @@
 # Bright Nucleus project status
 
-Last checked **20 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
+Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[A3 · Shared tests and quality checks](https://github.com/brightnucleus/duct-tape/issues/30)
-is complete.** All 16 maintained libraries now run both workflows on
-their default branches. Duct Tape checks the generator separately.
-[Package revisions and GitHub runs](docs/ci-rollout.md) cover Config on
-`main` and the other 15 libraries on `master`. Shared Testing landed on
-`.github/main` at `d499873`. Duct Tape `main` contains the quality bundle
-`77a7890`, generator workflow `415e975` and [catalog refresh 3ff1d4f](https://github.com/brightnucleus/duct-tape/commit/3ff1d4fbf59510524f534ce4d9c6d88c1f86d5e7).
-All package edits are pushed. Runtime requirements, tags and releases
-are unchanged.
+**[W5 · Package generator](https://github.com/brightnucleus/duct-tape/issues/10)
+has one check left.** The templates are on `boilerplate/master` and the
+[generator rehearsal](README.md#check-the-package-generator) passed locally
+and on GitHub. The maintainer approved creating the public
+`brightnucleus/example-library`. GitHub denied repository creation to
+the integration (HTTP 403). The example is committed locally. No tags
+or releases were created.
 
-## Resume after A3
+## Resume W5
 
-- **A3.1 · Pilot.** [Exceptions #3](https://github.com/brightnucleus/exceptions/pull/3)
-  passed all 12 checks before merging as `3361cb0`.
-- **A3.2 · Tests.** All 142 library matrix jobs passed
-  locally, on push and on manual dispatch. Each set ran 4,044 tests with
-  10,738 assertions and no skips. All 20 generator checks passed on each
-  PHP minor from 8.1 through 8.6. All 190 Duct Tape checks passed and
-  actionlint accepted 35 workflows.
-- **A3.3 · Quality.** [D14](docs/decisions.md#d14--block-new-quality-findings-per-package)
-  keeps 1,983 findings in 13 libraries and 62 in the generator visible.
-  All matched the original revisions and the hosted results. Three
-  libraries are clean. [Review baseline changes](docs/quality.md#review-existing-findings)
-  alongside the source. New or stale entries fail the check.
-- **A3.4 · Triggers.** Eight inactive Testing workflows were re-enabled.
-  Dependencies needed two empty verification commits. GitHub still showed
-  [five superseded dispatches](docs/ci-rollout.md#trigger-recovery) as queued
-  without jobs and rejected cancellation. All replacements passed.
+- **W5.1 · Pushed.** [Shared quality 68db2ae](https://github.com/brightnucleus/.github/commit/68db2ae74ed4cf364198638f23ee7c8cf5f6073c)
+  on `.github/main` lets generated libraries select PHP 8.6. Existing
+  callers retain 8.5. [Boilerplate cbed1e4](https://github.com/brightnucleus/boilerplate/commit/cbed1e44f1a15262cd1d02144a70d99fb3414b1e)
+  includes the templates from [399f17b](https://github.com/brightnucleus/boilerplate/commit/399f17be4748c5da54f22f9ab94d1f9722d228f6).
+  [Duct Tape 6ace3f0](https://github.com/brightnucleus/duct-tape/commit/6ace3f0d9f85daa4f438f1af195e962b316f0b96)
+  on `main` pins both revisions. Packagist still points to v0.1.7.
+- **W5.2 · Verified.** [Push](https://github.com/brightnucleus/duct-tape/actions/runs/50721744747)
+  and [manual dispatch](https://github.com/brightnucleus/duct-tape/actions/runs/50721744337)
+  passed on PHP 8.1–8.6. The generator retained all 62 reviewed findings.
+  All six choices of library minimum passed the shared quality checks
+  without a baseline. All 32 local matrix jobs passed, including five
+  coverage jobs. Xdebug 3.5 excludes PHP 8.6. See [D4](docs/decisions.md#d4--default-new-libraries-to-php-83).
+  Duct Tape passed 198 checks and actionlint accepted 37 workflows.
+- **W5.3 · Local only.** `../example-library` has a clean `main` at
+  `164c00a889abcc55a46224b7de67278dfcc9d019` with no remote. All 14 files
+  came from `399f17b` using Example Library, `example-library`, the PHP 8.3
+  default and the generator's public author defaults. A fresh PHP 8.3
+  install without development packages loaded the example.
+- **W5.4 · Next.** Check GitHub for the approved repository before
+  retrying creation. Verify its identity and existing refs, then push
+  the example to `main` without replacing any work. Verify Testing and
+  Code quality on push and dispatch. Run `bin/duct-tape inventory --refresh`
+  and confirm the commit, both active workflows, one test file, PHP 8.3
+  and Config dependency. The last live refresh still had 33 repositories.
+  Update [W5](https://github.com/brightnucleus/duct-tape/issues/10) and
+  [E1](https://github.com/brightnucleus/duct-tape/issues/2) after discovery.
 - **E3 · Release review.** Start with Config under [#4](https://github.com/brightnucleus/duct-tape/issues/4).
   Of 17 [proposals](catalog/releases.json), Config 0.5.2, Invoker 0.3.1 and
   View 0.5.2 have no listed blockers. Fourteen remain blocked. Contracts,
@@ -43,7 +51,6 @@ are unchanged.
 | Work | Next step |
 | --- | --- |
 | [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Recheck clean installs after the shared fixes and address the missing Custom Content PHP requirement. Keep publication separate from verification. |
-| [E1 · #2](https://github.com/brightnucleus/duct-tape/issues/2) / [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | A3 checks the [generator](https://github.com/brightnucleus/boilerplate/commit/485219d0e00b237a32ed1b4e0c3a03400626bd66) itself. Add the shared profile, EditorConfig, launcher and pinned callers to generated libraries under W5. Confirm live discovery with the first published project. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
