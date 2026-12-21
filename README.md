@@ -408,10 +408,11 @@ to verify lazy initialization and generated `mixed` signatures with the
 consumer's locked dependencies.
 
 For [P8](https://github.com/brightnucleus/duct-tape/issues/22), run the
-[Namespace Backtracer checks](docs/namespace-backtracer-release.md#recheck).
+[Namespace Backtracer checks](docs/namespace-backtracer-release.md#recheck)
+and [Static Facade upgrade](docs/static-facade-release.md#recheck).
 The [consumer fixture](tests/fixtures/facade-caller.php) traces a closure
-through Static Facade. Install both libraries in a disposable application.
-Neither package requires the other.
+through both facade versions with zero, four and five arguments. Install
+both libraries in a disposable application. Neither package requires the other.
 
 For [P9](https://github.com/brightnucleus/duct-tape/issues/23), compare the
 published and local packages in Admin Page's dependency graph on PHP 8.5.

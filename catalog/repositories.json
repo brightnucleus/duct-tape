@@ -820,9 +820,9 @@
         "id": 71889104,
         "branch": "master",
         "archived": false,
-        "head": "33ee1af3d34003acd6f8e3e0291ed0daca76f20a",
+        "head": "b1371536c726ba54ec51d0f883e15b5b6d411e33",
         "tag": "v0.1.1",
-        "ahead": 4,
+        "ahead": 5,
         "package": "brightnucleus/static-facade",
         "type": "library",
         "require": {

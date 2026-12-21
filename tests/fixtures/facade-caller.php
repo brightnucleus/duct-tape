@@ -15,9 +15,15 @@ final class Probe extends NamespaceBacktracerClass
         return [NamespaceBacktracerClass::class, StaticFacade::class];
     }
 
-    public function inspect(): array
+    protected function getIgnoredFunctions(): array
     {
-        return [$this->getCaller(), $this->getCallingNamespace()];
+        // Both facade versions use this callback for five or more arguments.
+        return array_merge(parent::getIgnoredFunctions(), ['call_user_func_array']);
+    }
+
+    public function inspect(int ...$values): array
+    {
+        return [$this->getCaller(), $this->getCallingNamespace(), $values];
     }
 }
 
@@ -35,16 +41,22 @@ use Application\Tracing\Trace;
 
 function reportCallback(): \Closure
 {
-    return static fn(): array => Trace::inspect();
+    return static fn(...$values): array => Trace::inspect(...$values);
 }
 
-if (Trace::inspect() !== ['', '(global)']) {
+if (Trace::inspect() !== ['', '(global)', []]) {
     throw new \RuntimeException('Expected an empty trace after skipping the probe and facade.');
 }
 
 $callback = reportCallback();
-[$caller, $namespace] = $callback();
-if ($caller !== (new \ReflectionFunction($callback))->getName() || $namespace !== __NAMESPACE__) {
-    throw new \RuntimeException("Expected the report closure in " . __NAMESPACE__ . ", got $caller in $namespace.");
+$name = (new \ReflectionFunction($callback))->getName();
+foreach ([[], [1, 2, 3, 4], [1, 2, 3, 4, '5']] as $arguments) {
+    [$caller, $namespace, $values] = $callback(...$arguments);
+    if ($caller !== $name || $namespace !== __NAMESPACE__) {
+        throw new \RuntimeException("Expected the report closure in " . __NAMESPACE__ . ", got $caller in $namespace.");
+    }
+    if ($values !== array_map('intval', $arguments)) {
+        throw new \RuntimeException('Expected the probe to receive all values as integers.');
+    }
 }
-echo "Skipped the facade and resolved the report closure in $namespace.\n";
+echo "Resolved the report closure in $namespace with zero, four and five arguments.\n";

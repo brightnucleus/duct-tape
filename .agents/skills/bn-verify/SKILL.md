@@ -130,6 +130,12 @@ the reflected closure name and the namespace with the declaring function's
 namespace. Check both sides of PHP 8.4. Run the facade fixture directly
 in a disposable application so a test runner adds no extra stack frames.
 
+For [Static Facade](../../../docs/static-facade-release.md#recheck), keep
+Backtracer fixed while upgrading the facade. Verify strict scalar types
+at four arguments and numeric string conversion at five. Ignore the
+`call_user_func_array` frame in the application when tracing longer calls.
+Check the locked Exceptions version and the missing-method message.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,

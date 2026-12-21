@@ -158,14 +158,12 @@
     "static-facade": {
         "tag": "v0.1.1",
         "base": "391e9bd9b11c5eed4c2691bbbfa1bf99bdfc7bb3",
-        "head": "33ee1af3d34003acd6f8e3e0291ed0daca76f20a",
+        "head": "b1371536c726ba54ec51d0f883e15b5b6d411e33",
         "version": "0.2.0",
-        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Forward named and mixed arguments and keep the original missing-method exception and message without the get_class() deprecation.",
-        "consumers": "No direct consumers in the catalog. Keep ^0.1 for older PHP. PHP 7.4.33 selected v0.1.1 with Exceptions v0.3.0. The runtime Exceptions constraint remains >=0.2.",
-        "evidence": "P8 (#22) passed 15 tests and 22 assertions in 16 configurations on PHP 8.0–8.6. All five public and protected members matched v0.1.1. Tests covered shared instances, argument order, defaults, variadic keys, custom errors and Exceptions v0.2.0 and v0.4.0.",
-        "remaining": [
-            "Reconcile the six GitHub dependency alerts reported at push with the updated lock. Composer audit reported no advisories for that lock."
-        ]
+        "rationale": "Use a breaking minor for PHP >=8.0. Forward named and mixed arguments and preserve the missing-method exception without the get_class() deprecation. Keep strict scalar checks through four arguments and v0.1.1 conversions for longer calls.",
+        "consumers": "No direct catalog consumers. Keep ^0.1 on older PHP. PHP 7.4.33 selected v0.1.1 with Exceptions v0.3.0. Six facade-only lock upgrades passed on PHP 8.0 and 8.6. Retain Exceptions >=0.2. Avoid pinning v0.2.2 because it requires an unavailable Assert branch.",
+        "evidence": "E3 (#4, #22) passed 20 tests and 27 assertions per job in 16 local and nine hosted configurations. All five public and protected methods matched v0.1.1. Seven Exceptions versions passed. GitHub marked all six development lock alerts fixed. See docs/static-facade-release.md.",
+        "remaining": []
     },
     "validation": {
         "tag": "v0.1.0",
