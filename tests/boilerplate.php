@@ -10,6 +10,7 @@ require __DIR__ . '/../src/Inventory.php';
 require __DIR__ . '/../src/GitHub.php';
 require __DIR__ . '/../src/Composer.php';
 require __DIR__ . '/../src/Verify.php';
+require __DIR__ . '/../src/Boilerplate.php';
 require __DIR__ . '/fixtures/inventory.php';
 
 function check(bool $ok, string $description): void
@@ -18,48 +19,6 @@ function check(bool $ok, string $description): void
         throw new RuntimeException($description);
     }
     echo "ok - $description\n";
-}
-
-/** Run the trusted generator's real hooks. Keep plugins off throughout. */
-function composer(string $cwd, array $env, array $arguments, ?string $failure = null): string
-{
-    $command = ['composer', '--no-plugins', '--no-interaction', '--no-ansi', ...$arguments];
-    [$status, $output] = runTool($command, $cwd, $env, true);
-    // Composer wraps diagnostics at the terminal width.
-    $diagnostic = preg_replace('~\s+~', ' ', $output);
-    if ($failure === null ? $status !== 0 : ($status === 0 || !str_contains($diagnostic, $failure))) {
-        throw new RuntimeException("Unexpected Composer result in $cwd (exit $status).\n$output");
-    }
-    return $output;
-}
-
-function createProject(string $work, array $env, string $name, ?string $failure = null): string
-{
-    $repository = [
-        'type' => 'path', 'url' => "$work/generator",
-        'options' => ['symlink' => false, 'versions' => ['brightnucleus/boilerplate' => 'dev-master']],
-    ];
-    return composer($work, $env, [
-        'create-project', '--prefer-dist', '--no-progress', '--repository=' . json_encode($repository, JSON_THROW_ON_ERROR),
-        'brightnucleus/boilerplate', $name, 'dev-master',
-    ], $failure);
-}
-
-/** Change only the defaults in a disposable copy using the generator's custom config option. */
-function configure(string $directory, array $defaults): void
-{
-    $manifest = readJson("$directory/composer.json");
-    $manifest['extra']['brightnucleus-boilerplate']['config-file'] = '_config/fixture.php';
-    file_put_contents("$directory/composer.json", json_encode($manifest, JSON_THROW_ON_ERROR));
-    $config = <<<'PHP'
-<?php
-$config = require __DIR__ . '/defaults.php';
-foreach (%s as $key => $value) {
-    $config['BrightNucleus']['Boilerplate']['Placeholders'][$key]['default'] = $value;
-}
-return $config;
-PHP;
-    file_put_contents("$directory/_config/fixture.php", sprintf($config, var_export($defaults, true)));
 }
 
 function rejectedInputs(string $work, array $env): void
@@ -97,13 +56,25 @@ function rejectedInputs(string $work, array $env): void
     symlink($work, "$root/src");
     composer($root, $env, $script, 'Cannot generate src/Package.php');
     unlink("$root/src");
-    mkdir("$root/.github");
+    $refresh = "$root/.github/workflows/refresh-example.yml";
+    if (is_file($refresh)) {
+        $original = file_get_contents($refresh);
+        file_put_contents($refresh, 'local edit');
+        composer($root, $env, $script, 'Cannot generate .github/workflows/');
+        check(file_get_contents($refresh) === 'local edit' && !file_exists("$root/tools"),
+            'Preserve an edited generator workflow');
+        file_put_contents($refresh, $original);
+    } else {
+        mkdir("$root/.github");
+    }
     file_put_contents("$root/.github/keep", 'existing');
     composer($root, $env, $script, 'Cannot generate .github/workflows/');
     check(file_get_contents("$root/.github/keep") === 'existing' && !file_exists("$root/tools")
         && !file_exists("$root/.editorconfig"), 'Refuse an existing workflow directory before writing');
     unlink("$root/.github/keep");
-    rmdir("$root/.github");
+    if (!is_file($refresh)) {
+        rmdir("$root/.github");
+    }
     link("$root/README.md", "$work/linked-readme");
     composer($root, $env, $script, 'Cannot generate README.md');
     check(!file_exists("$work/Package.php") && file_get_contents("$root/README.md") === $readme
@@ -203,7 +174,8 @@ function checkLibrary(string $work, array $env, array $catalog): void
     $files = explode("\n", git($target, ['ls-files', '--others', '--exclude-standard'], 'Cannot list generated files.'));
     check(!array_diff(['.gitignore', 'composer.json', 'phpunit.xml.dist', 'phpcs.xml.dist', 'tests/PackageTest.php',
         'src/Package.php', 'config/defaults.php', '.editorconfig', 'tools/quality', '.github/workflows/testing.yml',
-        '.github/workflows/code-quality.yml'], $files), 'Include the project files in the new Git repository');
+        '.github/workflows/code-quality.yml'], $files) && !file_exists("$target/.github/workflows/refresh-example.yml"),
+        'Include the project files without the generator workflow in the new Git repository');
     foreach ($files as $path) {
         if (str_contains(file_get_contents("$target/$path"), '{{') || str_ends_with($path, '.template')) {
             throw new RuntimeException("Unresolved template in $path.");

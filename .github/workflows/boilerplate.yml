@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/boilerplate.yml
+      - bin/example-patch
       - catalog/repositories.json
       - quality/**
       - src/**
@@ -14,6 +15,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/boilerplate.yml
+      - bin/example-patch
       - catalog/repositories.json
       - quality/**
       - src/**
@@ -60,3 +62,6 @@ jobs:
       - name: Check the generator sources
         if: matrix.php == '8.5'
         run: bash duct-tape/tests/boilerplate-quality.sh
+      - name: Rehearse refreshing Example Library
+        if: matrix.php == '8.6'
+        run: bash duct-tape/tests/boilerplate-refresh.sh
