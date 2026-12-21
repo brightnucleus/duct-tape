@@ -94,7 +94,7 @@ the full consumer revisions.
 | Options Store `0840b0d` | 34 / 110 | Load failure → pass | Four deprecations in Values v0.2.0 from `FILTER_SANITIZE_STRING` |
 | Example Library `ab9135b` | 2 / 2 | Both pass at its PHP 8.3 minimum | Pass |
 
-The first seven rows are the [pinned CI jobs](ci-rollout.md#verification).
+The first seven rows were the [pinned CI jobs at A3](ci-rollout.md#verification).
 All 266 tests and 558 assertions passed with the candidate on PHP 8.0.
 Updating only Config in a disposable Settings lock also restored its suite.
 Service Locator's lock still requires newer PHP, including Symfony 8.2
@@ -146,6 +146,7 @@ Before any [separately approved publication](../README.md#recheck-and-resume),
 recheck the base, head, tag, drafts and Packagist. After publication,
 replace `--local config=0.5.2` in the View command with
 `--with brightnucleus/config:0.5.2`. Verify the published reference, then
-repeat unrestricted installs before removing the seven CI pins. Recheck
-both development locks separately. Keep the Shortcodes Doctrine restriction
-until the View fix is available.
+repeat unrestricted installs before removing the eight CI pins. Include
+[Country Codes](country-codes-release.md#recheck), which adopted shared
+CI after A3. Recheck both development locks separately. Keep the
+Shortcodes Doctrine restriction until the View fix is available.

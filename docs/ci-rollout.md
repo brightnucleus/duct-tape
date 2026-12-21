@@ -6,6 +6,10 @@ libraries. Eight inactive Testing workflows were re-enabled. Duct Tape
 checks the [generator](#generator) separately. The [Testing](testing.md)
 and [quality](quality.md) guides cover installation and rollback.
 
+**21 December 2026 · E4.** [Country Codes](country-codes-release.md#verification)
+became the 17th maintained library and the eighth to pin Config in the
+current PHP 8.0 job. The figures below cover the original A3 rollout.
+
 ## Verification
 
 - **A3.1 · Pilot.** [Exceptions #3](https://github.com/brightnucleus/exceptions/pull/3)

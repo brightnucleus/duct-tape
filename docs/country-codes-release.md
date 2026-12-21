@@ -1,14 +1,14 @@
 # E4 · Country Codes 0.4.0 review
 
-**21 December 2026 · Under review, publication blocked.** Confirm who
-will review stable CLDR releases twice a year and before each release
-under [D8](decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs).
-Recheck fresh installs and upgrades after [Config 0.5.2](config-release.md)
-is published. No tag or release was created.
+**21 December 2026 · Maintained, publication blocked.** Under
+[D8](decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs),
+maintainers review stable CLDR releases twice a year and before each
+package release. Recheck fresh installs and upgrades after
+[Config 0.5.2](config-release.md) is published. No tag or release was created.
 
 | Published base | Proposed commit on `master` | Changes |
 | --- | --- | --- |
-| [v0.3.2 · 2b42908](https://github.com/brightnucleus/country-codes/tree/2b429082ebf94275394357f8e929b14644546fc5) | [0.4.0 · aafa7fc](https://github.com/brightnucleus/country-codes/tree/aafa7fc4e823149578ebacb5c939f7306939cf6e) | [Three direct commits](https://github.com/brightnucleus/country-codes/compare/2b429082ebf94275394357f8e929b14644546fc5...aafa7fc4e823149578ebacb5c939f7306939cf6e) covering the offline library, data notices and verification |
+| [v0.3.2 · 2b42908](https://github.com/brightnucleus/country-codes/tree/2b429082ebf94275394357f8e929b14644546fc5) | [0.4.0 · 45458f6](https://github.com/brightnucleus/country-codes/tree/45458f6f7835eb4506041b794f7c9a9123c2d4f2) | [Four direct commits](https://github.com/brightnucleus/country-codes/compare/2b429082ebf94275394357f8e929b14644546fc5...45458f6f7835eb4506041b794f7c9a9123c2d4f2) covering the offline library, data notices, verification and shared CI |
 
 Use a [breaking minor](decisions.md#d3--preserve-compatibility-and-release-deliberately)
 for PHP 8.0+, removal of `CountryPlugin` and 49 changed outputs. The
@@ -78,11 +78,20 @@ old names by code. Restore the package, map and lock together.
 
 ## Verification
 
-All nine local jobs passed **14 tests and 1,695 assertions** each with
-zero skips. Current jobs used PHP 8.0–8.6 with Config v0.5.0 only on
-8.0. The lowest PHP 8.0 job used Config v0.3.1 and Exceptions v0.3.0.
-Coverage on PHP 8.3 reached 46 of 55 statements. There are no hosted
-workflows for this package.
+All nine jobs passed locally, on push and on manual dispatch. Every job
+ran **14 tests and 1,695 assertions** with zero skips. Current jobs used
+PHP 8.0–8.6 with Config v0.5.0 only on 8.0. The lowest PHP 8.0 job used
+Config v0.3.1 and Exceptions v0.3.0. Coverage on PHP 8.3 reached 46 of
+55 statements locally and in both uploaded Clover reports.
+
+| Workflow at [45458f6](https://github.com/brightnucleus/country-codes/commit/45458f6f7835eb4506041b794f7c9a9123c2d4f2) | Push | Manual dispatch | Verified result per run |
+| --- | --- | --- | --- |
+| [Testing](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/.github/workflows/testing.yml) | [Passed](https://github.com/brightnucleus/country-codes/actions/runs/50819366403) | [Passed](https://github.com/brightnucleus/country-codes/actions/runs/50819432294) | Plan, nine jobs and required gate passed |
+| [Code quality](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/.github/workflows/code-quality.yml) | [Passed](https://github.com/brightnucleus/country-codes/actions/runs/50819366355) | [Passed](https://github.com/brightnucleus/country-codes/actions/runs/50819440705) | Eight PHP files, 18 matched findings, none new or stale |
+
+The [CI change](https://github.com/brightnucleus/country-codes/compare/aafa7fc4e823149578ebacb5c939f7306939cf6e...45458f6f7835eb4506041b794f7c9a9123c2d4f2)
+preserved the runtime, manifest, data, builder and tests from the
+upgrade rehearsal. Both workflows use read-only repository access.
 
 - **F4 · PHP 8.0.** Without the temporary constraint, both the suite
   and a fresh application installed successfully but failed on first
@@ -103,9 +112,11 @@ workflows for this package.
   Lowest and current selected 9.6.33 and 9.6.39. Lint, optimized PSR-4
   autoloading, platform checks and temporary lock audits passed. There
   is no tracked lock. Strict validation warns about the two unbounded
-  runtime dependency ranges. The local quality profile matched all 16
-  PHPCS and two PHPStan findings at the preceding commit. PHPCompatibility
-  found none.
+  runtime dependency ranges. The [baseline](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/tools/quality-baseline.jsonl)
+  matched all 16 PHPCS and two PHPStan `new.static` findings on
+  `aafa7fc` and both hosted runs. PHPCompatibility found none. The
+  profile checks the library, tests and builder. PHPUnit verifies the
+  generated map. Disposable new and stale entries both failed the check.
 
 ## Recheck
 
@@ -127,5 +138,6 @@ updating the digest. Record the review even when the map stays the same.
 
 After separate Config publication, replace `--local config=0.5.2`
 with `--with brightnucleus/config:0.5.2` and verify the source reference.
-Repeat without constraints on PHP 8.0. Recheck the joint upgrades and
-the archive with both notices before proposing publication.
+Repeat without constraints on PHP 8.0. Recheck the joint upgrades
+before removing the current job's Config pin. Verify the archive with
+both notices before proposing publication.

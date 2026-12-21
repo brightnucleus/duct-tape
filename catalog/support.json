@@ -20,7 +20,7 @@
         "config":              {"role": "library", "support": "maintained", "checkExtensions": ["gettext", "mbstring"], "note": "Check mbstring for file loading and gettext for errors on v0.5.1. The proposed 0.5.2 patch works without either extension."},
         "config-52":           {"role": "library", "support": "legacy", "frozenTag": "v0.1.0", "note": "Frozen under D11. PHP 5.2.17 cannot parse this version. Use arrays for literal keys or adapt callers to namespaced Config. See docs/php-52.md."},
         "contracts":           {"role": "library", "support": "maintained"},
-        "country-codes":       {"role": "library", "support": "review", "note": "v0.3.2 requires Composer 1 and curl. The proposed 0.4.0 is a PHP 8.0+ offline library. Recheck Config on PHP 8.0 and preserve the Unicode and MaxMind notices. See D8 in docs/decisions.md."},
+        "country-codes":       {"role": "library", "support": "maintained", "note": "Maintain the offline PHP 8.0+ library under D8. Review stable CLDR releases twice a year and before every package release. Preserve the Unicode and MaxMind notices. The published v0.3.2 plugin still requires Composer 1. See docs/country-codes-release.md."},
         "custom-content":      {"role": "library", "support": "maintained", "wordpress": true},
         "dependencies":        {"role": "library", "support": "maintained", "wordpress": true},
         "duct-tape":           {"role": "infrastructure", "support": "maintained"},

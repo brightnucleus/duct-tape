@@ -142,8 +142,7 @@ Use a bundled map and a maintainer-only offline build. Both public
 download URLs failed, and the published plugin requires Composer 1.
 The new PHP minimum, removal of `CountryPlugin` and changed outputs
 require a breaking minor. Keep earlier working installations and maps
-available for rollback. Review stable CLDR releases twice a year and
-before any package release.
+available for rollback.
 
 **Distribution decision · 19 December 2026.** The maintainer chose to
 use the [MIT declaration in MaxMind’s repository](https://github.com/maxmind/dev-site/blob/5dcc831d9c104701c58a33efd6c2d4661ba43bd8/package.json#L171)
@@ -159,8 +158,16 @@ The [project footer](https://github.com/maxmind/dev-site/blob/5dcc831d9c104701c5
 supplies the 2012–2021 copyright wording and links to [website terms](https://www.maxmind.com/en/terms-of-use)
 that restrict reuse. No CSV-specific notice was found. Relying on the
 repository declaration is the maintainer’s interpretation for this file.
-Country Codes support remains under review.
 GeoLite database licensing remains separate under [L2](https://github.com/brightnucleus/duct-tape/issues/25).
+
+**Maintenance decision · 21 December 2026.** Maintain the offline
+library. The [E4 review](country-codes-release.md) reproduced the
+bundled map, verified all 254 historical names and confirmed that both
+old download URLs remain unavailable. Review stable CLDR releases twice
+a year and before every package release. Record the comparison even
+when the map stays unchanged. Use shared Testing and Code quality for
+the library and keep the published Composer 1 plugin separate. This
+decision leaves 0.4.0 blocked on the [release checks](country-codes-release.md#recheck).
 
 ## D9 · Separate GeoLite updates from Composer
 

@@ -5,21 +5,21 @@
         "head": "4b1e44fa24c3f19d226217826f3e814fdbccd0a9",
         "version": "0.5.2",
         "rationale": "Propose a patch against v0.5.1 restoring PHP 8.0 class loading, missing-key errors and loader cleanup. Preserve native serialization, PHP 8.1+ subclass overrides, interfaces, runtime requirements, file precedence and delimiters.",
-        "consumers": "Fourteen of 15 direct constraints admit 0.5.2. Jasper Client requires ^0.4.3. On PHP 8.0 replace every plugin copy of v0.5.1 and check custom overrides from v0.5.0 for the return types required by v0.5.1. Keep the seven CI pins until published installs pass.",
+        "consumers": "Fourteen of 15 direct constraints admit 0.5.2. Jasper Client requires ^0.4.3. On PHP 8.0 replace every plugin copy of v0.5.1 and check custom overrides from v0.5.0 for the return types required by v0.5.1. Keep the eight CI pins, including Country Codes, until published installs pass.",
         "evidence": "E3 (#4, #16) passed nine PHP 8.0–8.6 jobs with 56 tests each, including OptionsResolver 2.8.0 on PHP 8.0. All 196 native serialization pairs, 16 standard WordPress cases and seven fresh PHP 8.0 consumer suites passed with simulated 0.5.2. See docs/config-release.md for controls, load order and remaining downstream checks.",
         "remaining": []
     },
     "country-codes": {
         "tag": "v0.3.2",
         "base": "2b429082ebf94275394357f8e929b14644546fc5",
-        "head": "aafa7fc4e823149578ebacb5c939f7306939cf6e",
+        "head": "45458f6f7835eb4506041b794f7c9a9123c2d4f2",
         "version": "0.4.0",
         "rationale": "Use a breaking minor for PHP >=8.0, removal of CountryPlugin and 49 changed output names. Bundle the map and notices. Accept the old names as aliases and keep the five additional codes. See D8.",
         "consumers": "No catalog consumers. Preserve the working 0.3.x package, lock and map on older sites and for rollback. Update Country Codes, Config and Exceptions together. Check all readers before storing new labels.",
-        "evidence": "E4 (#5, #24) passed 14 tests and 1,695 assertions in each of nine local jobs, including the PHP 8.0 control with Config v0.5.0. All 249 CLDR outputs, 254 old names, both notices and four joint lock upgrades passed with simulated Config 0.5.2. PHP 7.4 rejected 0.4.0. See docs/country-codes-release.md.",
+        "evidence": "E4 (#5, #24) passed 14 tests and 1,695 assertions in all nine jobs locally, on push and on manual dispatch. The current PHP 8.0 job uses Config v0.5.0. Both quality runs matched all 18 reviewed findings. All 249 CLDR outputs, 254 old names, both notices and four joint upgrades passed with simulated Config 0.5.2. PHP 7.4 rejected 0.4.0. See docs/country-codes-release.md.",
         "remaining": [
-            "Keep support under review pending the CLDR maintenance decision. Recheck stable CLDR and both notices in the release archive under D8.",
-            "Recheck unrestricted PHP 8.0 installs and joint upgrades with published Config 0.5.2 (#16). Config v0.5.1 fails on PHP 8.0. Through v0.5.0, older Config locks can raise deprecations on PHP 8.4+."
+            "Recheck unrestricted PHP 8.0 installs and joint upgrades with published Config 0.5.2 (#16) before removing the CI pin. Config v0.5.1 fails on PHP 8.0. Older locks through v0.5.0 can raise deprecations on PHP 8.4+.",
+            "Review stable CLDR before release under D8. Check the packaged map and both the Unicode and MaxMind notices in the release archive."
         ]
     },
     "custom-content": {

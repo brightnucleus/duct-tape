@@ -210,9 +210,9 @@
         "id": 53122984,
         "branch": "master",
         "archived": false,
-        "head": "aafa7fc4e823149578ebacb5c939f7306939cf6e",
+        "head": "45458f6f7835eb4506041b794f7c9a9123c2d4f2",
         "tag": "v0.3.2",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/country-codes",
         "type": "library",
         "require": {
@@ -228,7 +228,12 @@
         },
         "testFiles": 1,
         "configs": {
+            "phpcs.xml.dist": "present",
             "phpunit.xml": "present"
+        },
+        "workflows": {
+            "code-quality.yml": "active",
+            "testing.yml": "active"
         }
     },
     "custom-content": {
