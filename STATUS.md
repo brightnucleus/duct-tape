@@ -2,26 +2,32 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E3 · Injector](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
-The [0.6.0 proposal](docs/injector-release.md) preserves late translators,
-distinguishes parameter names by case and restores the documented
-exceptions for malformed callbacks. Keep PHP 7.4 sites on Injector 0.4.x
-with Service Locator 0.3.x. Publication remains blocked on B1.
-[Injector 749ed69](https://github.com/brightnucleus/injector/commit/749ed6915c739b0acee289104e94b3a8e19436c9)
-is on `master` and [Duct Tape cb44399](https://github.com/brightnucleus/duct-tape/commit/cb443994eeead39a5a723eb4947e0b099e66c686)
+**[E3 · Service Locator](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
+The [0.4.0 proposal](docs/service-locator-release.md) fixes nested provider
+registration, checks duplicates in the target container and respects late
+translators. Keep PHP 7.4 sites on Service Locator 0.3.x and Injector 0.4.x
+with gettext. Publication remains blocked on B1 and B4.
+[Service Locator e553fe3](https://github.com/brightnucleus/service-locator/commit/e553fe3655d09d8635562275f89d3cd77768cafc)
+is on `master` and [Duct Tape 8bb1091](https://github.com/brightnucleus/duct-tape/commit/8bb10913dcef604f5f5ebec0e89224facee79aed)
 is on `main`. Both checkouts are clean. No tags or releases were created.
 
 ## Resume work
 
-- **E3 · Next review.** Run `bin/duct-tape release-plan injector service-locator`
-  for [P7 · Service Locator 0.4.0](https://github.com/brightnucleus/duct-tape/issues/21).
-  Start from [master at add7d6a](https://github.com/brightnucleus/service-locator/commit/add7d6a34a351a22b556f343eb8cbc324987edfd).
-  Check provider queues, translated lookup errors, container interfaces,
-  the development lock and B4. Repeat the [consumer checks](docs/injector-release.md#recheck)
-  with simulated Config 0.5.2 and Injector 0.6.0.
+- **E3 · Next review.** Run `bin/duct-tape release-plan namespace-backtracer static-facade`
+  for [P8 · Namespace Backtracer 0.2.0](https://github.com/brightnucleus/duct-tape/issues/22).
+  Start from [master at 7af337d](https://github.com/brightnucleus/namespace-backtracer/commit/7af337d254cdbd85a1a51dff9168ecce0c3ecf7a).
+  Check nested callers, ignored functions and interfaces, the global
+  fallback, PHP 7.4 retention and B5. Review Static Facade next.
   View, Invoker and Config have no listed blockers
   among the 17 [proposals](catalog/releases.json). Fourteen remain blocked.
   Contracts, Exceptions and Localization have no runtime proposals.
+- **E3 · Service Locator verification.** All 18 local and nine hosted
+  jobs passed 13 tests and 47 assertions each. All 53 public and protected
+  members matched v0.3.1. The [review](docs/service-locator-release.md)
+  covers five container combinations, the PHP 8.4.1+ development lock
+  and five joint application upgrades. Duct Tape passed 199 checks, four
+  refresh checks and all six [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50780373241).
+  Actionlint passed the Duct Tape, Service Locator and shared v2 workflows.
 - **E3 · Injector verification.** All 18 local and nine hosted jobs
   passed 134 tests and 244 assertions each. All 154 public and protected
   members matched v0.5.0. The [review](docs/injector-release.md) covers
@@ -82,7 +88,7 @@ is on `main`. Both checkouts are clean. No tags or releases were created.
 
 | Work | Next step |
 | --- | --- |
-| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Review Service Locator 0.4.0, then P8. Recheck clean installs after the shared fixes. Keep publication separate from verification. |
+| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Review Namespace Backtracer 0.2.0, then Static Facade 0.2.0. Recheck clean installs after the shared fixes. Keep publication separate from verification. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
@@ -94,7 +100,7 @@ releases require explicit approval.
 - **B1 · PHP 8.0.** Keep the seven Config v0.5.0 CI pins until unrestricted installs pass with published 0.5.2. Replace all plugin copies of v0.5.1 because the first one loaded can stop the request. Check custom overrides from v0.5.0 for the return types required by v0.5.1. A Config-only update fixed the disposable Settings development lock. Refresh it after publication and [update consumer locks together](docs/settings-release.md#existing-locks). Recheck rejected menus outside WordPress without `_()` with published Invoker 0.3.1. Service Locator's lock separately requires PHP 8.4.1+.
 - **B2 · WordPress consumers.** Keep Shortcodes' Config and Doctrine CI constraints until fresh installs pass with published Config and View 0.5.2. A Shortcodes-only update retained broken Config on PHP 8.0 and View v0.5.1 with Doctrine 3.1.1 on 8.6. Update the shared packages together. [Align or isolate bundled copies](docs/shortcodes-release.md#wordpress-and-testbed). A plugin supplying the old manager can still reject renamed factory parameters. A separate plugin supplying Doctrine 3.1.1 still broke one order with the View candidate. See [View #4](https://github.com/brightnucleus/view/issues/4).
 - **B3 · Package requirements.** Recheck Dependencies with published Config 0.5.2 and Invoker 0.3.1. Without `_()`, Invoker v0.3.0 failed all six enqueue error tests. Keep the WordPress minimum unconfirmed. The Admin Page callback enqueued once when called directly, but the menu hook still fails. Testbed's runtime code passed with compatible Config and View. Composer still blocks its installer 1.x and PHPUnit 4.8. Its `^0.1.1` excludes both Custom Content versions. For 0.3.0, update Custom Content and Config together.
-- **B4 · Injector and Service Locator.** An Injector-only update retained broken Config v0.5.1 on PHP 8.0. [Update the shared packages together](docs/injector-release.md#consumers-and-locks) and keep Laminas Code at 4.x. Recheck the published dependencies before refreshing Service Locator's lock. Reconcile the GitHub dependency alerts reported at push with the updated lock. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
+- **B4 · Injector and Service Locator.** Updating either package alone retained broken Config v0.5.1 on PHP 8.0. [Update all three together](docs/service-locator-release.md#application-upgrades) and keep [Laminas Code at 4.x](docs/injector-release.md#consumers-and-locks). GitHub marked all eight [development lock alerts](docs/service-locator-release.md#development-lock-and-alerts) fixed. Recheck fresh and migrated installs with published Config 0.5.2 and Injector 0.6.0, then refresh Service Locator's lock on PHP 8.4.1+. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8.** GitHub reported five dependency alerts for Namespace Backtracer and six for Static Facade at push. Reconcile them with the updated locks before either 0.2.0 proposal advances. Composer audit reported no advisories for those locks.
 - **B6 · P9.** GitHub reported one high-severity dependency alert per package at push. Reconcile all four before release. Temporary lock audits reported no advisories. Coordinate Keys readers before new writes. Ramsey UUID 3 still emits deprecations. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. See [L6](docs/unfinished-packages.md) for missing Invoker, incompatible Form requirements and the callback and validation failures with both dependency sets.
 - **B7 · L1.** Confirm the CLDR review schedule and keep the Unicode and MaxMind notices in the archive. D8 records the distribution decision for the historical CSV. The published Config v0.5.1 fails on PHP 8.0. Recheck a fresh install after Config 0.5.2. The extra PHP 8.6 lowest-dependency run exposed four Config v0.3.1 deprecations. Review that path separately. Keep Country Codes under review.
