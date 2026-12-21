@@ -190,6 +190,41 @@ must preserve existing work. A simulated GitHub response feeds the generated
 files and workflows into a temporary inventory. The rehearsal leaves GitHub
 and the checked-in catalog unchanged.
 
+### Refresh Example Library
+
+Each push to `boilerplate/master` runs [Refresh Example Library](https://github.com/brightnucleus/boilerplate/actions/workflows/refresh-example.yml).
+Edit the generator to change [the public example](https://github.com/brightnucleus/example-library).
+The [workflow](.github/workflows/refresh-example.yml) runs Composer in a
+fresh directory with the original project name and creation date. It uses
+the current PHP default. After `composer check` passes, a separate job
+applies the patch to `example-library/main`. A changed tree triggers Testing
+and Code quality. Identical output creates no commit.
+
+Sync both repositories, then preview the patch with clean, trusted
+checkouts on PHP 8.6. `example-patch` writes only to a new output file
+and a temporary directory.
+
+```sh
+bin/duct-tape sync boilerplate example-library
+preview=$(mktemp -d)
+bin/example-patch .. "$preview/example.patch"
+cat "$preview/example.patch"
+```
+
+If the example moved during a run, retry from `master`. If someone edited
+the example directly, review the patch artifact and move any wanted edits
+into Boilerplate. To resume automation, apply the reviewed patch and record
+`Boilerplate: <full generator SHA>` as a commit trailer on the reconciled
+example. Run `bin/duct-tape inventory --refresh` when recording the new
+revisions in Duct Tape.
+
+The deploy key grants write access only to Example Library. Its private
+key lives in Boilerplate's `EXAMPLE_LIBRARY_DEPLOY_KEY` Actions secret.
+When changing the patch command, update the Duct Tape checkout pin in the
+reusable workflow. Pin the reviewed workflow in Boilerplate and update
+`REFRESH_SHA256` there so setup can recognize and remove its own caller.
+Run `bash tests/boilerplate-refresh.sh` to rehearse changes and repeat runs.
+
 ## Find a package and its consumers
 
 Use PHP CLI 8.0 or later. These lookups read the local catalog without

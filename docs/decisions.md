@@ -66,10 +66,20 @@ do not raise the library's minimum.
 CLI. Generated libraries run the full profile separately on PHP 8.6 so
 Composer can install even the highest supported minimum. Keep both
 dependency jobs for an 8.6 minimum. Omit only the optional coverage job
-there until stable Xdebug supports that PHP version. The maintainer
-approved a public `brightnucleus/example-library` to verify the generated
-workflows and live inventory discovery. Publication of a package version
-remains separate under [D3](#d3--preserve-compatibility-and-release-deliberately).
+there until stable Xdebug supports that PHP version.
+
+The maintainer approved a public [Example Library](https://github.com/brightnucleus/example-library)
+to exercise the generated workflows and live inventory discovery. Classify
+it as an experimental test consumer so it can also verify changes to
+Config without making a support commitment. No release is planned.
+Publication remains separate under [D3](#d3--preserve-compatibility-and-release-deliberately).
+
+Refresh the example [on each push to Boilerplate](../README.md#refresh-example-library).
+Keep the original creation date and year so only changes to the generated
+files create commits. GitHub's built-in token is scoped to the calling
+repository. Give the update job a deploy key for the example alone and
+run all Composer scripts in a separate read-only job. Preserve the example's
+history and stop for review if someone edits it independently.
 
 ## D5 · Review maintenance status before scheduling releases
 

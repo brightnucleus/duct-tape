@@ -2,42 +2,13 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[W5 · Package generator](https://github.com/brightnucleus/duct-tape/issues/10)
-has one check left.** The templates are on `boilerplate/master` and the
-[generator rehearsal](README.md#check-the-package-generator) passed locally
-and on GitHub. The maintainer approved creating the public
-`brightnucleus/example-library`. GitHub denied repository creation to
-the integration (HTTP 403). The example is committed locally. No tags
-or releases were created.
+**[W5](https://github.com/brightnucleus/duct-tape/issues/10) completes the
+[workspace epic](https://github.com/brightnucleus/duct-tape/issues/2).**
+All 24 original work items and [A3](https://github.com/brightnucleus/duct-tape/issues/30)
+are complete. No tags or releases were created.
 
-## Resume W5
+## Resume work
 
-- **W5.1 · Pushed.** [Shared quality 68db2ae](https://github.com/brightnucleus/.github/commit/68db2ae74ed4cf364198638f23ee7c8cf5f6073c)
-  on `.github/main` lets generated libraries select PHP 8.6. Existing
-  callers retain 8.5. [Boilerplate cbed1e4](https://github.com/brightnucleus/boilerplate/commit/cbed1e44f1a15262cd1d02144a70d99fb3414b1e)
-  includes the templates from [399f17b](https://github.com/brightnucleus/boilerplate/commit/399f17be4748c5da54f22f9ab94d1f9722d228f6).
-  [Duct Tape 6ace3f0](https://github.com/brightnucleus/duct-tape/commit/6ace3f0d9f85daa4f438f1af195e962b316f0b96)
-  on `main` pins both revisions. Packagist still points to v0.1.7.
-- **W5.2 · Verified.** [Push](https://github.com/brightnucleus/duct-tape/actions/runs/50721744747)
-  and [manual dispatch](https://github.com/brightnucleus/duct-tape/actions/runs/50721744337)
-  passed on PHP 8.1–8.6. The generator retained all 62 reviewed findings.
-  All six choices of library minimum passed the shared quality checks
-  without a baseline. All 32 local matrix jobs passed, including five
-  coverage jobs. Xdebug 3.5 excludes PHP 8.6. See [D4](docs/decisions.md#d4--default-new-libraries-to-php-83).
-  Duct Tape passed 198 checks and actionlint accepted 37 workflows.
-- **W5.3 · Local only.** `../example-library` has a clean `main` at
-  `164c00a889abcc55a46224b7de67278dfcc9d019` with no remote. All 14 files
-  came from `399f17b` using Example Library, `example-library`, the PHP 8.3
-  default and the generator's public author defaults. A fresh PHP 8.3
-  install without development packages loaded the example.
-- **W5.4 · Next.** Check GitHub for the approved repository before
-  retrying creation. Verify its identity and existing refs, then push
-  the example to `main` without replacing any work. Verify Testing and
-  Code quality on push and dispatch. Run `bin/duct-tape inventory --refresh`
-  and confirm the commit, both active workflows, one test file, PHP 8.3
-  and Config dependency. The last live refresh still had 33 repositories.
-  Update [W5](https://github.com/brightnucleus/duct-tape/issues/10) and
-  [E1](https://github.com/brightnucleus/duct-tape/issues/2) after discovery.
 - **E3 · Release review.** Start with Config under [#4](https://github.com/brightnucleus/duct-tape/issues/4).
   Of 17 [proposals](catalog/releases.json), Config 0.5.2, Invoker 0.3.1 and
   View 0.5.2 have no listed blockers. Fourteen remain blocked. Contracts,
@@ -70,17 +41,19 @@ releases require explicit approval.
 
 ## Completed work
 
-The original [18 December 2026 audit](https://github.com/brightnucleus/duct-tape/issues/1)
-covered [33 repositories and 31 Composer projects](catalog/repositories.json).
-The [triage record](catalog/triage.json)
-maps the original 36 issues and eight PRs to Duct Tape work. The merged
-A3 pilot is recorded separately. The live refresh found no changes left
-to review across 32 upstream repositories. There are 36 open issues and
-seven open PRs. Proposed outcomes still need separate upstream action.
+The [18 December 2026 audit](https://github.com/brightnucleus/duct-tape/issues/1)
+covered 33 public repositories and 31 Composer projects. The current
+[inventory](catalog/repositories.json) includes Example Library, bringing
+the totals to 34 and 32. The [triage record](catalog/triage.json) maps
+the original 36 issues and eight PRs to Duct Tape work and records the
+merged A3 pilot separately. The live refresh found no changes across
+33 upstream repositories. There are 36 open issues and seven open PRs.
+Proposed outcomes still need separate upstream action.
 
 | Milestone | What reached the default branches |
 | --- | --- |
 | [W1](https://github.com/brightnucleus/duct-tape/issues/6) · [W2](https://github.com/brightnucleus/duct-tape/issues/7) · [W3](https://github.com/brightnucleus/duct-tape/issues/8) · [W4](https://github.com/brightnucleus/duct-tape/issues/9) | Repository inventory, safe selective checkout, environment checks, isolated Composer comparisons, triage and release planning. |
+| [W5 · #10](https://github.com/brightnucleus/duct-tape/issues/10) | [Boilerplate 3115bfc](https://github.com/brightnucleus/boilerplate/commit/3115bfc392ef8addd98706bc67905264f6bed45f) on `master` generates libraries with shared tests and [quality checks](https://github.com/brightnucleus/.github/commit/68db2ae74ed4cf364198638f23ee7c8cf5f6073c) from `.github/main`. [Duct Tape d403534](https://github.com/brightnucleus/duct-tape/commit/d4035341684997ae88893059f54d07d945a28654) on `main` records the automatic update to [Example Library ab9135b](https://github.com/brightnucleus/example-library/commit/ab9135b1a81d5b126a8449b2476250c6980697a2) on `main`. See [W5 verification](#w5-verification). |
 | [T1](https://github.com/brightnucleus/duct-tape/issues/11) · [T2](https://github.com/brightnucleus/duct-tape/issues/12) · [T3](https://github.com/brightnucleus/duct-tape/issues/13) · [T4](https://github.com/brightnucleus/duct-tape/issues/14) | [Shared tests](docs/testing.md), [quality profiles](docs/quality.md), [real WordPress tests](docs/wordpress.md) and [benchmarks](docs/benchmarks.md) with failure controls. |
 | [P1 · #15](https://github.com/brightnucleus/duct-tape/issues/15) | Verified Exceptions and Contracts. Restored Invoker exceptions without gettext. |
 | [P2 · #16](https://github.com/brightnucleus/duct-tape/issues/16) | Repaired Config on PHP 8.0, tested loading and preserved native serialization. |
@@ -98,6 +71,34 @@ seven open PRs. Proposed outcomes still need separate upstream action.
 | [L5 · #28](https://github.com/brightnucleus/duct-tape/issues/28) | [Duct Tape 9f49332](https://github.com/brightnucleus/duct-tape/commit/9f4933235d4c3ff030181a092de8b4ffe0d5107b) records [D12](docs/decisions.md#d12--freeze-jasper-client). Freeze Jasper Client at v0.1.3 and [migrate callers](docs/jasper-client.md) to operator-approved APIs. None of ten HTTPS WSDLs binds `GetLineInformation`. Four operations and one fault replayed offline on PHP 7.4.33. All 180 Duct Tape checks passed. The package and registry are unchanged. |
 | [L6 · #29](https://github.com/brightnucleus/duct-tape/issues/29) | [Duct Tape 2e8336c](https://github.com/brightnucleus/duct-tape/commit/2e8336c80558235d8c5ce97614ffd7e08b74c0df) records [D13](docs/decisions.md#d13--keep-admin-page-form-and-chainmail-experimental), which keeps Admin Page, Form and Chainmail experimental. The [assessment](docs/unfinished-packages.md) records dependency combinations, WordPress plugin order, offline rendering, optional migrations and repairs conditional on a confirmed caller. |
 | [A3 · #30](https://github.com/brightnucleus/duct-tape/issues/30) | [E2](https://github.com/brightnucleus/duct-tape/issues/3) workflows are active in all 16 maintained libraries. The [rollout record](docs/ci-rollout.md) links the 64 verified library runs and both generator runs at the updated catalog revision. |
+
+### W5 verification
+
+- **W5.1 · Templates.** [Boilerplate 399f17b](https://github.com/brightnucleus/boilerplate/commit/399f17be4748c5da54f22f9ab94d1f9722d228f6)
+  generated [the initial example](https://github.com/brightnucleus/example-library/commit/164c00a889abcc55a46224b7de67278dfcc9d019)
+  with the PHP 8.3 default. All six selectable minimums passed quality
+  checks and all 32 local matrix jobs passed. [D4](docs/decisions.md#d4--default-new-libraries-to-php-83)
+  records the coverage limit for an 8.6 minimum.
+- **W5.2 · Generator checks.** [Push](https://github.com/brightnucleus/duct-tape/actions/runs/50727275778)
+  and [manual dispatch](https://github.com/brightnucleus/duct-tape/actions/runs/50727276516)
+  passed on PHP 8.1–8.6. The generator retained 62 reviewed findings with
+  none new or stale. Duct Tape passed 199 checks and four refresh checks.
+  Actionlint accepted 39 workflows.
+- **W5.3 · Public example.** Testing passed on [push](https://github.com/brightnucleus/example-library/actions/runs/50727024433)
+  and [manual dispatch](https://github.com/brightnucleus/example-library/actions/runs/50727128594).
+  Each run covered PHP 8.3–8.6, lowest dependencies and coverage on 8.3.
+  All 12 jobs ran two tests and two assertions with no skips. Code quality
+  reported zero findings on [push](https://github.com/brightnucleus/example-library/actions/runs/50727024340)
+  and [manual dispatch](https://github.com/brightnucleus/example-library/actions/runs/50727134965).
+- **W5.4 · Discovery.** Live W1 found the generated commit, one test file,
+  both workflows and the Config dependency. On PHP 8.5.4 the example
+  passed against Config v0.5.1 and simulated 0.5.2.
+- **W5.5 · Automatic updates.** The [Boilerplate push](https://github.com/brightnucleus/boilerplate/actions/runs/50726949368)
+  ran [Duct Tape ee9c461](https://github.com/brightnucleus/duct-tape/commit/ee9c46189197a6384f60ae537e6996b4ff76e857)
+  and updated the example description. The [repeat run](https://github.com/brightnucleus/boilerplate/actions/runs/50727071941)
+  made no commit. See the [refresh procedure](README.md#refresh-example-library).
+  All W5 work is on the default branches. No local changes remain.
+  Packagist still lists Boilerplate v0.1.7. Example Library is untagged.
 
 ## Keeping this page current
 
