@@ -453,27 +453,32 @@ order](docs/options-store-release.md#wordpress-and-plugin-order) separately.
 
 ### Rehearse Country Codes
 
-Use [Country Codes 462fd69](https://github.com/brightnucleus/country-codes/commit/462fd690715284709dfb6f0cef6888a05181babb)
+Use the [Country Codes 0.4.0 review](docs/country-codes-release.md)
 and the Config candidate on PHP 8.5 with Composer 2. Published
 Country Codes v0.3.2 still requires Composer 1. The [lookup fixture](tests/fixtures/country-lookup.php)
 checks the actual map and injected maps with both Config delimiters.
-Supply the historical CSV to verify every old name and print all changed
-outputs. Keep that input outside the package. The [builder](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/tools/build.php)
+Supply the historical CSV to verify every old name and see all changed
+outputs. Add the English CLDR file to verify each primary label and
+reconstruct the test digest. Keep both inputs outside the package.
+The [builder](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/tools/build.php)
 reads two CLDR files and the pinned MaxMind CSV. The archive must include
 both the Unicode notice and [MaxMind’s MIT notice](https://github.com/brightnucleus/country-codes/blob/462fd690715284709dfb6f0cef6888a05181babb/data/LICENSE.MaxMind).
 
 ```sh
 inputs=$(mktemp -d)
 curl -fsS 'https://raw.githubusercontent.com/maxmind/dev-site/5dcc831d9c104701c58a33efd6c2d4661ba43bd8/static/csv-files/codes/iso3166.csv' -o "$inputs/iso3166.csv"
+curl -fsS 'https://raw.githubusercontent.com/unicode-org/cldr-json/a4b67247b446fd51b475991017a2481911210c60/cldr-json/cldr-localenames-full/main/en/territories.json' -o "$inputs/territories.json"
 bin/duct-tape verify country-codes --fresh --local config=0.5.2 \
   --class 'config=BrightNucleus\Config\Config' \
-  -- php -d error_reporting=-1 "$PWD/tests/fixtures/country-lookup.php" "$inputs/iso3166.csv"
+  -- php -d error_reporting=-1 "$PWD/tests/fixtures/country-lookup.php" \
+  "$inputs/iso3166.csv" "$inputs/territories.json"
 sh ../country-codes/tests/consumer.sh
 ```
 
-Both runs must accept all 254 historical names. Expect 200 unchanged ISO
-labels, 49 renamed outputs and five retained extra codes. The separate
-consumer installs and updates a mirrored 0.4.0 simulation with Composer
+Both runs must accept all 254 historical names and match all 249 CLDR
+labels. Expect 200 unchanged ISO labels, 49 renamed outputs and five
+retained extra codes. Compare the digest with the [offline test](https://github.com/brightnucleus/country-codes/blob/aafa7fc4e823149578ebacb5c939f7306939cf6e/tests/CountryTest.php).
+The consumer installs and updates a mirrored 0.4.0 simulation with Composer
 plugins enabled, then reinstalls offline from cache. Check the [D8 data
 terms](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs)
 before distributing any artifact.

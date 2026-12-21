@@ -210,9 +210,9 @@
         "id": 53122984,
         "branch": "master",
         "archived": false,
-        "head": "462fd690715284709dfb6f0cef6888a05181babb",
+        "head": "aafa7fc4e823149578ebacb5c939f7306939cf6e",
         "tag": "v0.3.2",
-        "ahead": 2,
+        "ahead": 3,
         "package": "brightnucleus/country-codes",
         "type": "library",
         "require": {
@@ -221,7 +221,7 @@
             "php": ">=8.0"
         },
         "require-dev": {
-            "phpunit/phpunit": "^9.6"
+            "phpunit/phpunit": "^9.6.33"
         },
         "scripts": {
             "test": "phpunit"

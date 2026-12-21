@@ -162,6 +162,13 @@ Then flush WordPress caches, reopen the store and compare integer types
 with the database strings. Check which repository and option trait each
 plugin order loads.
 
+For [Country Codes](../../../docs/country-codes-release.md#recheck), run
+the [full comparison](../../../README.md#rehearse-country-codes) with the
+pinned MaxMind CSV and English CLDR labels before accepting a new test
+digest. Check both notices in the archive and repeat a locked application
+upgrade with Config and Exceptions together. Preserve the old working
+package and map for rollback.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,
