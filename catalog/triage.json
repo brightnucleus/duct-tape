@@ -42,7 +42,8 @@
             "comments": 0,
             "outcome": "propose closure",
             "evidence": "7e519a8 adopted ConfigFactory and ConfigInterface. At 8bed858 the defaults and a nested section override matched. On the PHP 7.4 lock, both HTML and text followed the supplied order with warnings. Explicit php lookup restored that output in PHP 8.1 and 8.6 experiments.",
-            "next": "Propose closing the Config request as implemented. Keep the separate template lookup and exception filename failures visible in docs/unfinished-packages.md. No email was sent."
+            "next": "Propose closing the Config request as implemented. Keep the separate template lookup and exception filename failures visible in docs/unfinished-packages.md. No email was sent.",
+            "proposedReply": "[7e519a8](https://github.com/brightnucleus/chainmail/commit/7e519a863e738455e9fe26fd8ed82f34b79bf716) replaced the local configuration classes with `brightnucleus/config`. On the current branch, both HTML and text templates picked up a custom section order supplied through `ConfigFactory`.\n\nThat completes the Config request. The [separate rendering problem](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/docs/unfinished-packages.md#recheck-the-section-override-without-sending) remains reproducible. Chainmail is still experimental and untagged."
         },
         {
             "url": "https://github.com/brightnucleus/config/issues/15",
@@ -153,7 +154,8 @@
             "reviewComments": 0,
             "outcome": "supersede",
             "evidence": "The URL proposed here and in PR 17 and the v0.3.2 URL returned HTTP 404 HTML again on 21 December 2026. The offline builder reads the historical snapshot from disk.",
-            "next": "Reference the offline package in 563acaa and both duplicate URL changes when proposing closure."
+            "next": "Reference the offline package in 563acaa and both duplicate URL changes when proposing closure.",
+            "proposedReply": "Thanks for identifying the redirect and proposing a new endpoint. Both the original URL and the URL in this patch now return HTTP 404, even with redirects enabled. The [offline implementation](https://github.com/brightnucleus/country-codes/commit/563acaa02ac1ac253b166f24f2fda2fa20de79c6) bundles the map and removes the install-time download.\n\nClosing this URL change as superseded. The [upgrade notes](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/README.md#upgrading-from-03x) cover the proposed 0.4.0. It remains unreleased, so preserve any working 0.3.x map."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/14",
@@ -182,8 +184,9 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "supersede",
-            "evidence": "The same change as PR 13 points to a second dead URL. The two locations held identical CSV bytes in MaxMind’s repository history.",
-            "next": "Review with PR 13. The replacement in 563acaa has no install-time downloads."
+            "evidence": "The author asked about fork maintenance. The actual diff is identical to PR 13. Both URLs returned HTTP 404 HTML with redirects enabled on 21 December 2026.",
+            "next": "Review with PR 13. The replacement in 563acaa has no install-time downloads.",
+            "proposedReply": "This branch contains the same URL change as #13. The proposed endpoint now returns HTTP 404. The [development branch](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/README.md#upgrading-from-03x) bundles the map and no longer downloads it during installation. That change is still unreleased.\n\nClosing the duplicate patch here. Please follow up with the fork owner about maintaining that fork."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/18",
@@ -194,8 +197,9 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "drop",
-            "evidence": "Removing only the API requirement leaves a Composer 1 plugin without deactivate and uninstall. The L1 library needs no plugin lifecycle.",
-            "next": "Refer to the real install and upgrade checks under #12 before proposing closure."
+            "evidence": "With this patch on v0.3.2, Composer 2.9.5 resolved dependencies but PHP rejected CountryPlugin without deactivate() and uninstall(). The offline library needs no plugin lifecycle.",
+            "next": "Refer to the real install and upgrade checks under #12 before proposing closure.",
+            "proposedReply": "Thanks for working on Composer 2 support. Removing the API requirement leaves the package registered as a plugin. On Composer 2.9.5, PHP rejected `CountryPlugin` because `deactivate()` and `uninstall()` are missing.\n\nClosing this patch in favor of the [proposed offline library](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/README.md#upgrading-from-03x), which removes the plugin entirely. The Composer 2 issue in #12 stays open for verification against a published release."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/pull/19",
@@ -206,8 +210,9 @@
             "base": "2b429082ebf94275394357f8e929b14644546fc5",
             "reviewComments": 0,
             "outcome": "supersede",
-            "evidence": "The patch changes only the API requirement to ^2. It lacks the required lifecycle methods. The L1 library meets the Composer 2 goal without a plugin.",
-            "next": "Retain the Composer 2 goal under #12. Link the removal of install hooks and the migration notes in 563acaa."
+            "evidence": "Changing only composer-plugin-api to ^2 on v0.3.2 allowed Composer 2.9.5 to resolve dependencies. PHP still rejected CountryPlugin without deactivate() and uninstall(). The offline library removes the plugin.",
+            "next": "Retain the Composer 2 goal under #12. Link the removal of install hooks and the migration notes in 563acaa.",
+            "proposedReply": "Thanks for working on the version constraint. Composer 2.9.5 resolved the dependencies with `composer-plugin-api:^2`. Loading the patched plugin still fails because `deactivate()` and `uninstall()` are missing.\n\nThe [proposed 0.4.0](https://github.com/brightnucleus/country-codes/blob/45458f6f7835eb4506041b794f7c9a9123c2d4f2/README.md#upgrading-from-03x) ships the map as a regular library. Closing this manifest change as superseded and keeping #12 open until the published upgrade is verified."
         },
         {
             "url": "https://github.com/brightnucleus/country-codes/issues/20",
@@ -237,8 +242,9 @@
             "updatedAt": "2016-06-08T09:21:08Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "The v0.2.5 and current manifests omit beberlei/assert. P1 verified all 13 exception classes through PHP 8.6.",
-            "next": "Propose closure as implemented with the v0.2.5 manifest and the P1 test results."
+            "evidence": "10baa93 removed beberlei/assert. v0.2.5 is the first tag containing it and v0.4.0 still has no dependency on Assert. P1 verified all 13 exception classes through PHP 8.6. A2 reran 14 tests and 119 assertions on PHP 8.5.4.",
+            "next": "Propose closure as implemented with the v0.2.5 manifest and the P1 test results.",
+            "proposedReply": "[10baa93](https://github.com/brightnucleus/exceptions/commit/10baa93467fc7c9fed68cf98733222dd029afa5f) removed `beberlei/assert`. The change shipped in [v0.2.5](https://github.com/brightnucleus/exceptions/blob/v0.2.5/composer.json) and remains in [v0.4.0](https://github.com/brightnucleus/exceptions/blob/v0.4.0/composer.json). All 14 current tests passed on PHP 8.5, including construction and exception handling for all 13 classes."
         },
         {
             "url": "https://github.com/brightnucleus/geolite2-country/issues/3",
@@ -267,8 +273,9 @@
             "base": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
             "reviewComments": 0,
             "outcome": "supersede",
-            "evidence": "kozie added tar.gz and SHA-256 handling. The patch retains plugin API 1, reads a key from the root manifest, can log it and removes the live file before rename. A valid digest with a missing database can report success.",
-            "next": "Recommend superseding with the #4 migration. Preserve credit for any reused work. No patch was applied."
+            "evidence": "kozie added tar.gz and SHA-256 handling. Composer 2.9.5 rejected the patched manifest because it still requires plugin API 1. The patch reads a key from the root manifest, can log it and removes the live file before rename. A valid digest with a missing database can report success.",
+            "next": "Recommend superseding with the #4 migration. Preserve credit for any reused work. No patch was applied.",
+            "proposedReply": "Thanks for adding support for MaxMind’s tar archives and SHA-256 checks. The patch still requires Composer 1 and puts the license key in the root manifest. We want credentials to stay outside the application build.\n\nThe [migration guide](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/docs/geolite2-country.md) uses MaxMind’s [GeoIP Update](https://dev.maxmind.com/geoip/updating-databases/) on a separate schedule and gives PHP a read-only path to the database. Verify the staged file with the application reader before switching over. Closing this patch in favor of that approach. The migration discussion remains open in #4."
         },
         {
             "url": "https://github.com/brightnucleus/injector/issues/2",
@@ -277,7 +284,8 @@
             "comments": 1,
             "outcome": "propose closure",
             "evidence": "The maintainer explained constructor injection during bootstrap and service lookup across WordPress boundaries. The P7 provider fixture passed with v0.5.0, 2bc329a and 1d9cacc. E3 verified the same behavior with 749ed69 on PHP 8.0–8.6. No follow-up request remains.",
-            "next": "Propose closing the answered question. Keep the maintainer’s explanation and the provider example available."
+            "next": "Propose closing the answered question. Keep the maintainer’s explanation and the provider example available.",
+            "proposedReply": "The distinction in the answer above still applies. Use constructor injection to wire a plugin during bootstrap. The Service Locator handles lookups across WordPress plugin boundaries. The [provider example](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/tests/fixtures/service-locator.php) built and reused the same service with both Injector v0.5.0 and the current development branch.\n\nThanks for raising this. Closing the question as answered."
         },
         {
             "url": "https://github.com/brightnucleus/jasper-client/issues/1",
@@ -285,7 +293,7 @@
             "updatedAt": "2018-09-04T11:02:40Z",
             "comments": 0,
             "outcome": "unverified",
-            "evidence": "On 20 December 2026 JasperAPI.xsd defined GetLineInformationRequest and GetLineInformationResponse. None of the 60 operations in the ten configured HTTPS WSDLs bound them. Other is merged into every client map. The v0.1.3 request rejects setIMSI().",
+            "evidence": "On 21 December 2026 JasperAPI.xsd still defined GetLineInformationRequest and GetLineInformationResponse. None of the 60 operations in the ten configured HTTPS WSDLs bound them. Other is merged into every client map. The v0.1.3 request rejects setIMSI().",
             "next": "D12 freezes v0.1.3. Keep the endpoint unverified. For migration, obtain an operator-approved WSDL covering the operation, messages, SOAP action and port. Confirm account access. See docs/jasper-client.md."
         },
         {
@@ -295,7 +303,8 @@
             "comments": 0,
             "outcome": "propose closure",
             "evidence": "At 185eefb the suite follows Caller through Relay and an ignored function to Probe. Removing either filter exposed the wrong caller on PHP 8.0 and 8.6. The Duct Tape fixture also traced a closure through both versions of Static Facade.",
-            "next": "Propose closing the nested call request with a link to the fixtures at 185eefb. See docs/namespace-backtracer-release.md."
+            "next": "Propose closing the nested call request with a link to the fixtures at 185eefb. See docs/namespace-backtracer-release.md.",
+            "proposedReply": "The [nested-call test](https://github.com/brightnucleus/namespace-backtracer/blob/185eefb5a6d20a461858cb6fcf823aad3aebf8ca/tests/NamespaceBacktracerTraitTest.php#L27-L30) now follows a real chain of [fixture classes and functions](https://github.com/brightnucleus/namespace-backtracer/tree/185eefb5a6d20a461858cb6fcf823aad3aebf8ca/tests/fixtures). It checks that skipping intermediate frames identifies the original caller and namespace. All 10 tests passed on PHP 8.5. This closes the test request on `master`. The proposed 0.2.0 is still unreleased."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/1",
@@ -340,7 +349,8 @@
             "comments": 0,
             "outcome": "propose closure",
             "evidence": "PDepend 2.16.2 measured validate at CCN 8 and CCN2 10 on both 188a847 and e45f517. The threshold alone does not explain the prerelease grammar in #1.",
-            "next": "Propose closing the standalone metric report. Keep the concrete input cases with #1 and #3."
+            "next": "Propose closing the standalone metric report. Keep the concrete input cases with #1 and #3.",
+            "proposedReply": "PDepend 2.16.2 measured a cyclomatic complexity of 8 for `validate()` and 10 when counting boolean operators (CCN2), both at the reported commit and on `master`. The second measure still reaches the reported threshold.\n\n[PHPFeature is frozen at v0.2.7](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/docs/php-52.md). Closing this metric-only refactor as not planned. The [version checks](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/docs/php-52.md#replay-the-historical-behavior) preserve the prerelease and minimum-version cases separately."
         },
         {
             "url": "https://github.com/brightnucleus/phpfeature/issues/8",
@@ -349,7 +359,8 @@
             "comments": 0,
             "outcome": "propose closure",
             "evidence": "PDepend 2.16.2 measured checkRequirement at NPath 48 on both 188a847 and e45f517. This tool did not reproduce the historical Codacy score of 300.",
-            "next": "Propose closing the metric report separately from the demonstrated minimum-version errors in #3."
+            "next": "Propose closing the metric report separately from the demonstrated minimum-version errors in #3.",
+            "proposedReply": "PDepend 2.16.2 measured an NPath complexity of 48 for `checkRequirement()` at both the reported commit and the current branch. That differs from Codacy’s 300, and a different tool cannot establish that the method was fixed.\n\n[PHPFeature is frozen at v0.2.7](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/docs/php-52.md). Closing this metric-only refactor as not planned. The [minimum-version checks](https://github.com/brightnucleus/duct-tape/blob/8ce5fe69a68eba4dabbf35a4261c34590db7fb30/docs/php-52.md#replay-the-historical-behavior) still reproduce incorrect results for conflicting requirements."
         },
         {
             "url": "https://github.com/brightnucleus/settings/issues/3",
@@ -357,8 +368,9 @@
             "updatedAt": "2016-09-13T06:58:47Z",
             "comments": 0,
             "outcome": "propose closure",
-            "evidence": "The example registered both menus on WordPress 5.9.21, 6.0.19 and 7.2. E3 checked the form nonce, sanitized and escaped values including zero, and one footer script with the optional manager.",
-            "next": "Link the example in 31dfee8 and distinguish the proposed 0.2.0 release from v0.1.5."
+            "evidence": "31dfee8 added README usage and a working example. It registered both menus on WordPress 5.9.21, 6.0.19 and 7.2. A2 repeated eight runs on 6.0.19 and 7.2 with v0.1.5 and cbc55ef, with and without assets. The form nonce, sanitization, escaping and zero value passed.",
+            "next": "Link the example in 31dfee8 and distinguish the proposed 0.2.0 release from v0.1.5.",
+            "proposedReply": "The [usage guide](https://github.com/brightnucleus/settings/blob/cbc55ef3d32a38b7be6fde0ee27b3d3504ef2a7b/README.md#usage) and [working example](https://github.com/brightnucleus/settings/tree/cbc55ef3d32a38b7be6fde0ee27b3d3504ef2a7b/examples) now cover menu registration, field rendering, sanitization and saving an option. The example passed on WordPress 6.0.19 and 7.2, including saving the value `0`.\n\nThe example is on `master` and also worked with v0.1.5. This covers the documentation request. The proposed 0.2.0 remains unreleased."
         },
         {
             "url": "https://github.com/brightnucleus/settings/issues/4",
@@ -378,7 +390,7 @@
             "base": "76d7e74294a2457cc4411a5aaa8b7fcb13f3ecce",
             "reviewComments": 0,
             "outcome": "reuse",
-            "evidence": "P6 applied the patch verbatim and handled the constructor separately. It still reverses cleanly from cbc55ef. Both callbacks ran on WordPress 5.9.21, 6.0.19 and 7.2. On PHP 8.6 the control emitted four deprecations and the candidate emitted none.",
+            "evidence": "P6 applied 2ndkauboy’s interpolation patch verbatim and handled the constructor separately. The patch still reverses cleanly from cbc55ef. Both callbacks ran on WordPress 5.9.21, 6.0.19 and 7.2. A2 repeated the PHP 8.6 control with four deprecations, three from interpolation. The candidate emitted none.",
             "next": "Propose closure with the credited fix in 31dfee8 after verifying the published release."
         },
         {
@@ -408,7 +420,7 @@
             "base": "5cd4831efab6000b04d9a0305592de8e54756ad9",
             "reviewComments": 0,
             "outcome": "refresh",
-            "evidence": "The patch still conflicts. Applying array_values unconditionally to the reviewed candidate broke four cases on PHP 8.0 and 8.6, covering reordered, variadic, mixed and dynamic calls. The conditional adaptation passed all nine factory tests.",
+            "evidence": "The patch still conflicts. Applying array_values unconditionally to the reviewed candidate broke four cases on PHP 8.0, 8.5 and 8.6, covering reordered, variadic, mixed and dynamic calls. The conditional adaptation passed all nine factory tests.",
             "next": "After publication, verify the adaptation in d222adc credited to @jairoprez and propose closing the superseded patch."
         },
         {

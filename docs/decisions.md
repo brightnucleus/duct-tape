@@ -309,3 +309,18 @@ This lets CI catch regressions while maintainers assess old findings in
 context. A match does not establish that the code is correct or authorize
 runtime changes. Keep compatibility checks and release decisions under
 [D3](#d3--preserve-compatibility-and-release-deliberately).
+
+## D15 · Keep A2 replies in Duct Tape
+
+**21 December 2026 · Confirmed by the maintainer** · [A2](https://github.com/brightnucleus/duct-tape/issues/31) · [Triage catalog](../catalog/triage.json)
+
+Keep the twelve unsent replies in `proposedReply` alongside the evidence
+and proposed outcome for each package issue or PR. This preserves the
+review for later use while leaving the original discussions and states
+intact. A2 ends with the Duct Tape record. Posting, closing, consolidating
+or merging upstream items would require a separate instruction.
+
+Keep Settings PR 6, Shortcodes PR 29 and Shortcodes issue 28 open for
+checks against published versions under [E3](https://github.com/brightnucleus/duct-tape/issues/4).
+Both contributors are credited on the development branches. The releases
+remain proposals under [D3](#d3--preserve-compatibility-and-release-deliberately).

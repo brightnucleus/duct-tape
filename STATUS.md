@@ -2,13 +2,13 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E4 · Installers and legacy packages](https://github.com/brightnucleus/duct-tape/issues/5) is complete.**
-All six support decisions are recorded. [MIME Types b4cd544](https://github.com/brightnucleus/mime-types/commit/b4cd544a9887c250addf6451fa8eb81aedad4c62)
-on `master` adopted shared CI without changing the runtime or map.
-[Duct Tape 437cc15](https://github.com/brightnucleus/duct-tape/commit/437cc15b38d646ab07b277b1c28e37e248ab8ca7)
-on `main` records the [D10 maintenance decision](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
-and [0.3.0 proposal](docs/mime-types-release.md). Both checkouts are
-clean. No tags or releases were created.
+**[A2 · Upstream review](https://github.com/brightnucleus/duct-tape/issues/31) is complete.**
+Under [D15](docs/decisions.md#d15--keep-a2-replies-in-duct-tape), the
+[triage catalog](catalog/triage.json) holds twelve unsent replies in
+`proposedReply`. The 36 issues and seven PRs remain open. No upstream
+action is scheduled. The review is recorded on Duct Tape `main` following
+[8ce5fe6](https://github.com/brightnucleus/duct-tape/commit/8ce5fe69a68eba4dabbf35a4261c34590db7fb30).
+No package changes, tags or releases.
 
 ## Resume work
 
@@ -22,7 +22,13 @@ clean. No tags or releases were created.
   Invoker, MIME Types, Namespace Backtracer, Static Facade, Validation
   and View have no listed blockers. Ten remain blocked. Contracts, Exceptions and
   Localization have no runtime proposals.
-- **E4 · MIME Types verification.** All 22 local jobs and all nine
+  Keep Settings PR 6, Shortcodes PR 29 and Shortcodes issue 28 open
+  for verification against published versions.
+- **E4 · MIME Types verification.** [MIME Types b4cd544](https://github.com/brightnucleus/mime-types/commit/b4cd544a9887c250addf6451fa8eb81aedad4c62)
+  on `master` adopted shared CI without changing the map or runtime.
+  [Duct Tape 437cc15](https://github.com/brightnucleus/duct-tape/commit/437cc15b38d646ab07b277b1c28e37e248ab8ca7)
+  records the [D10 maintenance decision](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map).
+  All 22 local jobs and all nine
   PHP jobs on [each hosted trigger](docs/mime-types-release.md#verification)
   passed 15 tests and 3,803 assertions each. Both quality runs matched
   the eight reviewed style findings. All 18 maintained libraries have
@@ -191,8 +197,14 @@ covered 33 public repositories and 31 Composer projects. The current
 the totals to 34 and 32. The [triage record](catalog/triage.json) maps
 the original 36 issues and eight PRs to Duct Tape work and records the
 merged A3 pilot separately. The live refresh found no changes across
-33 upstream repositories. There are 36 open issues and seven open PRs.
-Proposed outcomes still need separate upstream action.
+33 upstream repositories.
+
+**[A2 · #31](https://github.com/brightnucleus/duct-tape/issues/31)** prepared
+replies for five implemented or answered requests, two PHPFeature metric
+reports and five superseded PRs. The rechecks covered eight WordPress
+runs of the Settings example, both Country Codes plugin failures, all
+254 historical country names and seven offline GeoLite2 cases. All 199
+Duct Tape checks and four refresh checks passed.
 
 | Milestone | What reached the default branches |
 | --- | --- |
