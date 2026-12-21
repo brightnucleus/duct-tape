@@ -89,8 +89,11 @@ WordPress pairs. Use `--local config=0.5.2` for the [Config rehearsal](../../../
 with either or both plugins upgraded. Use `--local invoker=0.3.1` to check
 the WordPress `_()` fallback. Run the [standalone comparisons](../../../docs/invoker-release.md#recheck)
 separately because core defines that function before loading plugins.
-For a trusted `view` checkout add
-`--local view`. Use the same `--root DIR` as sync. Add `--collection` only
+For the [View rehearsal](../../../docs/view-release.md) add `--local view=0.5.2`
+and check which plugin supplies Doctrine in each order. Use `--local view`
+for a clean copy of the locked tag. Rehearse unrestricted Shortcodes
+resolution separately because both plugin locks constrain Doctrine.
+Use the same `--root DIR` as sync. Add `--collection` only
 with that experimental checkout present. Check reflected paths in both
 plugin orders, rendered HTML, one queued script and localization, content registration and any
 query result. Record the Doctrine 2.6.0 lock and PHP 8.0 blocker. Use

@@ -18,9 +18,11 @@ use BrightNucleus\Shortcode\ShortcodeAttsParser;
 use BrightNucleus\Shortcode\ShortcodeManager;
 use BrightNucleus\Shortcode\TemplatedShortcode;
 use BrightNucleus\View\Location\FilesystemLocation;
+use BrightNucleus\View\Location\Locations;
 use BrightNucleus\View\ViewBuilder;
 use BrightNucleus\Views;
 use Composer\InstalledVersions;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class ConsumerTest extends WP_UnitTestCase
 {
@@ -40,7 +42,14 @@ final class ConsumerTest extends WP_UnitTestCase
         $this->assertSource(LocalizationTrait::class, "$content/localization");
         $this->assertSource(DependencyManager::class, BN_LOCAL_PACKAGE === 'dependencies' ? '/workspace/dependencies' : "$render/dependencies");
         $this->assertSource(ShortcodeManager::class, BN_LOCAL_PACKAGE === 'shortcodes' ? '/workspace/shortcodes' : "$render/shortcodes");
-        $this->assertSource(ViewBuilder::class, BN_LOCAL_PACKAGE === 'view' ? '/workspace/view' : "$render/view");
+        $view = BN_LOCAL_PACKAGE === 'view' ? '/workspace/view' : "$render/view";
+        $this->assertSource(ViewBuilder::class, $view);
+        if (explode('=', (string) getenv('BN_LOCAL'))[0] === 'view') {
+            // Both loaders are registered before init. The second plugin prepends its loader.
+            $second = $first === 'render' ? $content : $render;
+            $this->assertSource(Locations::class, $view);
+            $this->assertSource(ArrayCollection::class, dirname($second) . '/doctrine/collections');
+        }
 
         $this->checkContent();
         self::assertTrue(shortcode_exists('bn_greeting'));

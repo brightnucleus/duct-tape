@@ -928,9 +928,9 @@
         "id": 59908312,
         "branch": "master",
         "archived": false,
-        "head": "98b3280a91aba26e28e3a469ae2af855d2bf7df1",
+        "head": "13c0659700592ffb7065a72dacc62b6c6d29c383",
         "tag": "v0.5.1",
-        "ahead": 4,
+        "ahead": 5,
         "package": "brightnucleus/view",
         "type": "library",
         "require": {
@@ -951,7 +951,7 @@
             "test": "vendor/bin/phpunit --colors",
             "test-coverage": "vendor/bin/phpunit --colors --coverage-clover clover.xml"
         },
-        "testFiles": 6,
+        "testFiles": 7,
         "configs": {
             "phpcs.xml.dist": "present",
             "phpunit.xml.dist": "present"

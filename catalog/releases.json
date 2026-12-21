@@ -199,11 +199,11 @@
     "view": {
         "tag": "v0.5.1",
         "base": "3e5746a4c1b1550971be60747eae42ca675eb4b3",
-        "head": "98b3280a91aba26e28e3a469ae2af855d2bf7df1",
+        "head": "13c0659700592ffb7065a72dacc62b6c6d29c383",
         "version": "0.5.2",
-        "rationale": "Propose a patch excluding Doctrine Collections 3, which aborts class loading. Preserve PHP >=8.0, the duplicate-location boolean, rendering behavior and all public signatures.",
-        "consumers": "Admin Page, Chainmail and Shortcodes accept 0.5.2. Testbed consumes View through Shortcodes. Update View and Doctrine Collections together in locks with 3.x. Plan Config 0.5.2 first for PHP 8.0, where Config v0.5.1 cannot load.",
-        "evidence": "P3 (#17) passed 60 tests in 18 configurations on PHP 8.0–8.6. Shortcodes loaded View with Doctrine 1.8.0 and 2.6.0. All eight real WordPress cases passed. A separate plugin can still load Doctrine 3 first (View #4).",
+        "rationale": "Propose a patch excluding Doctrine Collections 3, which aborts class loading. Match multibyte template paths and preserve exceptions without gettext. Keep PHP >=8.0, all existing signatures and the duplicate-location boolean.",
+        "consumers": "Admin Page, Chainmail and Shortcodes accept 0.5.2. Testbed consumes View through Shortcodes. Plan Config 0.5.2 first for PHP 8.0. Update View and Doctrine together in locks with 3.x. Align or isolate plugin copies before deployment.",
+        "evidence": "E3 (#17, docs/view-release.md). All 128 existing public and protected members matched. Nine local and nine hosted jobs passed 64 tests each. The simulated patch restored fresh Shortcodes installs on PHP 8.4–8.6. Both WordPress orders passed with Doctrine 1.8 or 2.6. A separate plugin can still supply 3.x (View #4).",
         "remaining": []
     }
 }

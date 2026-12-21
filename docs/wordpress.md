@@ -54,6 +54,12 @@ alias from `wp-includes/compat.php`. Both versions must report a missing
 script handle and preserve the exception chain for a missing shortcode
 class. Run the standalone checks separately to test an absent translator.
 
+The [View comparison](view-release.md) traces both `Locations` and its
+Doctrine parent. Both fixture locks select Collections 2.6.0. The second
+plugin prepends its autoloader before `init` and supplies `ArrayCollection`.
+Check both orders even when each plugin works alone. A separate install
+can still supply the incompatible 3.x class.
+
 Both plugins require [Config](config-release.md). The runner updates each
 lock independently and tries four combinations in both load orders on each
 WordPress version. The 16 cases cover two released copies, a checkout in
@@ -142,7 +148,7 @@ call removed methods. Two small plugins have independent Composer installs.
 
 Each process must return success and report one passing
 `testWordPressConsumer` with assertions in JUnit. Expect 55 assertions per
-case, seven more when comparing Invoker and nine more with Collection
+case, two more for View or seven more for Invoker, and nine more with Collection
 enabled. Config has 16 cases and the other two-plugin comparisons have eight.
 
 ## Rehearse a failure
