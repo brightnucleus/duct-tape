@@ -417,8 +417,11 @@ both libraries in a disposable application. Neither package requires the other.
 For [P9](https://github.com/brightnucleus/duct-tape/issues/23), start with
 the [Validation checks](docs/validation-release.md#recheck). Hold Keys
 and Values fixed while the [consumer fixture](tests/fixtures/validation.php)
-checks both exception interfaces. Then compare the published and local
-packages in Admin Page's dependency graph on PHP 8.5.
+checks both exception interfaces. Run the [Keys checks](docs/keys-release.md#recheck)
+with only Keys changing. The [serialization fixture](tests/fixtures/keys-serialization.php)
+checks shared references when reading and rewriting v0.1.2 data.
+Then compare the published and local packages in Admin Page's dependency
+graph on PHP 8.5.
 Use the existing checkouts of the six dependencies below. The Exceptions
 version simulates the current checkout against its published API.
 

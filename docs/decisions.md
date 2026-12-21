@@ -105,8 +105,8 @@ review. Shortcodes' 6.0 target belongs to that package. The WordPress
 **19 December 2026** · [P9](https://github.com/brightnucleus/duct-tape/issues/23) · [Compatibility policy](#d3--preserve-compatibility-and-release-deliberately)
 
 For the proposed Keys 0.2.0, read legacy PHP `C:` records and write the
-modern `O:` format. Keep `Serializable` for old records and delegate the
-new methods to the existing payload hooks. Preserve JSON, string casts,
+modern `O:` format. Keep `Serializable` for old records and delegate to
+custom payload hooks. Preserve JSON, string casts,
 direct payloads and subclass overrides. PHP 8.1 deprecated relying on
 `Serializable` alone. Keys v0.1.2 cannot read the new native records,
 including keys nested in other serialized data.
@@ -117,6 +117,13 @@ workers and deploy compatible readers everywhere before resuming writes.
 Old records can be read in place. To roll back after new writes, keep a
 compatible reader or restore compatible data and reconcile later writes.
 Rebuild disposable caches. Reverting code alone is unsafe.
+
+**21 December 2026** · The [Keys review](keys-release.md#native-records)
+found that separately serializing an object or array lost references
+shared with the enclosing record. When both payload hooks are inherited
+from `Key`, keep that data in the native graph. Preserve the format of
+overridden hooks. Check custom string payloads for shared objects before
+rollout and use paired magic methods where identity must be preserved.
 
 ## D8 · Use CLDR names and keep legacy Country Codes inputs
 

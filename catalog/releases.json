@@ -71,15 +71,14 @@
     "keys": {
         "tag": "v0.1.2",
         "base": "1eb8043fea7a61b7ef17a8a2496e3fba79723762",
-        "head": "378f8877ad7daf2edd54ef689d365fcf06578393",
+        "head": "31408454eea1062465a515eff0b88283f9533f4a",
         "version": "0.2.0",
-        "rationale": "Require PHP >=8.0 and coordinate native serialization (D7). Read legacy C records and write modern O records. Preserve direct payloads, JSON, string casts and subclass hooks. Reject invalid UUID inputs.",
-        "consumers": "Options Store >=0.1 allows this Keys version even in older Form installs. Keep Keys ^0.1 on PHP 7.4 and until every reader of shared records can upgrade.",
-        "evidence": "P9 (#23). All 25 tests and 73 assertions passed across PHP 8.0–8.6. All 47 existing public and protected members matched v0.1.2. Two hooks added. PHP 8.0 and 8.6 read legacy nested data written by v0.1.2 on PHP 7.4. Old readers rejected the new objects.",
+        "rationale": "Use a breaking minor for PHP >=8.0 and native serialization (D7). Read C records and write O records. Preserve direct payloads, JSON, string casts, subclass hooks and shared objects with inherited hooks. Reject invalid UUID inputs. Keep Ramsey UUID ^3 and require PHPUnit ^9.6.33 for development.",
+        "consumers": "Options Store v0.1.12 allows Keys >=0.1, including in Admin Page and Form. Keep Keys ^0.1 on PHP 7.4 and until every reader can upgrade. All 16 application upgrades changed only Keys.",
+        "evidence": "E3 (#4, #23) passed 28 tests per job in ten local and nine hosted configurations. All 47 existing public and protected members matched v0.1.2. Of 225 native writer and reader pairs, 169 restored records and 56 old readers rejected new records as expected. GitHub marked the PHPUnit alert fixed. See docs/keys-release.md.",
         "remaining": [
-            "Follow D7 before new writes. Back up persistent data, drain old workers and upgrade all readers. A rollback must account for new records.",
-            "Review Ramsey UUID 3 deprecations. Its 4.x interface conflicts with the released getHex() return type.",
-            "Reconcile the high-severity dependency alert GitHub reported at push. Composer audit found no advisories in the temporary test lock."
+            "Follow D7 before new writes. Verify custom subclasses with real records, back up persistent data, pause writes, drain workers and upgrade all readers. A rollback must account for new records.",
+            "Check UUID loading with the application's error handler. Ramsey 3.9.7 emits a deprecation on PHP 8.4+ and 3.0.0 also emits one on 8.1+. Ramsey 4.10.0 conflicts with the published interface."
         ]
     },
     "mime-types": {

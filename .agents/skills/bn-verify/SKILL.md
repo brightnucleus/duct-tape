@@ -142,6 +142,12 @@ Check both exception interfaces with an SPL base class so the parent
 class cannot supply the interface under test. Keep Keys locked until
 the [serialization rollout](../../../docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization).
 
+For [Keys](../../../docs/keys-release.md#recheck), hold the other packages
+fixed. Check both native formats with the [shared object fixture](../../../tests/fixtures/keys-serialization.php).
+Test custom payload hooks separately and confirm that old readers reject
+new records. Check UUID loading under the application's error handler
+before the test bootstrap initializes Ramsey's factory.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,

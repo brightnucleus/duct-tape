@@ -514,9 +514,9 @@
         "id": 96251442,
         "branch": "master",
         "archived": false,
-        "head": "378f8877ad7daf2edd54ef689d365fcf06578393",
+        "head": "31408454eea1062465a515eff0b88283f9533f4a",
         "tag": "v0.1.2",
-        "ahead": 3,
+        "ahead": 4,
         "package": "brightnucleus/keys",
         "type": "library",
         "require": {
@@ -526,7 +526,7 @@
             "ramsey/uuid": "^3"
         },
         "require-dev": {
-            "phpunit/phpunit": "^9.6"
+            "phpunit/phpunit": "^9.6.33"
         },
         "scripts": {
             "test": "phpunit"
