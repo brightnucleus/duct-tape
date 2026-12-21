@@ -2,26 +2,35 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E3 · Keys](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
-The [0.2.0 proposal](docs/keys-release.md) requires PHP 8.0+ and remains
-blocked on [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization)
-and UUID checks with application error handlers. Keep `^0.1` until every
-reader can upgrade. [Keys 3140845](https://github.com/brightnucleus/keys/commit/31408454eea1062465a515eff0b88283f9533f4a)
-is on `master` and [Duct Tape 2be8716](https://github.com/brightnucleus/duct-tape/commit/2be871666dcbc434706a4350799f789b4bf5e0ab)
+**[E3 · Values](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
+The [0.3.0 proposal](docs/values-release.md) requires PHP 8.0+ and
+preserves the stored representation. Keep `^0.2` on PHP 7.4 and with
+Form. Values remains experimental pending a confirmed caller and
+maintenance decision. [Values c9caf3b](https://github.com/brightnucleus/values/commit/c9caf3bad0244205c8bdb29e1685676ad7371959)
+is on `master` and [Duct Tape 190c9ae](https://github.com/brightnucleus/duct-tape/commit/190c9aea120c2cd8f3b44ac5469d188d135d6e5f)
 is on `main`. Both checkouts are clean. No tags or releases were created.
 
 ## Resume work
 
 - **E3 · Next review.** Run `bin/duct-tape release-plan validation keys values options-store`
-  for [P9 · Values 0.3.0](https://github.com/brightnucleus/duct-tape/issues/23).
-  Start from [master at bcd983e](https://github.com/brightnucleus/values/commit/bcd983e0629e3b92bd60484c39fbbadadda22a7d).
-  Keep Values experimental. Check stored strings, sanitization and
-  output escaping against v0.2.0, PHP 7.4 retention, Form's `^0.2.0`
-  constraint, Options Store and B6. Hold Keys fixed during comparisons.
+  for [P9 · Options Store 0.2.0](https://github.com/brightnucleus/duct-tape/issues/23).
+  Start from [master at 0840b0d](https://github.com/brightnucleus/options-store/commit/0840b0dfba04980a479031bd52ebc25aa0a5a96e).
+  Keep Options Store experimental. Compare v0.1.12 with the candidate
+  on integer reads, empty assignments, failed writes and retries.
+  Hold Keys at v0.1.2. Recheck Config and Values separately, PHP 7.4
+  retention, Form and Admin Page constraints and B6.
   Config, Invoker, Namespace Backtracer, Static Facade, Validation and View
   have no listed blockers among the 17 [proposals](catalog/releases.json).
   Eleven remain blocked.
   Contracts, Exceptions and Localization have no runtime proposals.
+- **E3 · Values verification.** All ten local jobs and four extension
+  checks passed 79 tests and 112 assertions each. Values has no hosted
+  workflows. All 55 existing public and protected members matched
+  v0.2.0. The [review](docs/values-release.md) covers 7,200 native reads,
+  12 application upgrades and four more with a disposable Form change.
+  Duct Tape passed 199 checks, four refresh checks and all six
+  [generator jobs](https://github.com/brightnucleus/duct-tape/actions/runs/50796550690).
+  Actionlint passed the Duct Tape and shared v2 workflows.
 - **E3 · Keys verification.** All ten local and nine hosted jobs passed
   28 tests and 85 assertions each. All 47 existing public and protected
   members matched v0.1.2. The [review](docs/keys-release.md) covers the
@@ -118,7 +127,7 @@ is on `main`. Both checkouts are clean. No tags or releases were created.
 
 | Work | Next step |
 | --- | --- |
-| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Continue P9 with Values 0.3.0, then Options Store. Recheck clean installs after the shared fixes. Keep publication separate from verification. |
+| [E3 · #4](https://github.com/brightnucleus/duct-tape/issues/4) | Continue P9 with Options Store 0.2.0. Recheck clean installs after the shared fixes. Keep publication separate from verification. |
 | [E4 · #5](https://github.com/brightnucleus/duct-tape/issues/5) | All six assessments are complete. Confirm ongoing maintenance for Country Codes and MIME Types or record another support decision. |
 
 ## Release blockers
@@ -132,7 +141,7 @@ releases require explicit approval.
 - **B3 · Package requirements.** Recheck Dependencies with published Config 0.5.2 and Invoker 0.3.1. Without `_()`, Invoker v0.3.0 failed all six enqueue error tests. Keep the WordPress minimum unconfirmed. The Admin Page callback enqueued once when called directly, but the menu hook still fails. Testbed's runtime code passed with compatible Config and View. Composer still blocks its installer 1.x and PHPUnit 4.8. Its `^0.1.1` excludes both Custom Content versions. For 0.3.0, update Custom Content and Config together.
 - **B4 · Injector and Service Locator.** Updating either package alone retained broken Config v0.5.1 on PHP 8.0. [Update all three together](docs/service-locator-release.md#application-upgrades) and keep [Laminas Code at 4.x](docs/injector-release.md#consumers-and-locks). GitHub marked all eight [development lock alerts](docs/service-locator-release.md#development-lock-and-alerts) fixed. Recheck fresh and migrated installs with published Config 0.5.2 and Injector 0.6.0, then refresh Service Locator's lock on PHP 8.4.1+. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8 resolved.** GitHub marked all five Namespace Backtracer and six Static Facade development lock alerts fixed. Both lock audits passed. [Avoid pinning Exceptions v0.2.2](docs/static-facade-release.md#consumer-upgrades) because its Assert branch is unavailable. The [nested-call request](https://github.com/brightnucleus/namespace-backtracer/issues/1) remains open for separate action.
-- **B6 · P9.** GitHub marked the Validation and Keys PHPUnit alerts fixed. Reconcile the reports for Values and Options Store. Options Store v0.1.12 can pull Keys 0.2.0 into Admin Page and Form. [Check custom serialization hooks](docs/keys-release.md#native-records) and upgrade every reader before new writes. Ramsey UUID 3.9.7 still fails under handlers that convert deprecations to exceptions on PHP 8.4+. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0 and Values v0.2.0 fails strict tests on newer PHP. See [L6](docs/unfinished-packages.md) for missing Invoker, incompatible Form requirements and the callback and validation failures with both dependency sets.
+- **B6 · P9.** GitHub marked the Validation, Keys and Values PHPUnit alerts fixed. Reconcile the report for Options Store. Options Store v0.1.12 can pull Keys 0.2.0 into Admin Page and Form. [Check custom serialization hooks](docs/keys-release.md#native-records) and upgrade every reader before new writes. Ramsey UUID 3.9.7 still fails under handlers that convert deprecations to exceptions on PHP 8.4+. Keep Values and Options Store experimental. Recheck Options Store with published Config 0.5.2 and Values 0.3.0 if released. Config v0.5.1 fails on PHP 8.0. [Updating only Values](docs/values-release.md#consumer-upgrades) cleared four strict Options Store errors on PHP 8.1–8.6. Options Store v0.1.12 still rejects its stored integer. See [L6](docs/unfinished-packages.md) for missing Invoker, incompatible Form requirements and the callback and validation failures with both dependency sets.
 - **B7 · L1.** Confirm the CLDR review schedule and keep the Unicode and MaxMind notices in the archive. D8 records the distribution decision for the historical CSV. The published Config v0.5.1 fails on PHP 8.0. Recheck a fresh install after Config 0.5.2. The extra PHP 8.6 lowest-dependency run exposed four Config v0.3.1 deprecations. Review that path separately. Keep Country Codes under review.
 - **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
 
