@@ -97,14 +97,12 @@
     "namespace-backtracer": {
         "tag": "v0.1.1",
         "base": "d4bca86c1d0e5055a5c1ad16cc2f2c6e1819c34a",
-        "head": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
+        "head": "185eefb5a6d20a461858cb6fcf823aad3aebf8ca",
         "version": "0.2.0",
-        "rationale": "Use a new pre-1.0 minor for PHP >=8.0. Runtime code is unchanged. The new suite follows real callers through ignored functions and interfaces.",
-        "consumers": "No direct consumers in the catalog. Keep ^0.1 for older PHP. The nested caller, global fallback and README example passed on PHP 7.4.33 with v0.1.1.",
-        "evidence": "P8 (#22) passed six tests and 11 assertions in 16 configurations on PHP 8.0–8.6. All 12 public and protected members matched v0.1.1. A consumer installed either version independently of Static Facade.",
-        "remaining": [
-            "Reconcile the five GitHub dependency alerts reported at push with the updated lock. Composer audit reported no advisories for that lock."
-        ]
+        "rationale": "Use a breaking minor for PHP >=8.0. Resolve the enclosing namespace for PHP 8.4+ closures and exclude source paths from namespaces. Preserve raw caller names, exact ignore rules and the global fallback.",
+        "consumers": "No direct catalog consumers. Keep ^0.1 on older PHP. PHP 7.4.33 retained v0.1.1. Allow ^0.2 after upgrading PHP. Four application lock updates passed. No coordinated Static Facade update is required.",
+        "evidence": "E3 (#4, #22) passed 10 tests and 18 assertions per job in 16 local and nine hosted configurations. All 12 public and protected methods matched v0.1.1. The closure check passed with either Static Facade version. GitHub marked all five development lock alerts fixed. See docs/namespace-backtracer-release.md.",
+        "remaining": []
     },
     "options-store": {
         "tag": "v0.1.12",

@@ -124,6 +124,12 @@ the suite and both fixtures with published dependencies and with Config
 interfaces. Rehearse a joint application update separately from the
 PHP 8.4.1+ development lock.
 
+For [Namespace Backtracer](../../../docs/namespace-backtracer-release.md#recheck),
+test real nested calls and supplied frames. Compare the raw caller with
+the reflected closure name and the namespace with the declaring function's
+namespace. Check both sides of PHP 8.4. Run the facade fixture directly
+in a disposable application so a test runner adds no extra stack frames.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,

@@ -601,9 +601,9 @@
         "id": 61421583,
         "branch": "master",
         "archived": false,
-        "head": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
+        "head": "185eefb5a6d20a461858cb6fcf823aad3aebf8ca",
         "tag": "v0.1.1",
-        "ahead": 5,
+        "ahead": 6,
         "package": "brightnucleus/namespace-backtracer",
         "type": "library",
         "require": {
