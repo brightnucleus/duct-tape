@@ -2,20 +2,28 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E3 · Invoker](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
-The [0.3.1 proposal](docs/invoker-release.md) preserves application
-translators loaded after the first error. [Invoker 371444b](https://github.com/brightnucleus/invoker/commit/371444b366d0ee130d0290663283e1315ba4aa9f)
-is on `master` and [Duct Tape bffca76](https://github.com/brightnucleus/duct-tape/commit/bffca765b836d5f3ec0a99a0f491de39a573b048)
+**[E3 · View](https://github.com/brightnucleus/duct-tape/issues/4) is reviewed.**
+The [0.5.2 proposal](docs/view-release.md) excludes Doctrine 3, restores
+multibyte template paths and preserves exceptions without gettext.
+[View 13c0659](https://github.com/brightnucleus/view/commit/13c0659700592ffb7065a72dacc62b6c6d29c383)
+is on `master` and [Duct Tape 23b8a22](https://github.com/brightnucleus/duct-tape/commit/23b8a22eecd2ae8be01b16eb388f803a1d6304ed)
 is on `main`. Both checkouts are clean. No tags or releases were created.
 
 ## Resume work
 
-- **E3 · Next review.** Run `bin/duct-tape release-plan view` for
-  [View 0.5.2](https://github.com/brightnucleus/duct-tape/issues/17).
-  Check Shortcodes with unrestricted Doctrine resolution and both plugin
-  orders. View, Invoker and Config have no listed blockers
+- **E3 · Next review.** Run `bin/duct-tape release-plan custom-content` for
+  [Custom Content 0.3.0](https://github.com/brightnucleus/duct-tape/issues/18).
+  Declare PHP ≥8.0, document the 0.2.x migration path and recheck both
+  plugin orders. View, Invoker and Config have no listed blockers
   among the 17 [proposals](catalog/releases.json). Fourteen remain blocked.
   Contracts, Exceptions and Localization have no runtime proposals.
+- **E3 · View verification.** All nine local and nine hosted jobs passed
+  64 tests and 146 assertions each. All 128 existing public and protected
+  members matched v0.5.1. The simulated patch restored fresh Shortcodes
+  installs on PHP 8.4–8.6 without a Doctrine override. Eight locked
+  WordPress cases passed with and without Collection. Duct Tape passed
+  199 checks. See [the review](docs/view-release.md) and B2 for existing
+  locks and independent plugin installs.
 - **E3 · Invoker verification.** All nine local and hosted jobs passed 55
   tests and 75 assertions each. Only the candidate preserved the expected
   exceptions in all four direct consumers without `_()`. WordPress supplies
@@ -43,7 +51,7 @@ and [rerun the live preview](README.md#plan-independent-releases). Tags and
 releases require explicit approval.
 
 - **B1 · PHP 8.0.** Keep the seven Config v0.5.0 CI pins until unrestricted installs pass with published 0.5.2. Replace all plugin copies of v0.5.1 because the first one loaded can stop the request. Check custom overrides from v0.5.0 for the return types required by v0.5.1. A Config-only update fixed the disposable Settings lock. Refresh it after publication. Service Locator's lock separately requires PHP 8.4.1+.
-- **B2 · WordPress consumers.** View v0.5.1 allows incompatible Doctrine Collections 3. Shortcodes needs the View 0.5.2 and Config fixes. Check both plugin orders because another plugin can load Doctrine first.
+- **B2 · WordPress consumers.** Keep Shortcodes' Config and Doctrine CI constraints until fresh installs pass with published Config and View 0.5.2. A View-only update left v0.5.1 and Doctrine 3.1.1 locked. Update both packages together and verify the selected versions. Align or isolate bundled copies. A separate plugin supplying 3.1.1 still broke one order with the candidate. See [View #4](https://github.com/brightnucleus/view/issues/4).
 - **B3 · Package requirements.** Dependencies needs the Config fix, published Invoker 0.3.1 for errors without `_()`, and a Testbed check. The Admin Page callback enqueued once when called directly, but the menu hook fails with both versions. Composer still blocks Testbed's installer 1.x and PHPUnit 4.8. Custom Content needs its PHP requirement and migration notes before 0.3.0.
 - **B4 · Service Locator.** Reconcile the GitHub dependency alerts reported at push with the updated lock. Keep Pimple 3 and Interop 1.x behavior. A PSR-11 migration is outside P7.
 - **B5 · P8.** GitHub reported five dependency alerts for Namespace Backtracer and six for Static Facade at push. Reconcile them with the updated locks before either 0.2.0 proposal advances. Composer audit reported no advisories for those locks.
@@ -73,7 +81,7 @@ Proposed outcomes still need separate upstream action.
 | [T1](https://github.com/brightnucleus/duct-tape/issues/11) · [T2](https://github.com/brightnucleus/duct-tape/issues/12) · [T3](https://github.com/brightnucleus/duct-tape/issues/13) · [T4](https://github.com/brightnucleus/duct-tape/issues/14) | [Shared tests](docs/testing.md), [quality profiles](docs/quality.md), [real WordPress tests](docs/wordpress.md) and [benchmarks](docs/benchmarks.md) with failure controls. |
 | [P1 · #15](https://github.com/brightnucleus/duct-tape/issues/15) | Verified Exceptions and Contracts. [Invoker 0.3.1 review](docs/invoker-release.md) covers missing and late translators. |
 | [P2 · #16](https://github.com/brightnucleus/duct-tape/issues/16) | Repaired Config on PHP 8.0, tested loading and preserved native serialization. |
-| [P3 · #17](https://github.com/brightnucleus/duct-tape/issues/17) | Excluded Doctrine 3 in View and exercised Collection with real WordPress queries. Collection remains experimental. |
+| [P3 · #17](https://github.com/brightnucleus/duct-tape/issues/17) | Excluded Doctrine 3 in View and exercised Collection with real WordPress queries. Collection remains experimental. The [View 0.5.2 review](docs/view-release.md) covers template paths, exceptions and migration of Shortcodes locks. |
 | [P4 · #18](https://github.com/brightnucleus/duct-tape/issues/18) | Verified Dependencies, Localization and Custom Content through asset registration, translation fallback and content registration. |
 | [P5 · #19](https://github.com/brightnucleus/duct-tape/issues/19) | Fixed Shortcodes factory calls and verified rendering, theme overrides and localized assets in both plugin orders. |
 | [P6 · #20](https://github.com/brightnucleus/duct-tape/issues/20) | Added a working Settings example and tested registration, rendering and saves. Pushed [Settings 31dfee8](https://github.com/brightnucleus/settings/commit/31dfee81e468b537dc12477035ef5909069dedd0) and [Duct Tape 005b6a6](https://github.com/brightnucleus/duct-tape/commit/005b6a6d5a59dcf4fdba4a673eb6d62658c24687). |
