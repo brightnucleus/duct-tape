@@ -38,9 +38,9 @@
         "id": 60709584,
         "branch": "master",
         "archived": false,
-        "head": "cbed1e44f1a15262cd1d02144a70d99fb3414b1e",
+        "head": "3115bfc392ef8addd98706bc67905264f6bed45f",
         "tag": "v0.1.7",
-        "ahead": 5,
+        "ahead": 6,
         "package": "brightnucleus/boilerplate",
         "type": "library",
         "require": {
@@ -50,7 +50,10 @@
             "mustache/mustache": "^3.2",
             "php": ">=8.1"
         },
-        "testFiles": 0
+        "testFiles": 0,
+        "workflows": {
+            "refresh-example.yml": "active"
+        }
     },
     "chainmail": {
         "id": 49744162,
@@ -315,7 +318,7 @@
         "id": 1505108297,
         "branch": "main",
         "archived": false,
-        "head": "164c00a889abcc55a46224b7de67278dfcc9d019",
+        "head": "ab9135b1a81d5b126a8449b2476250c6980697a2",
         "tag": null,
         "ahead": null,
         "package": "brightnucleus/example-library",

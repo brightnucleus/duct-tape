@@ -115,8 +115,9 @@ At `3ff1d4f`, the [push](https://github.com/brightnucleus/duct-tape/actions/runs
 on every PHP minor from 8.1 through 8.6.
 The 11 generator files have 59 PHPCS, one PHPCompatibility and two PHPStan
 findings. Composer supplies the hooks’ symbols in a disposable copy.
-Keep CI files in Duct Tape so they cannot leak into generated libraries.
-[W5](https://github.com/brightnucleus/duct-tape/issues/10) owns the templates.
+[W5](https://github.com/brightnucleus/duct-tape/issues/10) added a
+[refresh caller](../README.md#check-the-package-generator) to Boilerplate.
+Setup verifies and removes that caller before writing the library workflows.
 
 ## Reproduce
 

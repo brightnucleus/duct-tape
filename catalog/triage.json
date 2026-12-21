@@ -1,7 +1,7 @@
 {
     "auditedAt": "2026-12-18T10:15:13Z",
     "reviewedHeads": {
-        "boilerplate": "cbed1e44f1a15262cd1d02144a70d99fb3414b1e",
+        "boilerplate": "3115bfc392ef8addd98706bc67905264f6bed45f",
         "chainmail": "8bed8586643fd8ec080ca2e4eca6e0d750f3a5bf",
         "config": "d873a898937c04599adae2f219636f2e5033b882",
         "contracts": "1a385d192f3cee2f3c40ea5ebe7c85f36d083b36",
@@ -23,7 +23,7 @@
             "updatedAt": "2016-06-10T08:24:46Z",
             "comments": 0,
             "outcome": "keep",
-            "evidence": "Setup::getSetupTasks still defines the steps in PHP. Setup now limits cleanup to the three generator directories.",
+            "evidence": "Setup::getSetupTasks still defines the steps in PHP. Setup removes the three generator directories and the verified, unmodified Example Library refresh workflow.",
             "next": "Revisit configurable steps if a second profile needs them. The generator currently supports libraries only."
         },
         {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Do not put CI files in the generator. Composer copies them into new projects.
+# Keep the generator's quality fixtures outside the project copied by Composer.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 generator="$repo/../boilerplate"
