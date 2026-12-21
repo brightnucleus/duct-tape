@@ -169,22 +169,26 @@ Review the source paths and correctness checks before interpreting timings.
 ## Check the package generator
 
 Run the [W5](https://github.com/brightnucleus/duct-tape/issues/10) rehearsal
-against a trusted checkout of `brightnucleus/boilerplate`. It needs Composer
-2.9+, Packagist access and PHP with mbstring and XML support. Use PHP 8.3+
-to exercise both the default and the author override. PHP 8.1 and 8.2 can
-run the override case. Both commands accept `--root DIR`.
+against a trusted checkout of `brightnucleus/boilerplate`. It needs Git,
+Composer 2.9+, Packagist access and PHP with mbstring and XML support.
+Use PHP 8.3+ with Bash, curl, tar and GitHub access for the full quality
+checks. PHP 8.1 and 8.2 can create and test a compatible override. Both
+commands accept `--root DIR`.
 
 ```sh
 bin/duct-tape sync boilerplate
 php tests/boilerplate.php
 ```
 
-This runs Composer project scripts in temporary copies of the working tree,
-with plugins disabled. It creates libraries, checks their metadata and
-autoloading, runs lint, PSR-12 and PHPUnit, and verifies that invalid input
-and reruns leave existing work intact. A simulated GitHub response feeds the
-generated files into a temporary inventory. No repository is published and
-the checked-in catalog stays unchanged.
+The rehearsal runs Composer project scripts in temporary copies with
+plugins disabled. It verifies metadata, autoloading, lint, PHPUnit and
+the pinned [Testing](docs/testing.md) and [Code quality](docs/quality.md)
+callers. On PHP 8.3+ it runs `composer check` for the default and the 8.1
+override, including a deliberate style violation. On PHP 8.6 it also
+generates a library requiring 8.6. Invalid input, collisions and reruns
+must preserve existing work. A simulated GitHub response feeds the generated
+files and workflows into a temporary inventory. The rehearsal leaves GitHub
+and the checked-in catalog unchanged.
 
 ## Find a package and its consumers
 

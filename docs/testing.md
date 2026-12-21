@@ -53,6 +53,12 @@ Lowest, coverage and higher minors keep the original inputs. The published
 T1 pin above does not accept this option. Document the failing control and
 removal condition in any caller using it.
 
+The [library generator](../README.md#check-the-package-generator) sets
+`minimum-php` from the author's choice and `minimum-tests` to 2. The
+manifest supplies PHPUnit. Coverage runs at the selected minimum through
+PHP 8.5. A library requiring 8.6 gets current and lowest jobs without
+coverage because stable Xdebug 3.5 does not support PHP 8.6.
+
 Composer 2.11.4 runs a fresh update with scripts and plugins disabled.
 The lowest job prefers the lowest stable versions compatible with the
 test tools and advisory policy. Check a tracked lock separately. The original

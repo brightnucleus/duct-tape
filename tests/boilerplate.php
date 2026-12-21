@@ -97,6 +97,13 @@ function rejectedInputs(string $work, array $env): void
     symlink($work, "$root/src");
     composer($root, $env, $script, 'Cannot generate src/Package.php');
     unlink("$root/src");
+    mkdir("$root/.github");
+    file_put_contents("$root/.github/keep", 'existing');
+    composer($root, $env, $script, 'Cannot generate .github/workflows/');
+    check(file_get_contents("$root/.github/keep") === 'existing' && !file_exists("$root/tools")
+        && !file_exists("$root/.editorconfig"), 'Refuse an existing workflow directory before writing');
+    unlink("$root/.github/keep");
+    rmdir("$root/.github");
     link("$root/README.md", "$work/linked-readme");
     composer($root, $env, $script, 'Cannot generate README.md');
     check(!file_exists("$work/Package.php") && file_get_contents("$root/README.md") === $readme
@@ -115,18 +122,61 @@ function checkInventory(string $target, array $catalog): void
     }
     $entries[] = ['name' => 'tests', 'type' => 'tree', 'oid' => 'suite', 'size' => 0];
     $tests = array_map(fn($path) => ['type' => 'blob', 'path' => basename($path)], glob("$target/tests/*.php"));
+    $entries[] = ['name' => '.github', 'type' => 'tree', 'oid' => 'actions', 'size' => 0];
+    $workflows = array_map(fn($path) => ['path' => '.github/workflows/' . basename($path), 'state' => 'active'],
+        glob("$target/.github/workflows/*.yml"));
     $file = dirname($target) . '/repositories.json';
     $log = refresh($file, fixture([
         'graphql' => pages([$repo]),
         'repos/brightnucleus/example-library/git/trees/suite?recursive=1' => ['truncated' => false, 'tree' => $tests],
+        'repos/brightnucleus/example-library/actions/workflows?per_page=100' => [
+            ['total_count' => count($workflows), 'workflows' => $workflows],
+        ],
     ]));
     $generated = readJson($file);
     $row = $generated['example-library'];
     check($log === ['Added example-library'] && $row['package'] === 'brightnucleus/example-library'
         && $row['require']['php'] === '>=8.1' && $row['testFiles'] === 1 && isset($row['scripts']['test'])
         && $row['configs'] === ['phpcs.xml.dist' => 'present', 'phpunit.xml.dist' => 'present']
+        && $row['workflows'] === ['code-quality.yml' => 'active', 'testing.yml' => 'active']
         && isset(consumers($generated + $catalog, 'config')['runtime']['example-library']),
-        'W1 discovers the library, test command, configurations and config dependency in a simulated refresh');
+        'W1 discovers the library, tests, workflows, configurations and config dependency in a simulated refresh');
+}
+
+function checkTooling(string $target, string $minimum, array $env): void
+{
+    $manifest = readJson("$target/composer.json");
+    $testing = file_get_contents("$target/.github/workflows/testing.yml");
+    $quality = file_get_contents("$target/.github/workflows/code-quality.yml");
+    $shared = 'uses: brightnucleus/.github/.github/workflows/reusable-';
+    foreach ([$testing, $quality] as $caller) {
+        foreach (['pull_request:', 'branches: [main, master]', 'workflow_dispatch:', 'contents: read'] as $setting) {
+            if (!str_contains($caller, $setting) || str_contains($caller, ': write')) {
+                throw new RuntimeException("Expected a read-only caller with $setting");
+            }
+        }
+    }
+    check($manifest['require']['php'] === ">=$minimum"
+        && str_contains($testing, $shared . 'testing-v2.yml@0619e55e10e7c547b85cbec0c8e7366996242ea2')
+        && str_contains($testing, "minimum-php: '$minimum'") && str_contains($testing, "minimum-tests: 2\n")
+        && ($minimum === '8.6' ? !str_contains($testing, 'coverage-php:') : str_contains($testing, "coverage-php: '$minimum'"))
+        && str_contains($quality, $shared . 'code-quality-v2.yml@68db2ae74ed4cf364198638f23ee7c8cf5f6073c')
+        && str_contains($quality, "php-version: '8.6'"), "Pin both read-only callers for PHP $minimum");
+
+    $bundle = '77a789021eb5f21511aa1325bcc2c39ae8afa6fb';
+    $launcher = str_replace('DUCT_TAPE_SHA', $bundle, file_get_contents(__DIR__ . '/../quality/package.sh'));
+    $editor = file_get_contents(__DIR__ . '/../quality/standards/BrightNucleus/.editorconfig');
+    check(file_get_contents("$target/tools/quality") === $launcher && file_get_contents("$target/.editorconfig") === $editor
+        && !file_exists("$target/tools/quality-baseline.jsonl") && !file_exists("$target/vendor/bin/phpcs")
+        && $manifest['scripts']['cs-check'] === 'bash tools/quality',
+        "Keep the shared launcher and editor settings separate from PHP $minimum dependencies");
+    if (PHP_VERSION_ID >= 80300) {
+        $output = composer($target, $env, ['check']);
+        check(str_contains($output, 'BrightNucleus · PHP files 3') && str_contains($output, "target $minimum-8.6")
+            && str_contains($output, 'PHP lint passed') && str_contains($output, 'PHPCS 0 findings')
+            && str_contains($output, 'PHPCompatibility 0 findings') && str_contains($output, 'PHPStan 0 findings')
+            && str_contains($output, 'OK (2 tests, 2 assertions)'), "Run the shared profile and tests for PHP $minimum");
+    }
 }
 
 function checkLibrary(string $work, array $env, array $catalog): void
@@ -152,7 +202,8 @@ function checkLibrary(string $work, array $env, array $catalog): void
         'Preserve author, license, description, date and minimum override');
     $files = explode("\n", git($target, ['ls-files', '--others', '--exclude-standard'], 'Cannot list generated files.'));
     check(!array_diff(['.gitignore', 'composer.json', 'phpunit.xml.dist', 'phpcs.xml.dist', 'tests/PackageTest.php',
-        'src/Package.php', 'config/defaults.php'], $files), 'Include the project files in the new Git repository');
+        'src/Package.php', 'config/defaults.php', '.editorconfig', 'tools/quality', '.github/workflows/testing.yml',
+        '.github/workflows/code-quality.yml'], $files), 'Include the project files in the new Git repository');
     foreach ($files as $path) {
         if (str_contains(file_get_contents("$target/$path"), '{{') || str_ends_with($path, '.template')) {
             throw new RuntimeException("Unresolved template in $path.");
@@ -166,6 +217,7 @@ function checkLibrary(string $work, array $env, array $catalog): void
     check(str_contains($output, 'OK (2 tests, 2 assertions)') && str_contains($output, 'No syntax error found'),
         'Run lint and two PHPUnit tests on creation with PHPUnit ' . $lock['phpunit/phpunit']['version']);
     checkInventory($target, $catalog);
+    checkTooling($target, '8.1', $env);
 
     $head = file_get_contents("$target/.git/HEAD");
     file_put_contents("$target/README.md", 'local edit');
@@ -173,11 +225,14 @@ function checkLibrary(string $work, array $env, array $catalog): void
     check(file_get_contents("$target/README.md") === 'local edit' && file_get_contents("$target/.git/HEAD") === $head,
         'Refuse to regenerate over an edited project');
     rename("$target/tests/PackageTest.php", "$target/tests/Disabled.php");
-    composer($target, $env, ['test'], 'No tests executed');
+    $empty = composer($target, $env, ['test'], 'No tests executed');
     rename("$target/tests/Disabled.php", "$target/tests/PackageTest.php");
-    file_put_contents("$target/src/BadStyle.php", "<?php class BadStyle {}\n");
-    $output = composer($target, $env, ['check'], 'BadStyle.php');
-    check(str_contains($output, 'ERROR'), 'Fail on an empty test suite and a style violation');
+    check(str_contains($empty, 'PHPUnit '), 'Fail on an empty PHPUnit suite');
+    if (PHP_VERSION_ID >= 80300) {
+        file_put_contents("$target/src/BadStyle.php", "<?php class BadStyle {}\n");
+        $output = composer($target, $env, ['check'], 'src/BadStyle.php:1 [PSR12.Files.OpenTag.NotAlone]');
+        check(str_contains($output, 'PHPStan 0 findings'), 'Fail on a style violation after running all shared tools');
+    }
 }
 
 if ($argc !== 1 && ($argc !== 3 || $argv[1] !== '--root')) {
@@ -202,11 +257,17 @@ try {
         $output = createProject($work, $env, 'defaults');
         check(readJson("$work/defaults/composer.json")['require']['php'] === '>=8.3'
             && str_contains($output, 'OK (2 tests, 2 assertions)'), 'Default to PHP 8.3 and run the generated tests');
+        checkTooling("$work/defaults", '8.3', $env);
     } else {
         createProject($work, $env, 'defaults', 'Choose a PHP version');
         check(!file_exists("$work/defaults/src"), 'Require an explicit compatible override below PHP 8.3');
     }
     checkLibrary($work, $env, $catalog);
+    if (PHP_VERSION_ID >= 80600) {
+        configure("$work/generator", ['php' => '8.6']);
+        createProject($work, $env, 'latest');
+        checkTooling("$work/latest", '8.6', $env);
+    }
     rejectedInputs($work, $env);
     check(file_get_contents("$work/.git/config") === $config && file_get_contents("$work/.git/sentinel") === 'preserve',
         'Preserve enclosing Git metadata');
