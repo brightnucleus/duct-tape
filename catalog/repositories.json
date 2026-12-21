@@ -415,9 +415,9 @@
         "id": 57315926,
         "branch": "master",
         "archived": false,
-        "head": "982caf56b7a8d2e8d6967a8d0cd91d1719954351",
+        "head": "749ed6915c739b0acee289104e94b3a8e19436c9",
         "tag": "v0.5.0",
-        "ahead": 4,
+        "ahead": 5,
         "package": "brightnucleus/injector",
         "type": "library",
         "require": {

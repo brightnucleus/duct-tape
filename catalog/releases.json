@@ -49,13 +49,13 @@
     "injector": {
         "tag": "v0.5.0",
         "base": "ae144744b04ad2ccff6355bf5364e4b848c68df5",
-        "head": "982caf56b7a8d2e8d6967a8d0cd91d1719954351",
+        "head": "749ed6915c739b0acee289104e94b3a8e19436c9",
         "version": "0.6.0",
-        "rationale": "Use a new pre-1.0 minor for PHP >=8.0 and exclude Laminas Code below 4.0, which can generate invalid mixed types in PHP 8 proxies. Preserve static receiver inspection, shared objects and cache behavior while fixing dispatch, type resolution and retries after failed construction.",
-        "consumers": "Service Locator requires Injector >=0.3 and admits 0.6.0. A ^0.5 constraint excludes it. Exceptions >=0.4 prevents a fresh v0.5.0 install on PHP 7.4. Injector v0.4.3 and Service Locator v0.3.1 passed the provider check on PHP 7.4.33 with gettext.",
-        "evidence": "P7 (#21) passed 129 tests and 232 assertions on PHP 8.0–8.6 with compatible Config versions. All 154 public and protected members matched v0.5.0. The provider comparison passed against v0.5.0, 2bc329a and this commit. Only v0.5.0 emitted deprecations on PHP 8.5.4.",
+        "rationale": "Use a breaking minor for PHP >=8.0 and exclude Laminas Code below 4.0 because 3.5.x generated invalid mixed proxies. Preserve static receiver inspection and late translators. Fix dispatch, case-sensitive parameter caching, malformed callbacks and retries after failed construction.",
+        "consumers": "Service Locator requires Injector >=0.3 and admits 0.6.0. A direct ^0.5 requirement excludes it. Keep Injector ^0.4 and Service Locator ^0.3 on PHP 7.4. On PHP 8 update Injector, Config, Proxy Manager LTS and Laminas Code together with all dependencies.",
+        "evidence": "E3 (#4, #21) passed 134 tests and 244 assertions per PHP 8.0–8.6 job. All 154 public and protected members matched v0.5.0. Real providers, mixed proxies and six joint lock updates passed. PHP 7.4.33 retained Injector v0.4.3 and Service Locator v0.3.1. See docs/injector-release.md.",
         "remaining": [
-            "Recheck fresh PHP 8.0 installs after Config 0.5.2 (#16)."
+            "Recheck fresh and migrated PHP 8.0 installs with published Config 0.5.2 (#16) before removing the v0.5.0 CI pin. An Injector-only update retained broken Config v0.5.1."
         ]
     },
     "invoker": {

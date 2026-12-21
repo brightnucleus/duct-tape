@@ -8,7 +8,7 @@
         "country-codes": "462fd690715284709dfb6f0cef6888a05181babb",
         "exceptions": "3361cb009a2d0607a0f51951014a1875a4fbe88b",
         "geolite2-country": "b1a0283f724de01fcf9a68a358a1be59ba03c9b8",
-        "injector": "982caf56b7a8d2e8d6967a8d0cd91d1719954351",
+        "injector": "749ed6915c739b0acee289104e94b3a8e19436c9",
         "jasper-client": "d7abb92fdc8d67a35069aa4c80167fbe43260a2f",
         "namespace-backtracer": "7af337d254cdbd85a1a51dff9168ecce0c3ecf7a",
         "phpfeature": "e45f517a2326be5149ea18803c5e0795497a48ee",
@@ -276,7 +276,7 @@
             "updatedAt": "2017-06-06T06:02:51Z",
             "comments": 1,
             "outcome": "propose closure",
-            "evidence": "The maintainer explained constructor injection during bootstrap and service lookup across WordPress boundaries. The P7 provider fixture passed with v0.5.0, 2bc329a and 1d9cacc. No follow-up request remains.",
+            "evidence": "The maintainer explained constructor injection during bootstrap and service lookup across WordPress boundaries. The P7 provider fixture passed with v0.5.0, 2bc329a and 1d9cacc. E3 verified the same behavior with 749ed69 on PHP 8.0–8.6. No follow-up request remains.",
             "next": "Propose closing the answered question. Keep the maintainer’s explanation and the provider example available."
         },
         {

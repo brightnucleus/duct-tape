@@ -381,8 +381,8 @@ bin/duct-tape verify shortcodes --fresh --with 'doctrine/collections:^2' \
 This check uses stub WordPress functions. The [T3 consumer](docs/wordpress.md)
 compares the same packages in real WordPress.
 
-Use [Injector 1d9cacc](https://github.com/brightnucleus/injector/commit/1d9cacc57253fe6674f7daf78c75d5085d845e8b)
-and [Service Locator 38ee356](https://github.com/brightnucleus/service-locator/commit/38ee3567a343f429c71b8e98c536d5ce1db917c0)
+Use the [Injector review](docs/injector-release.md)
+and the [Service Locator proposal](catalog/releases.json)
 to rehearse the [P7](https://github.com/brightnucleus/duct-tape/issues/21)
 proposals for 0.6.0 and 0.4.0 respectively. Both declare PHP 8.0 or later.
 On PHP 8.5, run the comparison with and without `--fresh` to check both
@@ -402,7 +402,10 @@ services from failed injections. It reports the Pimple and container
 interface versions. Injector v0.5.0 emits PHP deprecations. On PHP 8.0,
 record the [Config v0.5.1 failure](https://github.com/brightnucleus/duct-tape/issues/16)
 and repeat the fresh comparison with `--with brightnucleus/config:0.5.0`.
-Recheck without the pin once the Config fix ships.
+Recheck without the pin once the Config fix ships. Repeat with
+[`tests/fixtures/injector-proxy.php`](tests/fixtures/injector-proxy.php)
+to verify lazy initialization and generated `mixed` signatures with the
+consumer's locked dependencies.
 
 For [P9](https://github.com/brightnucleus/duct-tape/issues/23), compare the
 published and local packages in Admin Page's dependency graph on PHP 8.5.

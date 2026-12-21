@@ -113,6 +113,12 @@ plugin orders, rendered HTML, one queued script and localization, content regist
 query result. Record the Doctrine 2.6.0 lock and PHP 8.0 blocker. Use
 `tests/wordpress/pilot.sh` to recheck failure detection in disposable clones.
 
+For Injector, run the [provider and proxy checks](../../../docs/injector-release.md#recheck)
+in Service Locator with its lock and a fresh solve. Check shared identity
+and lookup errors, then confirm the generated proxy initializes once and
+preserves `mixed` values. Recheck PHP 8.0 separately from the development
+lock. Include Config, Proxy Manager LTS and Laminas Code in the migration.
+
 For changes to [shared quality checks](../../../docs/quality.md), run
 `bash quality/install.sh` and `php tests/quality.php` on PHP 8.3+.
 Compare the same package and lock in both environments. Check the profile,
