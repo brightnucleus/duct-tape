@@ -2,24 +2,33 @@
 
 Last checked **21 December 2026** · [Roadmap #1](https://github.com/brightnucleus/duct-tape/issues/1) · [Decision log](docs/decisions.md) · [Development workflows](README.md#development-workflows)
 
-**[E4 · Country Codes](https://github.com/brightnucleus/duct-tape/issues/5) is maintained.**
-Under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs),
-review stable CLDR releases twice a year and before every package release.
-[Country Codes 45458f6](https://github.com/brightnucleus/country-codes/commit/45458f6f7835eb4506041b794f7c9a9123c2d4f2)
-on `master` adds shared CI without changing the map or runtime.
-[Duct Tape daca123](https://github.com/brightnucleus/duct-tape/commit/daca1231e2a1840a46d048f7723231f14eae990a)
-on `main` records the decision and checks. Both checkouts are clean.
-The [0.4.0 proposal](docs/country-codes-release.md) stays blocked.
-No tags or releases were created.
+**[E4 · MIME Types](https://github.com/brightnucleus/duct-tape/issues/5) passed the offline review.**
+The [0.3.0 proposal](docs/mime-types-release.md) stays blocked pending
+the maintenance decision under B8. [Duct Tape b9b2e32](https://github.com/brightnucleus/duct-tape/commit/b9b2e323f6e344e9a8908cc8502b700ab9e5bbe6)
+on `main` adds the independent Apache comparison and upgrade evidence.
+[MIME Types f4ff94c](https://github.com/brightnucleus/mime-types/commit/f4ff94cdf025125271688b58fb65971e964cbaab)
+on `master` is unchanged. Both checkouts are clean. The shared CI trial
+ran only in disposable copies. No tags or releases were created.
 
 ## Resume work
 
 - **E4 · Next step.** [MIME Types](https://github.com/brightnucleus/duct-tape/issues/26)
-  is the remaining support decision. Start with
-  `bin/duct-tape release-plan mime-types` and B8. Confirm the Apache
-  review schedule or choose another support path. GeoLite2 Country
-  already has a separate [decision](docs/decisions.md#d9--separate-geolite-updates-from-composer).
-- **E4 · Country Codes verification.** All nine jobs passed locally,
+  is the last support decision. Confirm the [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map)
+  Apache review schedule or choose another path. If maintained, adopt
+  shared Testing and Code quality, verify both hosted triggers and
+  refresh the catalogs. Start with `bin/duct-tape release-plan mime-types`.
+- **E4 · MIME Types verification.** All 22 local jobs on PHP 8.0–8.6
+  passed 15 tests and 3,803 assertions each. All 1,000 current pairs
+  matched v0.2.0 in both directions. Two GitHub ZIP installs and four
+  offline upgrades passed. PHP 7.4 retained its lock and map. The
+  [quality trial](docs/mime-types-release.md#verification) addressed
+  missing builder arguments and retained eight existing style findings.
+  Duct Tape passed 199 checks and four refresh checks. Actionlint
+  accepted the Duct Tape, shared v2 and trial workflows.
+- **E4 · Country Codes verification.** [Country Codes 45458f6](https://github.com/brightnucleus/country-codes/commit/45458f6f7835eb4506041b794f7c9a9123c2d4f2)
+  on `master` adopted shared CI under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs).
+  [Duct Tape daca123](https://github.com/brightnucleus/duct-tape/commit/daca1231e2a1840a46d048f7723231f14eae990a)
+  records the maintenance decision. All nine jobs passed locally,
   on push and on manual dispatch with 14 tests and 1,695 assertions
   each. Both [quality runs](docs/country-codes-release.md#verification)
   matched the 18 reviewed findings. All 17 maintained libraries have
@@ -169,7 +178,7 @@ releases require explicit approval.
 - **B5 · P8 resolved.** GitHub marked all five Namespace Backtracer and six Static Facade development lock alerts fixed. Both lock audits passed. [Avoid pinning Exceptions v0.2.2](docs/static-facade-release.md#consumer-upgrades) because its Assert branch is unavailable. The [nested-call request](https://github.com/brightnucleus/namespace-backtracer/issues/1) remains open for separate action.
 - **B6 · P9.** GitHub marked all four PHPUnit alerts fixed. Keep Keys locked to `^0.1` until all readers are ready under [D7](docs/decisions.md#d7--coordinate-upgrades-for-native-keys-serialization). Options Store can pull in Keys 0.2.0 transitively. [Check custom serialization hooks](docs/keys-release.md#native-records) and cold UUID loading. Ramsey 3.9.7 raises a deprecation on PHP 8.4+. Keep Values and Options Store experimental pending a confirmed caller and maintenance decision. If retained, recheck with published Config 0.5.2 and Values 0.3.0. Config v0.5.1 fails on PHP 8.0. Published Values triggers four strict errors on PHP 8.1+. [Align or isolate plugin copies](docs/options-store-release.md#wordpress-and-plugin-order) and inspect historical writes under both prefixes. An old repository or option trait can redirect writes even with the new package installed. See [L6](docs/unfinished-packages.md) for the separate Form and Admin Page blockers.
 - **B7 · L1.** Before release, review stable CLDR and keep both notices under [D8](docs/decisions.md#d8--use-cldr-names-and-keep-legacy-country-codes-inputs). After Config 0.5.2 is published, [recheck unrestricted installs and joint upgrades](docs/country-codes-release.md#recheck) with Config and Exceptions. A Country Codes-only update retained broken Config v0.5.1 on PHP 8.0. Config v0.3.1 through v0.5.0 triggered deprecations in strict PHP 8.6 tests. Preserve the old working package, lock and map for rollback.
-- **B8 · L3.** Confirm ongoing Apache reviews under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). Recheck the file terms and packaged map before release. Older installs can differ for `js`, `mts` and `audio/ogg`. Preserve the old working package, lock and map together.
+- **B8 · L3.** Confirm review of stable Apache releases before each package release and when a mapping change is reported under [D10](docs/decisions.md#d10--bundle-a-versioned-apache-mime-map). [Recheck the file terms and packaged map](docs/mime-types-release.md#recheck) before release. Older installs can differ for `js`, `mts` and `audio/ogg`. The numeric extension key `123` moves from last to first in the raw index on PHP 8.0 and 8.1. Lookup order is unchanged. Preserve the old working package, lock and map together.
 
 ## Completed work
 
